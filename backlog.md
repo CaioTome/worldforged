@@ -1,105 +1,109 @@
 # Backlog — Worldforged
 
-Este documento consolida o comparativo técnico entre **`pip-boy`** (versão mais atual da engine) e **`stargazer-ptbr`** (versão base em PT-BR), mapeia o que precisa ser resgatado ou generalizado e define o roadmap para unificar **Starforged**, **Wasteforged (Pip-Boy)** e **Eberron** em um único PWA multi-modo.
+Este documento consolida o comparativo técnico entre **`pip-boy`** (versão mais atual da engine) e **`stargazer-ptbr`** (versão base em PT-BR), registra as decisões de design intencionais de cada cenário e define o roadmap para unificar **Starforged**, **Wasteforged (Pip-Boy)** e **Eberron** em um único PWA multi-modo.
 
 ---
 
-## 1. Comparativo: `pip-boy` vs. `stargazer-ptbr`
+## 1. Comparativo e Decisões de Design (`pip-boy` vs. `stargazer-ptbr` vs. `eberron`)
 
 ### 1.1 O que o `pip-boy` tem de mais atual (base para a engine do `worldforged`)
 
 - **Catálogo completo de ativos (`dataforged`):** **148 ativos** no `pip-boy` contra **109** no `stargazer-ptbr` (+39 ativos de ***Sundered Isles*** e extensões: 2 *Command Vehicles*, 31 *Modules*, 12 *Support Vehicles*, 71 *Paths*, 20 *Companions*, 12 *Deeds*).
+- **Combate atualizado (`components/Combat/`):** o painel de combate do `pip-boy` é a versão mais madura e **deve ser adotado como o combate unificado dos 3 modos** (apenas condicionando o movimento de sofrer contaminação/radiação aos modos que usam `HazardTrack` e trocando cores fixas `--pip-phosphor` por `var(--q-primary)`).
 - **Sistema de Facções e Reputação:** `FactionReputation.vue` + evolução de `Faction.vue` (reaproveitável diretamente em Eberron e opcionalmente em Starforged).
 - **Novas trilhas e recursos:**
-  - `ContaminationTrack.vue` (radiação/contaminação — generalizável para *Mournland*/corrupção em Eberron).
-  - `ScrapLedger.vue` (livro-razão de sucata/recursos — generalizável para Galifars & Dragonshards em Eberron ou Créditos/Suprimentos em Starforged).
-- **Mapa hexagonal evoluído (`Sector/`):** `CellAnnotation.vue` (anotações ricas por hexágono) e `FO4MarkerPicker.vue` (seletor de marcadores customizáveis no mapa — generalizável para qualquer pacote de ícones por modo).
-- **Oráculos e geradores estruturados:** `OWasteforged.vue`, `OFallout4.vue`, `lib/structures.ts`, `wasteforged-core.json` (12 categorias de movimentos) e `wasteforged-structures.json`.
-- **Sistema de temas expandido (`lib/theme.ts`):** suporte a temas claros e escuros (`Dark` do Quasar), cor `hazard` e múltiplos presets por facção.
-- **Página de Rádio (`pages/Radio.vue`):** módulo de ambiente sonoro/estação (generalizável para ambiente temático por cenário).
-- **Polimento de UI:** melhorias recentes em `Stats/`, `Combat/`, `Assets/`, `Journal/`, `Relationship.vue` e `PipIcon.vue`.
+  - `ContaminationTrack.vue` (radiação/contaminação — generalizável como `HazardTrack` para *Mournland*/corrupção em Eberron).
+  - `ScrapLedger.vue` (livro-razão de sucata/recursos — generalizável como `ResourceLedger` para Galifars & Dragonshards em Eberron).
+- **Sistema de temas expandido (`lib/theme.ts`):** suporte a temas claros e escuros (`Dark` do Quasar), cor `hazard` e múltiplos presets.
+- **Página de Rádio (`pages/Radio.vue`):** módulo diegético do modo Wasteforged/Pip-Boy.
+- **Polimento de UI:** melhorias em `Stats/`, `Assets/`, `Journal/`, `Relationship.vue` e `PipIcon.vue`.
 
-### 1.2 O que foi deixado para trás do `stargazer-ptbr` (precisa ser resgatado)
+### 1.2 Cortes intencionais no `pip-boy` vs. o que volta apenas no modo `Starforged`
 
-| Item deixado no `stargazer-ptbr` | Impacto | Ação no `worldforged` |
+Nem tudo que saiu do `stargazer-ptbr` foi "perdido" — vários cortes foram decisões deliberadas de design que devem ser respeitadas por modo:
+
+| Funcionalidade | Decisão por Modo | Ação no `worldforged` |
 | :--- | :--- | :--- |
-| **`components/Truth.vue`** | Verdades de Campanha (*Campaign Truths*) sumiram no `pip-boy`. | Resgatar e tornar **configurável por modo** (útil para Starforged, Wasteforged e Eberron). |
-| **Geradores espaciais de Setor (`components/Sector/`)** (`SStar`, `SPlanet`, `SSettlement`, `SStarship`, `SDerelict`, `SVault`, `SNPC`, `SCreature`, `SSighting`, `Controls`) | O mapa de setor espacial do Starforged foi substituído pela lógica de estruturas do Ermo. | Resgatar como provedor de mapa do modo **Starforged**, mantendo `CellAnnotation` e marcadores customizáveis na engine comum. |
-| **`lib/colours.ts`** | Paleta de cores estelares/objetos de setor do Starforged. | Resgatar para `modes/starforged/`. |
-| **Temas clássicos (`nord`, `amber`, `emerald`, `highContrast`)** | Substituídos pelos presets do Pip-Boy. | Restaurar como presets do modo **Starforged**. |
-| **Suíte E2E (`e2e/`), `verify-pr.sh` e `CONTRIBUTING.md`** | Testes automatizados de regressão ficaram apenas no `stargazer-ptbr`. | Trazer de volta para a raiz do `worldforged` e expandir para cobrir os 3 modos. |
-| **Vocabulário/Textos neutros em `en-US` e `pt-BR`** | Parte das chaves de i18n no `pip-boy` foi reescrita especificamente para Fallout/Wasteforged. | Separar chaves base (engine) de overrides por modo (`modes/<id>/i18n/`). |
+| **Verdades de Campanha (`Truth.vue`)** | **Apenas `starforged`**. Não faz sentido em cenários canônicos já estabelecidos como **Fallout (`wasteforged`)** nem **Eberron (`eberron`)**. | Resgatar `Truth.vue` do `stargazer-ptbr` e exibi-lo em `Campaign.vue` **somente** quando `mode.features.truths === true` (`starforged`). |
+| **Combate (`Combat/`)** | **Unificado nos 3 modos** usando a versão nova do `pip-boy`. | Manter o `Combat/` do `pip-boy` para Starforged, Wasteforged e Eberron (ocultando o botão/movimento de radiação quando `hazardTrack` estiver desligado). |
+| **Mapa / Aba Setores (`Sector`)** | **3 abordagens distintas por modo** (ver seção 1.3 abaixo). | Selecionar o componente de mapa dinamicamente conforme `mode.mapType`. |
+| **Botão "Gerar Sistema Estelar" (`generateStarSystem`)** | **Remover de vez** (mesmo no modo `starforged`). | Ao resgatar `Cell.vue` do `stargazer-ptbr` para o modo `starforged`, remover o botão `sector.generateStarSystem` e a função `generateSystem()`, mantendo apenas a adição/geração individual por tipo de objeto. |
+| **Cards de objetos espaciais (`SStarship.vue` e demais `S*.vue`)** | **Refatorar UI no modo `starforged`**. No `stargazer-ptbr`, linhas com `no-wrap` espremiam 3 a 4 campos + botões na mesma linha (especialmente em **Nave Estelar** e **NPC**), deixando os textos pequenos demais para leitura confortável. | Refatorar todos os `S*.vue` para grid responsivo (`col-12 col-sm-6` para campos curtos — máx. 2 por linha — e `col-12` largura total com `autogrow` para descrições/oráculos longos, além de trocar `standout="bg-blue-grey"` por `outlined`). |
+| **Temas clássicos (`nord`, `amber`, `emerald`, `highContrast`)** | Presets padrão do modo **`starforged`**. | Restaurar no catálogo de temas do modo `starforged`. |
+| **Navegação & Seletor de Idioma (`MainLayout.vue`)** | `wasteforged` usa as 5 abas diegéticas do Pip-Boy (`STAT / INV / DATA / MAP / RADIO`); `starforged` e `eberron` usam a barra clássica de abas + seletor `PT / EN`. | Tornar o cabeçalho/rodapé de `MainLayout.vue` orientado por `mode.navLayout` (`'pipboy' | 'classic'`) e restaurar o toggle de idioma `en-US` / `pt-BR`. |
+| **Suíte E2E (`e2e/`), `verify-pr.sh` e `CONTRIBUTING.md`** | Infraestrutura do repositório. | Resgatar do `stargazer-ptbr` e atualizar para cobrir os 3 modos. |
 
-### 1.3 O que é necessário para criar o modo **Eberron**
+### 1.3 Arquitetura de Mapas nos 3 Modos (`mode.mapType`)
 
-Para que Eberron tenha a mesma qualidade e identidade do Pip-Boy (sem duplicar código):
+1. **`starforged` (`'starforged-hex'`):**
+   - Mapa hexagonal espacial (`HexMap.vue` + `colours.ts`) + modal/lista de células com objetos espaciais (`SStar`, `SPlanet`, `SSettlement`, `SStarship`, `SNPC`, `SCreature`, `SDerelict`, `SVault`, `SSighting` e ganchos de missão).
+   - **Sem** o botão "Gerar Sistema Estelar" e com **UI refatorada** nos cards (`SStarship.vue` etc.) para leitura ampla e confortável.
+2. **`wasteforged` (`'annotation-hex'`):**
+   - Mapa hexagonal simplificado do `pip-boy` (`HexMap.vue` + `CellAnnotation.vue` + `FO4MarkerPicker.vue`), ideal para exploração de hexes com anotações livres e marcadores de Fallout 4.
+3. **`eberron` (`'image-atlas'`):**
+   - **Mapa de Imagem de RPG com Marcador Universal (`ImageAtlasMap.vue`)**: em vez de grid hexagonal procedural, carrega mapas ilustrados do cenário (ex.: *Khorvaire*, *Sharn*, *Xen'drik* ou mapas de cidades importados pelo jogador via arquivo/URL salvos localmente no IndexedDB).
+   - Suporte a **pan & zoom** suave e **marcador universal** posicionado em coordenadas percentuais (`x%`, `y%`) sobre cidades, distritos, estações de Trem-Relâmpago, ruínas ou pontos de interesse (com título, categoria/ícone/cor, facção/região e notas pesquisáveis).
 
-1. **Identidade visual e temas:** presets art-déco / noir / *magitech* (ex.: *Sharn Brass*, *Khorvaire Parchment*, *Mournland Mist*, *Silver Flame*), tipografia temática e conjunto próprio de ícones (Casas Marcadas, Dragonshards, aeronaves, Trem-Relâmpago).
-2. **Verdades de Campanha (*Eberron Truths*):** Guerra Última (*Last War*), Dia do Luto (*Mourning*), Casas Marcadas (*Dragonmarked Houses*), Magia Cotidiana, Planos de Existência, Intriga/Facções.
-3. **Curadoria + extensão de Ativos (*Assets*):**
-   - Reaproveitar os 148 ativos já presentes no `dataforged` (especialmente veículos de *Sundered Isles* para Aeronaves Elementais / *Airships* e caminhos/companhias adaptáveis).
-   - Criar ativos específicos de Eberron (ex.: *Dragonmark* / Marca Dracônica, *Artificer* / Artífice, *Warforged* / Forjado Bélico, *Elemental Airship*, *Lightning Rail* / *House Agent*).
-4. **Oráculos e Geradores de Estruturas:** distritos e torres de Sharn, Cinco Nações, Casas Marcadas, sindicatos (Boromar, Daask, Tyrants), expedições em Xen'drik, anomalias da Terra do Luto (*Mournland*) e gerador de nomes por cultura/espécie.
-5. **Reaproveitamento das mecânicas do `pip-boy` (generalizadas):**
+### 1.4 O que é necessário para o modo **Eberron**
+
+1. **Sem Verdades de Campanha:** cenário canônico já estabelecido (`features.truths = false`).
+2. **Mapa Atlas com Marcador Universal (`ImageAtlasMap.vue`):** suporte a múltiplos mapas por campanha (mapa continental + mapas de cidades como Sharn, Korth, Wroat, Stormreach), upload local offline-first no Dexie e marcadores universais clicáveis/filtráveis.
+3. **Identidade visual e temas:** presets art-déco / noir / *magitech* (*Sharn Brass*, *Khorvaire Parchment*, *Mournland Mist*, *Silver Flame*) sem efeito CRT nem filtro verde fósforo.
+4. **Curadoria + extensão de Ativos (*Assets*):**
+   - Reaproveitar os 148 ativos do `dataforged` (especialmente veículos e módulos de *Sundered Isles* para Aeronaves Elementais / navios e caminhos compatíveis).
+   - Adicionar ativos próprios de Eberron (*Marcas Dracônicas / Dragonmarks*, *Artífice*, *Forjado Bélico / Warforged*, *Aeronave Elemental*, *Agente de Casa*).
+5. **Oráculos Temáticos:** Sharn (distritos, torres, encontros noir), Cinco Nações, Casas Marcadas, sindicatos (Boromar, Daask, Tyrants), Xen'drik, anomalias da Terra do Luto (*Mournland*) e nomes por cultura/espécie.
+6. **Mecânicas reaproveitadas da engine (`pip-boy` generalizado):**
    - `FactionReputation` → Reputação com Casas Marcadas, Nações e Sindicatos.
-   - `ContaminationTrack` → Trilha de Exposição ao Luto (*Mournland*) / Corrupção Aberrante.
-   - `ScrapLedger` → Livro-Razão de Galifars e Dragonshards (Eberron, Siberys, Khyber).
-   - `Sector` + `CellAnnotation` + `MarkerPicker` → Mapa de Khorvaire / Sharn / Xen'drik com marcadores próprios.
-   - `Radio` (opcional) → Ambiente/Crônicas de Sharn.
+   - `HazardTrack` (baseado em `ContaminationTrack`) → Exposição à Névoa do Luto / Corrupção Aberrante (opcional nas configurações).
+   - `ResourceLedger` (baseado em `ScrapLedger`) → Galifars e Dragonshards (*Eberron*, *Siberys*, *Khyber*).
 
 ---
 
 ## 2. Roadmap & Tarefas
 
 ### Fase 0 — Fundação do Repositório
-- [ ] Importar `dataforged/` (com os 148 ativos) e `stargazer/` a partir do `pip-boy` como base em `app/`.
-- [ ] Resgatar `e2e/`, `verify-pr.sh` e `CONTRIBUTING.md` do `stargazer-ptbr`.
-- [ ] Configurar `.github/workflows/pages.yml` para deploy automático em `https://caiotome.github.io/worldforged/` (`PUBLIC_PATH: /worldforged/`).
-- [ ] Renomear banco Dexie para `WorldforgedDB` (mantendo utilitário de importação de backups JSON vindos de `StargazerDB` e `WasteforgedDB`).
-- [ ] Atualizar metadados PWA (`manifest`, título, ícones e descrição do **Worldforged**).
+- [ ] Copiar `dataforged/` (com os 148 ativos) e `stargazer/` (renomeado para `app/`) a partir do `pip-boy`.
+- [ ] Copiar `e2e/`, `verify-pr.sh` e `CONTRIBUTING.md` do `stargazer-ptbr`.
+- [ ] Configurar `.github/workflows/pages.yml` com `PUBLIC_PATH: /worldforged/`.
+- [ ] Renomear banco Dexie para `WorldforgedDB` (mantendo importação compatível com backups JSON de `StargazerDB` e `WasteforgedDB`).
+- [ ] Atualizar metadados PWA (`manifest`, título e ícones do **Worldforged**).
 
-### Fase 1 — Arquitetura Multi-Modo (Engine)
-- [ ] Definir contrato `IModeDefinition` em `app/src/modes/types.ts` (id, nome, descrição, temas, fonte, overrides de i18n, feature flags, abas extras, provedor de oráculos, provedor de mapa, filtro de ativos).
-- [ ] Adicionar `mode: CampaignMode` (`'starforged' | 'wasteforged' | 'eberron'`) ao modelo `ICampaign` em `models.ts` (com fallback seguro para campanhas importadas).
-- [ ] Criar tela/modal de **Nova Campanha** com seletor visual de modo (card com descrição, estilo e sistema de cada modo).
-- [ ] Implementar troca automática de modo ao abrir/retomar uma campanha:
-  - [ ] Aplicar tema padrão (ou tema salvo da campanha) e classe CSS raiz (`data-mode="starforged|wasteforged|eberron"`).
-  - [ ] Carregar sob demanda (`import()`) os JSONs de oráculos, estruturas e ícones do modo ativo.
-  - [ ] Mesclar overrides de `vue-i18n` do modo ativo sobre o dicionário base (`pt-BR` e `en-US`).
-  - [ ] Exibir/ocultar abas e widgets conforme as feature flags do modo.
-- [ ] Generalizar componentes hoje acoplados ao Pip-Boy:
-  - [ ] `FO4MarkerPicker.vue` → `MapMarkerPicker.vue` (recebe catálogo de ícones do modo).
-  - [ ] `PipIcon.vue` → `ModeIcon.vue` (suporta MDI + ícones customizados do modo).
-  - [ ] `ContaminationTrack.vue` → `HazardTrack.vue` (rótulo, unidades e efeito configuráveis por modo).
-  - [ ] `ScrapLedger.vue` → `ResourceLedger.vue` (moeda/categorias configuráveis por modo).
-  - [ ] `FactionReputation.vue` → lista inicial de facções e níveis configuráveis por modo.
+### Fase 1 — Arquitetura Multi-Modo e Unificação de Layout/Combate
+- [ ] Criar `app/src/modes/` com contrato `IModeDefinition` (`id`, `themes`, `defaultTheme`, `navLayout`, `mapType`, `features`, `i18nOverrides`, `loadModeData`).
+- [ ] Adicionar `mode: 'starforged' | 'wasteforged' | 'eberron'` em `ICampaign` e no índice de campanhas (`IConfig.index`), inferindo automaticamente o modo ao importar JSONs antigos.
+- [ ] Criar modal de **Nova Campanha** com seleção do modo (`Starforged`, `Wasteforged / Pip-Boy`, `Eberron`) e nome inicial.
+- [ ] Reagir à troca de campanha ativa aplicando automaticamente tema, classes visuais (`crt` e filtro SVG fósforo restritos ao `wasteforged`), overrides de `vue-i18n` e layout de navegação (`pipboy` vs `classic` com toggle `PT / EN`).
+- [ ] Desacoplar o `Combat/` do `pip-boy` para funcionar de forma limpa nos 3 modos (`var(--q-primary)` em vez de `--pip-phosphor`, e movimento `endureContamination` visível apenas quando `hazardTrack` estiver ativo).
+- [ ] Generalizar widgets acoplados (`ContaminationTrack` → `HazardTrack`, `ScrapLedger` → `ResourceLedger`, `PipIcon` → `ModeIcon`).
 
-### Fase 2 — Resgate e Paridade do Modo `Starforged`
-- [ ] Criar `app/src/modes/starforged/` com configuração, presets de tema (`nord`, `amber`, `emerald`, `highContrast`) e overrides de i18n (`pt-BR` e `en-US`).
-- [ ] Resgatar `Truth.vue` do `stargazer-ptbr` e integrá-lo como módulo configurável (habilitado no modo Starforged).
-- [ ] Resgatar os componentes espaciais de `Sector/` (`SStar`, `SPlanet`, `SSettlement`, `SStarship`, `SDerelict`, `SVault`, `SNPC`, `SCreature`, `SSighting`, `Controls`) e `lib/colours.ts`.
-- [ ] Garantir acesso limpo aos ativos de *Starforged* e *Sundered Isles* (com filtro por expansão/categoria).
-- [ ] Validar 100% da cobertura de tradução (`yarn test:i18n`) em `en-US` e `pt-BR`.
+### Fase 2 — Modo `Starforged` (Resgate + Refatoração da Aba Setores)
+- [ ] Configurar `app/src/modes/starforged/` (`features.truths = true`, `mapType = 'starforged-hex'`, `navLayout = 'classic'`, temas `nord`, `amber`, `emerald`, `highContrast`).
+- [ ] Resgatar `Truth.vue` e exibi-lo em `Campaign.vue` exclusivamente quando `features.truths === true` (junto com a opção de importar NPC do setor).
+- [ ] Resgatar `lib/colours.ts` e os componentes espaciais do setor (`StarforgedSectorView.vue`, `StarforgedCell.vue` e `S*.vue`).
+- [ ] **Remover** o botão e a função **"Gerar Sistema Estelar"** (`generateStarSystem`) de `StarforgedCell.vue`.
+- [ ] **Refatorar a UI de `SStarship.vue` e todos os cards `S*.vue`** (`SPlanet`, `SSettlement`, `SNPC`, `SDerelict`, `SVault`, `SCreature`, `SStar`, `SSighting`):
+  - [ ] Eliminar linhas `no-wrap` com múltiplos inputs espremidos.
+  - [ ] Adotar grid responsivo confortável: linha superior apenas com Nome + botões de ação; campos curtos em `col-12 col-sm-6` (máx. 2 por linha); campos descritivos (`firstLook`, `initialContact`, `mission`, `description`, `notes`) em `col-12` largura total com `autogrow`.
+  - [ ] Substituir `standout="bg-blue-grey text-white"` fixo por `outlined dense` compatível com qualquer tema.
 
 ### Fase 3 — Consolidação do Modo `Wasteforged (Pip-Boy)`
-- [ ] Mover arquivos específicos de Fallout para `app/src/modes/wasteforged/` (`wasteforged-core.json`, `wasteforged-structures.json`, `fallout4Oracles.ts`, `wasteforgedHelpers.ts`, `fo4Icons.ts`, `FO4Icons`, `OWasteforged.vue`, `OFallout4.vue`, `Radio.vue`).
-- [ ] Isolar estilos CRT / fonte `ShareTechMono` sob `[data-mode="wasteforged"]` para não vazar para os outros modos.
-- [ ] Conectar `HazardTrack` (Radiação/Contaminação), `ResourceLedger` (Sucata/Tampas), `FactionReputation` (Facções da Commonwealth) e `MapMarkerPicker` (ícones FO4).
-- [ ] Testar importação de uma campanha exportada do `pip-boy` atual garantindo paridade total.
+- [ ] Encapsular dados, ícones e componentes específicos de Fallout em `app/src/modes/wasteforged/` (`features.truths = false`, `mapType = 'annotation-hex'`, `navLayout = 'pipboy'`, `Radio.vue`, `OWasteforged.vue`, `OFallout4.vue`, `FO4Icons`).
+- [ ] Garantir que tela de boot estilo terminal, scanlines CRT e filtro SVG `#pipboy-phosphor` só atuem no modo `wasteforged`.
+- [ ] Validar compatibilidade total com saves exportados do `pip-boy`.
 
-### Fase 4 — Construção do Modo `Eberron`
-- [ ] Criar `app/src/modes/eberron/` com `config.ts`, presets de tema (*Sharn Brass*, *Khorvaire Parchment*, *Mournland Mist*, *Silver Flame*) e tipografia temática.
-- [ ] Estruturar `eberron-truths.json` (Verdades de Campanha de Eberron).
-- [ ] Estruturar `eberron-oracles.json` e `eberron-structures.json` (Sharn, Cinco Nações, Casas Marcadas, Sindicatos, Xen'drik, Terra do Luto, nomes e ganchos noir).
-- [ ] Definir curadoria de ativos base (*Starforged* + *Sundered Isles*) + criar `eberron-assets.json` (Marcas Dracônicas, Artífice, Forjado Bélico, Aeronave Elemental, Agente de Casa, etc.).
-- [ ] Criar pacote de ícones/marcadores de mapa para Eberron (`MapMarkerPicker`).
-- [ ] Configurar módulos reaproveitados: Reputação (Casas Marcadas & Sindicatos), `HazardTrack` (Névoa do Luto / Corrupção), `ResourceLedger` (Galifars & Dragonshards).
-- [ ] Traduzir/adaptar dicionário i18n de Eberron (`pt-BR` e `en-US`).
+### Fase 4 — Construção do Modo `Eberron` e Mapa com Marcador Universal
+- [ ] Configurar `app/src/modes/eberron/` (`features.truths = false`, `features.reputation = true`, `mapType = 'image-atlas'`, `navLayout = 'classic'`, temas *Sharn Brass*, *Khorvaire Parchment*, *Mournland Mist*, *Silver Flame*).
+- [ ] Implementar **`ImageAtlasMap.vue`** (sistema de mapas de imagem de RPG para Eberron):
+  - [ ] Suporte a múltiplos mapas por campanha (ex.: Khorvaire, Cidades como Sharn/Korth/Stormreach) via upload de imagem local (salva em tabela `atlasImages` no Dexie/IndexedDB para funcionar 100% offline) ou URL/mapa embutido.
+  - [ ] Viewport interativo com **pan & zoom** (mouse wheel, arraste e botões `+ / - / reset`).
+  - [ ] **Marcador Universal (`IAtlasPin`)** em coordenadas percentuais (`xPct`, `yPct`): clique para posicionar em cidades/locais, com título, categoria/ícone/cor (Cidade, Capital, Distrito/Torre, Trem-Relâmpago, Porto de Aeronave, Casa Marcada, Ruína/Luto, Missão, Ponto de Interesse), região/nação e notas.
+  - [ ] Lista pesquisável e filtrável de marcadores abaixo do mapa com botão "Centralizar no mapa".
+- [ ] Criar `eberron-oracles.json` (Sharn, Cinco Nações, Casas Marcadas, Sindicatos, Xen'drik, Terra do Luto, nomes) e `eberron-assets.json` (Marcas Dracônicas, Artífice, Forjado Bélico, Aeronave Elemental, Agente de Casa).
+- [ ] Configurar `FactionReputation` (Casas Marcadas e Sindicatos), `ResourceLedger` (Galifars & Dragonshards) e `HazardTrack` opcional (Névoa do Luto).
+- [ ] Adaptar overrides de i18n (`pt-BR` e `en-US`) para o vocabulário de Eberron.
 
-### Fase 5 — Qualidade, Performance e Transição
-- [ ] Verificar code-splitting do bundle (garantir que ícones/JSONs de um modo não entrem no chunk inicial de outro).
-- [ ] Escrever testes E2E em `e2e/` cobrindo:
-  - [ ] Criação de campanha em cada um dos 3 modos.
-  - [ ] Alternância entre campanhas de modos diferentes (verificando troca de tema, abas, oráculos e persistência no IndexedDB).
-  - [ ] Exportação e importação de campanhas (incluindo saves legados do `pip-boy` e `stargazer-ptbr`).
-- [ ] Atualizar `REPOSITORIOS.md` e adicionar aviso de migração nos repositórios antigos (`pip-boy` e `stargazer-ptbr`) quando o `worldforged` estiver em produção.
+### Fase 5 — Qualidade, Testes E2E e Transição
+- [ ] Validar lazy-loading (`import()`) dos pacotes de cada modo no build de produção.
+- [ ] Atualizar e rodar suíte `e2e/` e `yarn test:i18n` cobrindo os 3 modos (criação de campanha, troca automática de modo, combate unificado, cards largos de Nave Estelar no setor e marcador universal no mapa de Eberron).
+- [ ] Publicar no GitHub Pages (`https://caiotome.github.io/worldforged/`) e apontar os repositórios antigos para o novo app unificado.

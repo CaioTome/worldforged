@@ -12,9 +12,9 @@ Em vez de manter um repositório separado para cada adaptação, o **Worldforged
 
 | Modo | Cenário / Base | Destaques |
 | :--- | :--- | :--- |
-| **Starforged** | *Ironsworn: Starforged* & *Sundered Isles* | Ficção científica / exploração espacial (e náutica), Verdades de Campanha, mapa de setor espacial, suporte `pt-BR` e `en-US`. |
-| **Wasteforged (Pip-Boy)** | Pós-apocalíptico (*Fallout 4* sobre *Starforged/Sundered Isles*) | Visual Pip-Boy (com presets de facções), trilha de Contaminação/Radiação, Livro-Razão de Sucata, Reputação de Facções, oráculos de Fallout 4, estruturas do Ermo e Rádio. |
-| **Eberron** | Fantasia noir / *magitech* (*Khorvaire* sobre *Starforged/Sundered Isles*) | Visual art-déco/noir, Verdades de Eberron, Casas Marcadas e Reputação, Galifars & Dragonshards, Exposição à Terra do Luto (*Mournland*), oráculos de Sharn/Khorvaire/Xen'drik e ativos temáticos. |
+| **Starforged** | *Ironsworn: Starforged* & *Sundered Isles* | Ficção científica / exploração espacial (e náutica), Verdades de Campanha, combate modernizado, mapa de setor com cards legíveis, suporte `pt-BR` e `en-US`. |
+| **Wasteforged (Pip-Boy)** | Pós-apocalíptico (*Fallout 4* sobre *Starforged/Sundered Isles*) | Interface Pip-Boy (5 abas + presets de facções), trilha de Contaminação/Radiação, Livro-Razão de Sucata, Reputação de Facções, mapa de anotações, oráculos de Fallout 4 e Rádio. |
+| **Eberron** | Fantasia noir / *magitech* (*Khorvaire* sobre *Starforged/Sundered Isles*) | Visual art-déco/noir, mapas ilustrados de RPG (Khorvaire e cidades) com marcador universal, Casas Marcadas e Reputação, Galifars & Dragonshards, oráculos de Sharn/Khorvaire/Xen'drik e ativos temáticos. |
 
 ---
 
@@ -41,7 +41,8 @@ worldforged/
 │           ├── wasteforged/    # Tema Pip-Boy, FO4Icons, oráculos/estruturas Fallout, Rádio
 │           └── eberron/        # Tema art-déco/noir, oráculos/estruturas Eberron, assets e ícones
 ├── e2e/                        # Testes end-to-end (Playwright)
-├── backlog.md                  # Comparativo técnico (pip-boy vs stargazer-ptbr) e roadmap completo
+├── backlog.md                  # Comparativo técnico e decisões de design por modo
+├── PLANO_IMPLEMENTACAO.md      # Guia passo a passo (Etapas 0 a 7) para execução da implementação
 └── README.md
 ```
 
