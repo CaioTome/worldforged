@@ -274,6 +274,10 @@ const ptBR: MessageSchema = {
     removeTicks: 'Remover marcações de {track}',
   },
   relationships: {
+    importNpc: 'Importar NPC do Setor',
+    noSectorNpcs: 'Nenhum NPC encontrado nos seus setores ainda.',
+    alreadyImported: 'Importado',
+    importedNotify: '{name} importado para Relacionamentos',
     title: 'Relacionamentos',
     unnamed: 'Conexão Sem Nome',
     bond: 'Vínculo (Bond)',
@@ -576,6 +580,9 @@ const ptBR: MessageSchema = {
     },
   },
   campaign: {
+    truths: 'Verdades',
+    selectTruth: 'Selecionar Verdade',
+    noTruthFound: 'Não foi possível encontrar a verdade para {label}',
     name: 'Nome da Campanha',
     factions: 'Facções',
     questStarter: 'Gancho de Missão',

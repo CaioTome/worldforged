@@ -350,7 +350,7 @@
                 </q-badge>
                 <span class="text-body2">{{ alert.oracleResult.text }}</span>
                 <q-btn
-                  v-if="alert.oracleResult.table === 'payThePrice' && alert.oracleResult.roll >= 42 && alert.oracleResult.roll <= 44"
+                  v-if="showHazardTrack && alert.oracleResult.table === 'payThePrice' && alert.oracleResult.roll >= 42 && alert.oracleResult.roll <= 44"
                   outline
                   dense
                   no-caps
@@ -426,6 +426,9 @@
 import { computed, defineComponent, PropType } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ISGAsset } from 'src/components/models';
+import { useCampaign } from 'src/store/campaign';
+import { useConfig } from 'src/store/config';
+import { getModeDefinition } from 'src/modes';
 import { ICombatLogEntry, IOracleResult, Outcome, ThresholdMoveId, Tone } from './types';
 import { formatEffectChip } from './useCombatUi';
 
@@ -453,6 +456,11 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
+    const campaign = useCampaign();
+    const config = useConfig();
+    const showHazardTrack = computed(
+      () => getModeDefinition(campaign.data.mode).features.hazardTrack && Boolean(config.data.radiationTrack)
+    );
 
     const outcomeBorderClass = computed(() => {
       const o = props.entry?.outcome;
@@ -495,6 +503,7 @@ export default defineComponent({
     };
 
     return {
+      showHazardTrack,
       outcomeBorderClass,
       outcomeTextClass,
       baseLabel,

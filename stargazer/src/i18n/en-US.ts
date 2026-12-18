@@ -272,6 +272,10 @@ const enUS = {
     removeTicks: 'Remove ticks from {track}',
   },
   relationships: {
+    importNpc: 'Import NPC from Sector',
+    noSectorNpcs: 'No NPCs found in your sectors yet.',
+    alreadyImported: 'Imported',
+    importedNotify: '{name} imported to Relationships',
     title: 'Relationships',
     unnamed: 'Unnamed Connection',
     bond: 'Bond',
@@ -573,6 +577,9 @@ const enUS = {
     },
   },
   campaign: {
+    truths: 'Truths',
+    selectTruth: 'Select Truth',
+    noTruthFound: 'Could not find truth for {label}',
     name: 'Campaign Name',
     factions: 'Factions',
     questStarter: 'Quest Starter',

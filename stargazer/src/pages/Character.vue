@@ -208,9 +208,9 @@
       v-model:progression="campaign.data.character.statProgression"
     />
 
-    <!-- Contamination Track -->
+    <!-- Contamination / Hazard Track -->
     <contamination-track
-      v-if="config.data.radiationTrack && campaign.data.character.contamination"
+      v-if="activeMode.features.hazardTrack && config.data.radiationTrack && campaign.data.character.contamination"
       class="q-mt-md"
       v-model="campaign.data.character.contamination"
     />
@@ -218,9 +218,14 @@
     <i-input class="q-mt-md q-mb-md" :label="$t('character.gearNotes')" v-model="campaign.data.character.gear" autogrow />
 
     <scrap-ledger
-      v-if="config.data.wealthTrack && campaign.data.character.scrapLedger"
+      v-if="activeMode.features.resourceLedger && config.data.wealthTrack && campaign.data.character.scrapLedger"
       class="q-mb-md"
       v-model="campaign.data.character.scrapLedger"
+    />
+    <wealth-track
+      v-else-if="!activeMode.features.resourceLedger && config.data.wealthTrack && campaign.data.character.wealth"
+      class="q-mb-md"
+      v-model="campaign.data.character.wealth"
     />
 
     <q-separator />
@@ -261,6 +266,7 @@ import { computed, defineComponent, ref } from 'vue';
 
 import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
+import { getModeDefinition } from 'src/modes';
 import { recalculateMomentumLimits } from 'src/lib/tracks';
 import {
   NewContaminationTrack,
@@ -273,6 +279,7 @@ import ResourceTrack from 'src/components/Tracks/ResourceTrack.vue';
 import LegacyTrack from 'src/components/Tracks/LegacyTrack.vue';
 import ContaminationTrack from 'src/components/Tracks/ContaminationTrack.vue';
 import ScrapLedger from 'src/components/Tracks/ScrapLedger.vue';
+import WealthTrack from 'src/components/Tracks/WealthTrack.vue';
 import IInput from 'src/components/Widgets/IInput.vue';
 import NameInput from 'src/components/Widgets/NameInput.vue';
 import SufferMoveDialog from 'src/components/Combat/SufferMoveDialog.vue';
@@ -285,6 +292,7 @@ export default defineComponent({
     ResourceTrack,
     ContaminationTrack,
     ScrapLedger,
+    WealthTrack,
     Stats,
     IInput,
     NameInput,
@@ -318,9 +326,11 @@ export default defineComponent({
     };
 
     const config = useConfig();
+    const activeMode = computed(() => getModeDefinition(campaign.data.mode));
 
     return {
       campaign,
+      activeMode,
       effectiveBlocked,
       sufferDialogOpen,
       sufferInitialMove,

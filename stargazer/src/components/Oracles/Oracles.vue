@@ -1,6 +1,7 @@
 <template>
   <div class="content-start items-start">
     <q-expansion-item
+      v-if="activeMode.features.falloutOracles"
       default-opened
       class="overflow-hidden oracles q-mb-sm"
       header-class="text-h6"
@@ -10,6 +11,7 @@
     </q-expansion-item>
 
     <q-expansion-item
+      v-if="activeMode.features.falloutOracles"
       class="overflow-hidden oracles q-mb-sm"
       header-class="text-h6"
       :label="$t('oracles.categories.wasteforged')"
@@ -130,11 +132,13 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { computed, defineComponent, ref } from 'vue';
 
 import { ICustomOracle } from '../models';
 
+import { useCampaign } from 'src/store/campaign';
 import { useOracles } from 'src/store/oracles';
+import { getModeDefinition } from 'src/modes';
 
 import { NewCustomOracle } from 'src/lib/oracles';
 import { translateKey } from 'src/i18n';
@@ -176,6 +180,8 @@ export default defineComponent({
     OEditor,
   },
   setup() {
+    const campaign = useCampaign();
+    const activeMode = computed(() => getModeDefinition(campaign.data.mode));
     const showEditor = ref(false);
     const editorData = ref(<ICustomOracle>{});
     const addOracle = () => {
@@ -190,6 +196,7 @@ export default defineComponent({
     };
 
     return {
+      activeMode,
       showEditor,
       editorData,
       addOracle,

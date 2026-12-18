@@ -7,6 +7,8 @@ import {
   IOracleBase,
   IDisplayOracle,
   ISource,
+  ISettingTruth,
+  ISettingTruthOption,
 } from 'dataforged';
 import { getCurrentStarforged, starforgedEN } from 'src/lib/dataforged';
 import { translateKey } from 'src/i18n';
@@ -381,6 +383,49 @@ export const description = (id: string): string => {
   const res = o as unknown as IOracleCategory;
 
   return res.Description ? res.Description : errMsg;
+};
+
+// Use -1 to indicate that this is not a subtable roll, otherwise
+// index [0-2] for item subtable
+export const truth = (id: string, subtable: number): ISettingTruthOption => {
+  const t = find(id);
+  if (!t) return <ISettingTruthOption>{};
+
+  const truthObj = t as ISettingTruth;
+
+  let res = <ISettingTruthOption>{ Result: translateKey('oracles.errors.noMatch') };
+  const n = d(100);
+  if (subtable === -1) {
+    const tbl = truthObj.Table;
+    res = tbl.find(
+      (row) => row.Floor != null && row.Ceiling != null && n >= row.Floor && n <= row.Ceiling
+    ) as ISettingTruthOption;
+  } else if (subtable >= 0 && subtable < 3) {
+    const tbl = truthObj.Table?.[subtable]?.Subtable;
+    res = tbl?.find(
+      (row) => row.Floor != null && row.Ceiling != null && n >= row.Floor && n <= row.Ceiling
+    ) as ISettingTruthOption;
+  }
+  return res;
+};
+
+export const truthOpts = (id: string, subtable: number): ISettingTruthOption[] => {
+  const t = find(id);
+  if (!t) return <ISettingTruthOption[]>[];
+
+  const truthObj = t as ISettingTruth;
+
+  const res = <ISettingTruthOption[]>[];
+  if (subtable === -1) {
+    truthObj.Table?.forEach((item) => {
+      res.push(item);
+    });
+  } else if (subtable < 3) {
+    truthObj.Table?.[subtable]?.Subtable?.forEach((item) => {
+      res.push(item as ISettingTruthOption);
+    });
+  }
+  return res;
 };
 
 export const star = (): string => {

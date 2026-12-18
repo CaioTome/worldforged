@@ -173,6 +173,8 @@ import { computed, defineComponent, PropType, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { IStats, ITracks } from 'src/components/models';
 import { useCampaign } from 'src/store/campaign';
+import { useConfig } from 'src/store/config';
+import { getModeDefinition } from 'src/modes';
 import { getContaminationTotalTicks } from 'src/lib/wasteforgedHelpers';
 import { ISufferMoveDef, SEVERITIES, SUFFER_MOVES } from './rules';
 import { ICombatAlert, ISufferTarget, Severity, SufferMoveId } from './types';
@@ -217,6 +219,11 @@ export default defineComponent({
   setup(props, { emit }) {
     const { t } = useI18n();
     const campaign = useCampaign();
+    const config = useConfig();
+    const activeMode = computed(() => getModeDefinition(campaign.data.mode));
+    const showHazardTrack = computed(
+      () => activeMode.value.features.hazardTrack && Boolean(config.data.radiationTrack)
+    );
     const expanded = ref(!props.collapsible);
     const rollToResist = ref(true);
     const contaminationRanks: Array<{ rank: 1 | 2 | 3 | 4 | 5; label: string }> = [
@@ -239,6 +246,7 @@ export default defineComponent({
 
     const visibleMoves = computed(() =>
       SUFFER_MOVES.filter((m) => {
+        if (m.id === 'endureContamination' && !showHazardTrack.value) return false;
         if (m.target === 'vehicle') return props.vehicles.length > 0;
         if (m.target === 'companion') return props.companions.length > 0;
         return true;
