@@ -169,7 +169,7 @@ export const NewDefaultAtlasMap = (): IAtlasMap => {
     id: uuid(),
     name: 'Khorvaire',
     imageSource: 'preset',
-    imageRef: 'maps/eberron/khorvaire-placeholder.svg',
+    imageRef: 'maps/eberron/khorvaire.webp',
     pins: [],
   };
 };

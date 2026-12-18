@@ -80,7 +80,11 @@
     <div
       ref="viewportRef"
       class="atlas-viewport rounded-borders q-mb-md"
-      :class="{ 'atlas-viewport--placing': placingPin, 'atlas-viewport--dragging': isDragging }"
+      :class="{
+        'atlas-viewport--placing': placingPin,
+        'atlas-viewport--dragging': isDragging,
+        'atlas-viewport--zoomed': zoom > 1,
+      }"
       data-testid="atlas-viewport"
       @wheel.prevent="onWheel"
       @pointerdown="onPointerDown"
@@ -106,6 +110,7 @@
         class="atlas-stage"
         :style="{
           transform: `translate(${panX}px, ${panY}px) scale(${zoom})`,
+          '--atlas-zoom': zoom,
         }"
       >
         <img
@@ -118,7 +123,7 @@
           @click="onMapClick"
         />
 
-        <!-- Universal Pins Overlay -->
+        <!-- Universal Pins Overlay (city-icon sized teardrop marker) -->
         <button
           v-for="pin in filteredPins"
           :key="pin.id"
@@ -130,12 +135,18 @@
             top: `${pin.yPct}%`,
             '--pin-color': pinColor(pin.category),
           }"
+          :title="pin.title || $t('atlas.untitledPin')"
           :data-testid="`atlas-pin-${pin.id}`"
           @click.stop="openPinEditor(pin.id)"
         >
-          <span class="atlas-pin__marker">
-            <q-icon :name="pinIcon(pin.category)" size="18px" />
-          </span>
+          <span
+            class="atlas-pin__marker"
+            :style="{
+              backgroundColor: pinColor(pin.category),
+              WebkitMaskImage: 'url(maps/eberron/pin-marker.png)',
+              maskImage: 'url(maps/eberron/pin-marker.png)',
+            }"
+          />
           <span v-if="showLabels && pin.title" class="atlas-pin__label">{{ pin.title }}</span>
         </button>
       </div>
@@ -456,21 +467,25 @@ export default defineComponent({
       atlasMaps.value.map((m) => ({ label: m.name, value: m.id }))
     );
 
-    const resolvedImageSrc = ref('maps/eberron/khorvaire-placeholder.svg');
+    const DEFAULT_KHORVAIRE_MAP = 'maps/eberron/khorvaire.webp';
+    const resolvedImageSrc = ref(DEFAULT_KHORVAIRE_MAP);
 
     const resolveActiveImage = async () => {
       const m = activeMap.value;
       if (!m) {
-        resolvedImageSrc.value = 'maps/eberron/khorvaire-placeholder.svg';
+        resolvedImageSrc.value = DEFAULT_KHORVAIRE_MAP;
         return;
       }
       if (m.imageSource === 'db') {
         const rec = await db.atlasImages.get(m.imageRef);
-        resolvedImageSrc.value = rec?.dataUrl || 'maps/eberron/khorvaire-placeholder.svg';
+        resolvedImageSrc.value = rec?.dataUrl || DEFAULT_KHORVAIRE_MAP;
       } else if (m.imageSource === 'url') {
         resolvedImageSrc.value = m.imageRef;
       } else {
-        resolvedImageSrc.value = m.imageRef || 'maps/eberron/khorvaire-placeholder.svg';
+        resolvedImageSrc.value =
+          !m.imageRef || m.imageRef === 'maps/eberron/khorvaire-placeholder.svg'
+            ? DEFAULT_KHORVAIRE_MAP
+            : m.imageRef;
       }
     };
 
@@ -495,7 +510,19 @@ export default defineComponent({
     let startPanY = 0;
 
     const adjustZoom = (delta: number) => {
-      zoom.value = Math.max(1, Math.min(4, Number((zoom.value + delta).toFixed(2))));
+      const prevZoom = zoom.value;
+      const nextZoom = Math.max(1, Math.min(8, Number((prevZoom + delta).toFixed(2))));
+      if (nextZoom === prevZoom) return;
+
+      const vp = viewportRef.value;
+      if (vp) {
+        const cx = vp.clientWidth / 2;
+        const cy = vp.clientHeight / 2;
+        const ratio = nextZoom / prevZoom;
+        panX.value = cx - (cx - panX.value) * ratio;
+        panY.value = cy - (cy - panY.value) * ratio;
+      }
+      zoom.value = nextZoom;
     };
 
     const resetView = () => {
@@ -505,8 +532,22 @@ export default defineComponent({
     };
 
     const onWheel = (ev: WheelEvent) => {
-      const delta = ev.deltaY < 0 ? 0.25 : -0.25;
-      adjustZoom(delta);
+      const step = zoom.value >= 2 ? 0.5 : 0.25;
+      const delta = ev.deltaY < 0 ? step : -step;
+      const prevZoom = zoom.value;
+      const nextZoom = Math.max(1, Math.min(8, Number((prevZoom + delta).toFixed(2))));
+      if (nextZoom === prevZoom) return;
+
+      const vp = viewportRef.value;
+      if (vp) {
+        const rect = vp.getBoundingClientRect();
+        const mx = ev.clientX - rect.left;
+        const my = ev.clientY - rect.top;
+        const ratio = nextZoom / prevZoom;
+        panX.value = mx - (mx - panX.value) * ratio;
+        panY.value = my - (my - panY.value) * ratio;
+      }
+      zoom.value = nextZoom;
     };
 
     const placingPin = ref(false);
@@ -666,7 +707,7 @@ export default defineComponent({
 
     const createMap = async () => {
       const maps = ensureAtlasMaps();
-      let imageRef = 'maps/eberron/khorvaire-placeholder.svg';
+      let imageRef = DEFAULT_KHORVAIRE_MAP;
 
       if (newMapSource.value === 'db' && newMapFile.value) {
         const dataUrl = await readFileAsDataUrl(newMapFile.value);
@@ -775,6 +816,10 @@ export default defineComponent({
   &--placing {
     cursor: crosshair;
   }
+
+  &--zoomed {
+    touch-action: none;
+  }
 }
 
 .atlas-zoom-controls {
@@ -804,49 +849,66 @@ export default defineComponent({
 
 .atlas-pin {
   position: absolute;
+  width: 0.9%;
+  min-width: 7px;
+  aspect-ratio: 1 / 1;
   transform: translate(-50%, -100%);
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   z-index: 10;
+  overflow: visible;
+
+  // Comfortable invisible hit area so tiny city-scale pins remain easy to click
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
 
   &__marker {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50% 50% 50% 0;
-    transform: rotate(-45deg);
-    background: var(--pin-color, #d4af37);
-    color: #14100e;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-    border: 2px solid #fff;
+    display: block;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center bottom;
+    mask-position: center bottom;
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.95)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
 
-    .q-icon {
-      transform: rotate(45deg);
-    }
+  &:hover &__marker {
+    transform: scale(1.25);
+    transform-origin: center bottom;
   }
 
   &__label {
-    margin-top: 3px;
-    padding: 1px 6px;
-    font-size: 0.72rem;
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%) scale(calc(1 / var(--atlas-zoom, 1)));
+    transform-origin: top center;
+    padding: 1px 5px;
+    font-size: 11px;
     font-weight: 600;
+    line-height: 1.2;
     white-space: nowrap;
     color: #fff;
-    background: rgba(15, 15, 15, 0.82);
+    background: rgba(15, 15, 15, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 3px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
   }
 
   &--highlighted &__marker {
-    transform: rotate(-45deg) scale(1.25);
-    box-shadow: 0 0 0 4px var(--q-primary);
+    transform: scale(1.55);
+    transform-origin: center bottom;
+    filter: drop-shadow(0 0 3px var(--q-primary)) drop-shadow(0 0 1px #000);
   }
 }
 </style>

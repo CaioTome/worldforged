@@ -333,10 +333,18 @@ export const useCampaign = defineStore({
 
           // Load campaign data
           campaign.mode = inferCampaignMode(campaign);
-          if (campaign.mode === 'eberron' && (!Array.isArray(campaign.atlasMaps) || campaign.atlasMaps.length === 0)) {
-            const initialMap = NewDefaultAtlasMap();
-            campaign.atlasMaps = [initialMap];
-            campaign.activeAtlasMapId = initialMap.id;
+          if (campaign.mode === 'eberron') {
+            if (!Array.isArray(campaign.atlasMaps) || campaign.atlasMaps.length === 0) {
+              const initialMap = NewDefaultAtlasMap();
+              campaign.atlasMaps = [initialMap];
+              campaign.activeAtlasMapId = initialMap.id;
+            } else {
+              campaign.atlasMaps.forEach((m) => {
+                if (m.imageSource === 'preset' && m.imageRef === 'maps/eberron/khorvaire-placeholder.svg') {
+                  m.imageRef = 'maps/eberron/khorvaire.webp';
+                }
+              });
+            }
           }
           if (!campaign.character.wealth) {
             campaign.character.wealth = NewWealthTrack();
