@@ -350,6 +350,22 @@
           </div>
         </q-expansion-item>
 
+        <q-expansion-item v-if="activeMode.id === 'eberron'" icon="mdi-compass-rose" :label="$t('eberron.scenarioTitle')">
+          <div class="q-pa-sm q-gutter-sm">
+            <div class="text-caption text-grey-4">{{ $t('eberron.scenarioDesc') }}</div>
+            <q-btn
+              outline
+              dense
+              no-caps
+              color="primary"
+              icon="mdi-shield-crown"
+              :label="$t('eberron.loadFactionsBtn')"
+              class="full-width"
+              @click="loadKhorvaireFactions"
+            />
+          </div>
+        </q-expansion-item>
+
         <q-separator size="lg" />
 
         <q-item>
@@ -1189,6 +1205,35 @@ export default defineComponent({
       });
     };
 
+    const loadKhorvaireFactions = async () => {
+      const { EBERRON_PRESET_FACTIONS } = await import('src/lib/eberronOracles');
+      if (
+        campaign.data.factions.length === 1 &&
+        !campaign.data.factions[0].name.trim() &&
+        !campaign.data.factions[0].projects.trim()
+      ) {
+        campaign.data.factions = [];
+      }
+      for (const pf of EBERRON_PRESET_FACTIONS) {
+        const existing = campaign.data.factions.find(
+          (f) => f.name.trim().toLowerCase() === pf.name.trim().toLowerCase()
+        );
+        if (!existing) {
+          const nf = NewFaction();
+          nf.name = pf.name;
+          nf.projects = pf.projects;
+          nf.colour = pf.colour;
+          campaign.data.factions.push(nf);
+        }
+      }
+      $q.notify({
+        message: t('eberron.factionsLoaded'),
+        color: 'primary',
+        position: 'top',
+        timeout: 2500,
+      });
+    };
+
     const handleCommonwealthClick = () => {
       if (!commonwealthArmed.value) {
         commonwealthArmed.value = true;
@@ -1292,6 +1337,7 @@ export default defineComponent({
       removeRegion,
       commonwealthArmed,
       handleCommonwealthClick,
+      loadKhorvaireFactions,
     };
   },
 });

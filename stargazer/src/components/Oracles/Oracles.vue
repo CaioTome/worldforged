@@ -1,6 +1,16 @@
 <template>
   <div class="content-start items-start">
     <q-expansion-item
+      v-if="activeMode.features.eberronOracles"
+      default-opened
+      class="overflow-hidden oracles q-mb-sm"
+      header-class="text-h6"
+      :label="$t('oracles.categories.eberron')"
+    >
+      <o-eberron class="q-pa-xs" />
+    </q-expansion-item>
+
+    <q-expansion-item
       v-if="activeMode.features.falloutOracles"
       default-opened
       class="overflow-hidden oracles q-mb-sm"
@@ -8,6 +18,16 @@
       :label="$t('oracles.categories.fallout4')"
     >
       <o-fallout4 class="q-pa-xs" />
+    </q-expansion-item>
+
+    <q-expansion-item
+      v-if="activeMode.features.eberronOracles"
+      default-opened
+      class="overflow-hidden oracles q-mb-sm"
+      header-class="text-h6"
+      :label="$t('oracles.categories.eberron')"
+    >
+      <o-eberron class="q-pa-xs" />
     </q-expansion-item>
 
     <q-expansion-item
@@ -132,7 +152,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref } from 'vue';
+import { computed, defineAsyncComponent, defineComponent, ref } from 'vue';
 
 import { ICustomOracle } from '../models';
 
@@ -144,7 +164,9 @@ import { NewCustomOracle } from 'src/lib/oracles';
 import { translateKey } from 'src/i18n';
 import { deepCopy } from 'src/lib/util';
 
-import OFallout4 from './OFallout4.vue';
+const OFallout4 = defineAsyncComponent(() => import('./OFallout4.vue'));
+const OWasteforged = defineAsyncComponent(() => import('./OWasteforged.vue'));
+const OEberron = defineAsyncComponent(() => import('./OEberron.vue'));
 import OPlanet from './OPlanet.vue';
 import OSettlement from './OSettlement.vue';
 import OStarship from './OStarship.vue';
@@ -158,13 +180,13 @@ import OLocationTheme from './OLocationTheme.vue';
 import OMisc from './OMisc.vue';
 import OCustom from './OCustom.vue';
 import OEditor from './OEditor.vue';
-import OWasteforged from './OWasteforged.vue';
 
 export default defineComponent({
   name: 'Oracles',
   components: {
     OFallout4,
     OWasteforged,
+    OEberron,
     OCore,
     OCreature,
     OPlanet,
