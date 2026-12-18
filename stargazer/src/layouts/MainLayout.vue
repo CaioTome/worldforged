@@ -1,20 +1,38 @@
 <template>
   <q-layout view="hHh lpR fFf" :class="{ crt: crt }">
-    <q-header class="pip-header text-primary" height-hint="104">
-      <q-toolbar class="pip-toolbar">
-        <q-btn dense flat icon="menu" color="primary" @click="toggleLeftDrawer" />
+    <q-header :class="isPipboyLayout ? 'pip-header text-primary' : 'bg-dark text-white classic-header'" :height-hint="isPipboyLayout ? 104 : 92">
+      <q-toolbar :class="isPipboyLayout ? 'pip-toolbar' : ''">
+        <q-btn dense flat icon="menu" :color="isPipboyLayout ? 'primary' : 'white'" @click="toggleLeftDrawer" />
 
         <q-toolbar-title class="sf-header text-h6 row items-center no-wrap" :class="{ ellipsis: $q.screen.lt.sm }">
-          <pip-icon name="fo4:marker/vault" size="24px" class="q-mr-sm" />
-          <span class="pip-brand-title">{{ $t('nav.appTitle') }}</span>
-          <span v-if="$q.screen.gt.xs" class="pip-brand-model q-ml-sm">3000 MK IV</span>
+          <pip-icon v-if="isPipboyLayout" name="fo4:marker/vault" size="24px" class="q-mr-sm" />
+          <q-icon v-else :name="activeMode.icon" size="22px" color="primary" class="q-mr-sm" />
+          <span :class="isPipboyLayout ? 'pip-brand-title' : ''">
+            {{ isPipboyLayout ? $t('nav.appTitle') : 'WORLDFORGED' }}
+          </span>
+          <span v-if="$q.screen.gt.xs && isPipboyLayout" class="pip-brand-model q-ml-sm">3000 MK IV</span>
+          <span v-else-if="$q.screen.gt.xs" class="classic-brand-mode q-ml-sm text-primary">
+            | {{ $t(activeMode.labelKey).toUpperCase() }}
+          </span>
         </q-toolbar-title>
 
-        <q-btn v-if="isSaving" icon="save" flat dense disable color="primary" />
-        <q-btn icon="search" flat dense color="primary" @click="showQuickSearch = true">
+        <q-btn v-if="isSaving" icon="save" flat dense disable :color="isPipboyLayout ? 'primary' : 'white'" />
+        <q-btn-toggle
+          v-model="currentLocale"
+          :options="localeOptions"
+          dense
+          flat
+          unelevated
+          no-caps
+          toggle-color="primary"
+          :color="isPipboyLayout ? 'primary' : 'grey-5'"
+          class="q-mr-xs"
+          data-testid="locale-switcher"
+        />
+        <q-btn icon="search" flat dense :color="isPipboyLayout ? 'primary' : 'white'" @click="showQuickSearch = true">
           <q-tooltip>{{ $t('quickSearch.tooltip') }}</q-tooltip>
         </q-btn>
-        <q-btn icon="mdi-dice-6" flat dense color="primary" @click="showRoller = !showRoller">
+        <q-btn icon="mdi-dice-6" flat dense :color="isPipboyLayout ? 'primary' : 'white'" @click="showRoller = !showRoller">
           <q-tooltip>{{ $t('nav.toggleRoller') }}</q-tooltip>
         </q-btn>
 
@@ -22,36 +40,56 @@
           <q-tooltip>{{ $t('nav.toggleDelete') }}</q-tooltip>
         </q-toggle>
 
-        <q-btn dense flat color="primary" icon="edit_note" @click="toggleRightDrawer">
+        <q-btn dense flat :color="isPipboyLayout ? 'primary' : 'white'" icon="edit_note" @click="toggleRightDrawer">
           <q-tooltip>{{ $t('nav.toggleRightDrawer') }} (Ctrl+B)</q-tooltip>
         </q-btn>
       </q-toolbar>
 
-      <!-- Desktop 5 Canonical Pip-Boy Tabs: STAT | INV | DATA | MAP | RADIO -->
-      <div v-if="$q.screen.gt.xs" class="pip-main-tabs row items-center justify-center no-wrap">
-        <router-link
-          v-for="tab in pipMainTabs"
-          :key="tab.id"
-          :to="tab.to"
-          class="pip-main-tab pip-mono"
-          :class="{ 'pip-main-tab--active': activePipTab === tab.id }"
-        >
-          {{ $t(tab.labelKey) }}
-        </router-link>
-      </div>
+      <!-- Pip-Boy Layout: 5 Canonical Tabs STAT | INV | DATA | MAP | RADIO -->
+      <template v-if="isPipboyLayout">
+        <div v-if="$q.screen.gt.xs" class="pip-main-tabs row items-center justify-center no-wrap">
+          <router-link
+            v-for="tab in pipMainTabs"
+            :key="tab.id"
+            :to="tab.to"
+            class="pip-main-tab pip-mono"
+            :class="{ 'pip-main-tab--active': activePipTab === tab.id }"
+          >
+            {{ $t(tab.labelKey) }}
+          </router-link>
+        </div>
 
-      <!-- Contextual Sub-Tabs (Fallout 4 style) when inside DATA -->
-      <div v-if="activePipTab === 'data'" class="pip-sub-tabs row items-center justify-center q-gutter-xs">
-        <router-link
-          v-for="sub in dataSubTabs"
-          :key="sub.to"
-          :to="sub.to"
-          class="pip-sub-tab pip-mono"
-          :class="{ 'pip-sub-tab--active': currentPath === sub.to }"
-        >
-          {{ $t(sub.labelKey) }}
-        </router-link>
-      </div>
+        <!-- Contextual Sub-Tabs (Fallout 4 style) when inside DATA -->
+        <div v-if="activePipTab === 'data'" class="pip-sub-tabs row items-center justify-center q-gutter-xs">
+          <router-link
+            v-for="sub in dataSubTabs"
+            :key="sub.to"
+            :to="sub.to"
+            class="pip-sub-tab pip-mono"
+            :class="{ 'pip-sub-tab--active': currentPath === sub.to }"
+          >
+            {{ $t(sub.labelKey) }}
+          </router-link>
+        </div>
+      </template>
+
+      <!-- Classic Layout (Starforged & Eberron) -->
+      <q-tabs
+        v-else-if="$q.screen.gt.xs"
+        align="center"
+        dense
+        active-color="primary"
+        indicator-color="primary"
+        class="classic-tabs"
+      >
+        <q-route-tab to="/campaign" :label="$t('nav.campaign')" />
+        <q-route-tab v-if="config.data.journalTab" to="/journal" :label="$t('nav.journal')" />
+        <q-route-tab to="/" :label="campaign.data.character?.name || $t('nav.mobileCharacter')" />
+        <q-route-tab to="/assets" :label="$t('assets.title')" />
+        <q-route-tab to="/challenges" :label="$t('nav.challenges')" />
+        <q-route-tab to="/combat" :label="$t('nav.combat')" />
+        <q-route-tab to="/sector" :label="$t('nav.sector')" />
+      </q-tabs>
     </q-header>
 
     <q-drawer elevated overlay v-model="leftDrawerOpen" side="left" bordered>
@@ -86,7 +124,7 @@
           debounce="300"
         />
       </div>
-      <q-btn class="full-width" :label="$t('nav.newCampaign')" flat @click="addCampaign" icon-right="add" />
+      <q-btn class="full-width" :label="$t('nav.newCampaign')" flat @click="showNewCampaignDialog = true" icon-right="add" data-testid="new-campaign-btn" />
       <q-list>
         <q-item
           class="items-center"
@@ -96,8 +134,14 @@
           clickable
           v-ripple
         >
-          <q-item-section @click="config.data.current = item.id" class="row full-width no-wrap">
-            {{ formatCampaignIndexName(item.name) }}
+          <q-item-section @click="config.data.current = item.id" class="row full-width items-center no-wrap q-gutter-x-xs">
+            <q-badge
+              color="secondary"
+              text-color="primary"
+              class="col-shrink"
+              :label="modeBadge(item.mode)"
+            />
+            <span class="col ellipsis">{{ formatCampaignIndexName(item.name) }}</span>
           </q-item-section>
           <q-item-section class="col-shrink" v-if="config.data.index.length > 1 && config.data.edit">
             <q-btn
@@ -201,7 +245,7 @@
               dense
               outlined
               :label="$t('nav.themePreset')"
-              :model-value="config.data.theme.preset"
+              :model-value="currentTheme.preset"
               @update:model-value="selectThemePreset"
               :options="themePresetOptions"
               map-options
@@ -214,14 +258,14 @@
                   dense
                   outlined
                   :label="$t(field.labelKey)"
-                  :model-value="config.data.theme[field.key]"
+                  :model-value="currentTheme[field.key]"
                   @update:model-value="(val) => updateThemeColor(field.key, String(val || ''))"
                 >
                   <template v-slot:append>
-                    <q-icon name="colorize" class="cursor-pointer" :style="{ color: config.data.theme[field.key] }">
+                    <q-icon name="colorize" class="cursor-pointer" :style="{ color: currentTheme[field.key] }">
                       <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                         <q-color
-                          :model-value="config.data.theme[field.key]"
+                          :model-value="currentTheme[field.key]"
                           @update:model-value="(val) => updateThemeColor(field.key, String(val || ''))"
                         />
                       </q-popup-proxy>
@@ -231,7 +275,7 @@
               </div>
             </div>
 
-            <q-toggle v-model="config.data.crtMode" :label="$t('nav.crtMode')" dense />
+            <q-toggle v-if="activeMode.features.crtEffects" v-model="config.data.crtMode" :label="$t('nav.crtMode')" dense />
 
             <q-btn
               flat
@@ -290,7 +334,7 @@
           </div>
         </q-expansion-item>
 
-        <q-expansion-item icon="mdi-earth" :label="$t('nav.scenario')">
+        <q-expansion-item v-if="activeMode.id === 'wasteforged'" icon="mdi-earth" :label="$t('nav.scenario')">
           <div class="q-pa-sm q-gutter-sm">
             <div class="text-caption text-grey-4">{{ $t('nav.commonwealthDesc') }}</div>
             <q-btn
@@ -326,9 +370,9 @@
           </q-item-section>
         </q-item>
 
-        <q-item>
+        <q-item v-if="activeMode.features.hazardTrack">
           <q-item-section avatar>
-            <q-toggle v-model="config.data.radiationTrack" :label="$t('nav.radiationTrack')" />
+            <q-toggle v-model="config.data.radiationTrack" :label="hazardTrackLabel" />
           </q-item-section>
         </q-item>
 
@@ -474,13 +518,13 @@
       </router-view>
     </q-page-container>
 
-    <!-- Diegetic Pip-Boy Telemetry Footer (Desktop) + 5-Tab Bottom Nav (Mobile) -->
-    <q-footer class="pip-footer text-primary">
-      <div class="pip-telemetry-bar pip-mono row items-center justify-between no-wrap q-px-sm">
+    <!-- Diegetic Pip-Boy Telemetry Footer (Desktop) + Bottom Nav (Mobile) -->
+    <q-footer :class="isPipboyLayout ? 'pip-footer text-primary' : 'bg-dark text-white classic-footer'">
+      <div v-if="isPipboyLayout" class="pip-telemetry-bar pip-mono row items-center justify-between no-wrap q-px-sm">
         <div class="row items-center q-gutter-x-sm no-wrap pip-telemetry-items">
           <span class="pip-telemetry-chip">
             {{ $t('nav.telemetry.hp') }} <b>{{ telemetryHp }}</b>
-            <span v-if="config.data.radiationTrack && telemetryRadBlocks > 0" class="pip-rad-badge q-ml-xs">
+            <span v-if="activeMode.features.hazardTrack && config.data.radiationTrack && telemetryRadBlocks > 0" class="pip-rad-badge q-ml-xs">
               {{ $t('nav.telemetry.rad') }} {{ telemetryRadBlocks }}X
             </span>
           </span>
@@ -512,7 +556,7 @@
         />
       </div>
 
-      <div v-if="$q.screen.lt.sm" class="pip-mobile-tabs row items-center justify-around no-wrap">
+      <div v-if="$q.screen.lt.sm && isPipboyLayout" class="pip-mobile-tabs row items-center justify-around no-wrap">
         <router-link
           v-for="tab in pipMainTabs"
           :key="tab.id"
@@ -523,6 +567,13 @@
           {{ $t(tab.labelKey) }}
         </router-link>
       </div>
+      <q-tabs v-else-if="$q.screen.lt.sm" dense active-color="primary" indicator-color="primary" align="justify">
+        <q-route-tab to="/" icon="mdi-account" />
+        <q-route-tab to="/assets" icon="mdi-cards" />
+        <q-route-tab to="/challenges" icon="mdi-sword-cross" />
+        <q-route-tab to="/combat" icon="mdi-shield-sword" />
+        <q-route-tab to="/sector" icon="mdi-map" />
+      </q-tabs>
     </q-footer>
 
     <q-dialog v-model="showDataLoad" :maximized="$q.screen.lt.sm || $q.platform.is.mobile">
@@ -687,16 +738,22 @@
 
     <roller v-model="showRoller" :btnSize="btnSize" />
     <quick-search-modal v-model="showQuickSearch" />
+    <new-campaign-dialog
+      v-model="showNewCampaignDialog"
+      :default-mode="activeMode.id"
+      @create="handleCreateCampaign"
+    />
   </q-layout>
 </template>
 
 <script lang="ts">
 import { ref, defineComponent, computed, nextTick, onMounted, onUnmounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 
-import { ERegion, IThemeConfig } from 'src/components/models';
-import { defaultTheme, THEME_PRESETS } from 'src/lib/theme';
+import { AppLocale, CampaignMode, ERegion, IThemeConfig, isAppLocale } from 'src/components/models';
+import { defaultTheme, getModeThemePresets } from 'src/lib/theme';
+import { getModeDefinition } from 'src/modes';
 import { defaultRegions } from 'src/lib/config';
 import { NewFaction } from 'src/lib/campaign';
 import { getAbstractWealthValue, getEffectiveContaminationBlocks } from 'src/lib/wasteforgedHelpers';
@@ -722,12 +779,13 @@ import Journal from 'src/components/Journal/Journal.vue';
 import ReferenceDictionary from 'src/components/Reference/ReferenceDictionary.vue';
 import QuickSearchModal from 'src/components/Widgets/QuickSearchModal.vue';
 import PipIcon from 'src/components/Widgets/PipIcon.vue';
+import NewCampaignDialog from 'src/components/Widgets/NewCampaignDialog.vue';
 import { useOracles } from 'src/store/oracles';
 
 type PipTabId = 'stat' | 'inv' | 'data' | 'map' | 'radio';
 
 export default defineComponent({
-  components: { Oracles, Moves, Roller, Journal, ReferenceDictionary, QuickSearchModal, PipIcon },
+  components: { Oracles, Moves, Roller, Journal, ReferenceDictionary, QuickSearchModal, PipIcon, NewCampaignDialog },
   setup() {
     const leftDrawerOpen = ref(false);
     const oraclesOpen = ref(false);
@@ -738,6 +796,38 @@ export default defineComponent({
     const config = useConfig();
     const $q = useQuasar();
     const route = useRoute();
+    const router = useRouter();
+
+    const activeMode = computed(() => getModeDefinition(campaign.data.mode));
+    const isPipboyLayout = computed(() => activeMode.value.navLayout === 'pipboy');
+
+    const currentLocale = computed<AppLocale>({
+      get: () => (isAppLocale(config.data.locale) ? config.data.locale : 'pt-BR'),
+      set: (val: AppLocale) => {
+        config.data.locale = val;
+      },
+    });
+    const localeOptions = [
+      { label: 'PT', value: 'pt-BR' },
+      { label: 'EN', value: 'en-US' },
+    ];
+
+    const modeBadge = (mode?: CampaignMode): string => getModeDefinition(mode).badge;
+
+    const showNewCampaignDialog = ref(false);
+    const handleCreateCampaign = async (payload: { name: string; mode: CampaignMode }) => {
+      await campaign.new(payload.mode, payload.name);
+      leftDrawerOpen.value = false;
+    };
+
+    watch(
+      () => activeMode.value.features.radioTab,
+      (hasRadio) => {
+        if (!hasRadio && route.path.startsWith('/radio')) {
+          void router.replace('/');
+        }
+      }
+    );
 
     const currentPath = computed(() => route.path || '/');
     const pipMainTabs: Array<{ id: PipTabId; to: string; labelKey: string }> = [
@@ -902,8 +992,7 @@ export default defineComponent({
       window.removeEventListener('keydown', onKeyDown);
     });
     const crt = computed((): boolean => {
-      const sectorName = campaign.data.sectors[config.data.sector]?.name || '';
-      return Boolean(config.data.crtMode) || /bebop|vault|pip/i.test(sectorName);
+      return activeMode.value.features.crtEffects && Boolean(config.data.crtMode);
     });
 
     const sortedCampaignIndex = computed(() =>
@@ -938,16 +1027,29 @@ export default defineComponent({
       });
     });
 
-    const themePresetOptions = computed(() => [
-      { label: t('nav.themePresets.pipBoyGreen'), value: 'pipBoyGreen' },
-      { label: t('nav.themePresets.mojaveAmber'), value: 'mojaveAmber' },
-      { label: t('nav.themePresets.vaultTecBlue'), value: 'vaultTecBlue' },
-      { label: t('nav.themePresets.instituteWhite'), value: 'instituteWhite' },
-      { label: t('nav.themePresets.brotherhoodSteel'), value: 'brotherhoodSteel' },
-      { label: t('nav.themePresets.railroad'), value: 'railroad' },
-      { label: t('nav.themePresets.minutemen'), value: 'minutemen' },
-      { label: t('nav.themePresets.custom'), value: 'custom' },
-    ]);
+    const hazardTrackLabel = computed(() =>
+      activeMode.value.id === 'eberron' ? t('settings.radiationTrack') : t('nav.radiationTrack')
+    );
+
+    const currentTheme = computed<IThemeConfig>(() => {
+      const modeId = activeMode.value.id;
+      return (
+        campaign.data.theme ||
+        config.data.themesByMode?.[modeId] ||
+        defaultTheme(modeId)
+      );
+    });
+
+    const themePresetOptions = computed(() => {
+      const presets = getModeThemePresets(activeMode.value.id);
+      return [
+        ...Object.keys(presets).map((key) => ({
+          label: t(`nav.themePresets.${key}`),
+          value: key,
+        })),
+        { label: t('nav.themePresets.custom'), value: 'custom' },
+      ];
+    });
 
     const themeColorFields: Array<{ key: keyof Omit<IThemeConfig, 'preset' | 'hazard'>; labelKey: string }> = [
       { key: 'primary', labelKey: 'nav.themePrimary' },
@@ -957,21 +1059,33 @@ export default defineComponent({
       { key: 'text', labelKey: 'nav.themeText' },
     ];
 
+    const saveModeTheme = (nextTheme: IThemeConfig) => {
+      const modeId = activeMode.value.id;
+      if (!config.data.themesByMode) {
+        config.data.themesByMode = {};
+      }
+      config.data.themesByMode[modeId] = { ...nextTheme };
+      config.data.theme = { ...nextTheme };
+      campaign.data.theme = { ...nextTheme };
+    };
+
     const selectThemePreset = (presetKey: string) => {
-      const preset = THEME_PRESETS[presetKey];
+      const presets = getModeThemePresets(activeMode.value.id);
+      const preset = presets[presetKey];
       if (preset) {
-        config.data.theme = { preset: presetKey, ...preset };
+        saveModeTheme({ preset: presetKey, ...preset });
       }
     };
 
     const updateThemeColor = (key: keyof Omit<IThemeConfig, 'preset' | 'hazard'>, value: string) => {
-      if (!config.data.theme) config.data.theme = defaultTheme();
-      config.data.theme[key] = value;
-      config.data.theme.preset = 'custom';
+      const base = { ...currentTheme.value };
+      base[key] = value;
+      base.preset = 'custom';
+      saveModeTheme(base);
     };
 
     const restoreDefaultTheme = () => {
-      config.data.theme = defaultTheme();
+      saveModeTheme(defaultTheme(activeMode.value.id));
     };
 
     const newRegionName = ref('');
@@ -1132,6 +1246,15 @@ export default defineComponent({
 
       addCampaign,
       removeCampaign,
+      showNewCampaignDialog,
+      handleCreateCampaign,
+      activeMode,
+      isPipboyLayout,
+      currentLocale,
+      localeOptions,
+      modeBadge,
+      currentTheme,
+      hazardTrackLabel,
       showCampaignDelete,
       campaignToDelete,
       campaignToDeleteName,
@@ -1193,6 +1316,22 @@ export default defineComponent({
   background: var(--pip-bg-deep) !important
   border-bottom: 2px solid var(--pip-phosphor)
   box-shadow: 0 2px 12px var(--pip-glow-soft)
+
+.classic-header
+  background: var(--sf-dark-bg) !important
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12)
+
+.classic-brand-mode
+  font-size: 0.9rem
+  letter-spacing: 0.08em
+  opacity: 0.9
+
+.classic-tabs
+  border-top: 1px solid rgba(255, 255, 255, 0.08)
+
+.classic-footer
+  background: var(--sf-dark-bg) !important
+  border-top: 1px solid rgba(255, 255, 255, 0.12)
 
 .pip-toolbar
   min-height: 44px

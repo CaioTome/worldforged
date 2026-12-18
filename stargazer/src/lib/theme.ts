@@ -1,67 +1,21 @@
 import { Dark, setCssVar } from 'quasar';
-import { IThemeConfig } from 'src/components/models';
+import { CampaignMode, IThemeConfig } from 'src/components/models';
+import { getModeDefinition, MODE_LIST } from 'src/modes';
 
-export const THEME_PRESETS: Record<string, Omit<IThemeConfig, 'preset'>> = {
-  pipBoyGreen: {
-    primary: '#18ff62',
-    secondary: '#0c2e16',
-    dark: '#040c06',
-    card: '#09170c',
-    text: '#c8ffd8',
-    hazard: '#b8ff29',
+export const THEME_PRESETS: Record<string, Omit<IThemeConfig, 'preset'>> = MODE_LIST.reduce(
+  (acc, modeDef) => {
+    Object.assign(acc, modeDef.themePresets);
+    return acc;
   },
-  mojaveAmber: {
-    primary: '#ffb642',
-    secondary: '#33220a',
-    dark: '#0d0904',
-    card: '#1a1207',
-    text: '#ffeacc',
-    hazard: '#ff6f3c',
-  },
-  vaultTecBlue: {
-    primary: '#4dc3ff',
-    secondary: '#123c73',
-    dark: '#051329',
-    card: '#0a1f42',
-    text: '#e6f4ff',
-    hazard: '#ffd52e',
-  },
-  instituteWhite: {
-    primary: '#c62828',
-    secondary: '#e2e8f0',
-    dark: '#f5f7fa',
-    card: '#ffffff',
-    text: '#111827',
-    hazard: '#ea580c',
-  },
-  brotherhoodSteel: {
-    primary: '#ff8f33',
-    secondary: '#2b303a',
-    dark: '#0e1116',
-    card: '#171c24',
-    text: '#e5e9f0',
-    hazard: '#ef4444',
-  },
-  railroad: {
-    primary: '#e05a47',
-    secondary: '#2d2320',
-    dark: '#100c0b',
-    card: '#1b1513',
-    text: '#f5e6d3',
-    hazard: '#f59e0b',
-  },
-  minutemen: {
-    primary: '#60a5fa',
-    secondary: '#1e3a5f',
-    dark: '#07111f',
-    card: '#0e1e36',
-    text: '#f3ead8',
-    hazard: '#eab308',
-  },
-};
+  {} as Record<string, Omit<IThemeConfig, 'preset'>>
+);
+
+export function getModeThemePresets(mode?: CampaignMode): Record<string, Omit<IThemeConfig, 'preset'>> {
+  return getModeDefinition(mode).themePresets;
+}
 
 function parseHexRgb(hex: string): [number, number, number] {
-  const clean = (hex || '#18ff62').trim().replace(/^#/, '');
+  const clean = (hex || '#81a1c1').trim().replace(/^#/, '');
   if (/^[0-9a-fA-F]{6}$/.test(clean)) {
     return [
       parseInt(clean.slice(0, 2), 16),
@@ -76,7 +30,7 @@ function parseHexRgb(hex: string): [number, number, number] {
       parseInt(clean[2] + clean[2], 16),
     ];
   }
-  return [24, 255, 98];
+  return [129, 161, 193];
 }
 
 function rgbToHex(r: number, g: number, b: number): string {
@@ -113,15 +67,18 @@ export function computePhosphorMatrix(hexColor: string): string {
   ].join(' ');
 }
 
-export function defaultTheme(): IThemeConfig {
+export function defaultTheme(mode?: CampaignMode): IThemeConfig {
+  const def = getModeDefinition(mode);
+  const presetKey = def.defaultThemePreset;
+  const preset = def.themePresets[presetKey] || Object.values(def.themePresets)[0];
   return {
-    preset: 'pipBoyGreen',
-    ...THEME_PRESETS.pipBoyGreen,
+    preset: presetKey,
+    ...preset,
   };
 }
 
-export function applyTheme(theme?: IThemeConfig): void {
-  const t = { ...defaultTheme(), ...(theme || {}) };
+export function applyTheme(theme?: IThemeConfig, mode?: CampaignMode): void {
+  const t = { ...defaultTheme(mode), ...(theme || {}) };
   setCssVar('primary', t.primary);
   setCssVar('secondary', t.secondary);
   setCssVar('positive', t.primary);

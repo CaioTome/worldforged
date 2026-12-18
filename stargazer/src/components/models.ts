@@ -133,6 +133,7 @@ export interface IConfig {
   weirdnessMode?: WeirdnessMode;
   locale?: AppLocale;
   theme?: IThemeConfig;
+  themesByMode?: Partial<Record<CampaignMode, IThemeConfig>>;
   regions?: IRegionConfig[];
   map: {
     height: number;

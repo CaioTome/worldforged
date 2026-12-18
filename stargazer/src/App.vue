@@ -1,6 +1,7 @@
 <template>
-  <!-- Global Scaleform-style multiplicative phosphor SVG filter for FO4Icons & monochrome assets -->
+  <!-- Global Scaleform-style multiplicative phosphor SVG filter (Wasteforged / Pip-Boy only) -->
   <svg
+    v-if="activeMode.features.crtEffects"
     aria-hidden="true"
     focusable="false"
     style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none"
@@ -26,9 +27,10 @@ import { defineComponent, watch, ref, onMounted, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { AppLocale, isAppLocale } from './components/models';
-import { applyRuntimeLocale } from './i18n';
+import { applyModeI18n, applyRuntimeLocale } from './i18n';
 import { getCurrentStarforged } from './lib/dataforged';
-import { applyTheme, computePhosphorMatrix } from './lib/theme';
+import { applyTheme, computePhosphorMatrix, defaultTheme } from './lib/theme';
+import { getModeDefinition } from './modes';
 import { useConfig } from './store/config';
 import { useCampaign } from './store/campaign';
 import { useAssets } from './store/assets';
@@ -63,6 +65,9 @@ export default defineComponent({
     $q.dark.set(true);
 
     const campaign = useCampaign();
+    const config = useConfig();
+
+    const activeMode = computed(() => getModeDefinition(campaign.data.mode));
 
     const renderIntro = async () => {
       await writeLine(t('app.boot.booting'));
@@ -71,8 +76,6 @@ export default defineComponent({
       await skippableSleep(500);
       await writeLine(t('app.boot.loading'));
       await skippableSleep(500);
-      // await writeLine('::synchronising...');
-      //await skippableSleep(500);
       await writeLine(t('app.boot.welcome', { name: (campaign.data.character.name || '').toUpperCase() }));
       await sleep(500);
     };
@@ -87,32 +90,71 @@ export default defineComponent({
       await oracles.populateStore().catch((err) => console.log(err));
     };
 
-    const config = useConfig();
+    const resolveActiveTheme = () => {
+      const modeId = activeMode.value.id;
+      const modeTheme =
+        campaign.data.theme ||
+        config.data.themesByMode?.[modeId] ||
+        defaultTheme(modeId);
+      return modeTheme;
+    };
 
     onMounted(async () => {
-      if (config.data.skipBoot) {
-        await initialiseData();
-      } else {
-        await Promise.all([initialiseData(), renderIntro()]);
+      await initialiseData();
+      const locale: AppLocale = isAppLocale(config.data.locale) ? config.data.locale : 'pt-BR';
+      applyModeI18n(locale, activeMode.value.id);
+      if (typeof document !== 'undefined') {
+        document.documentElement.dataset.mode = activeMode.value.id;
+      }
+      applyTheme(resolveActiveTheme(), activeMode.value.id);
+
+      if (activeMode.value.features.bootScreen && !config.data.skipBoot) {
+        await renderIntro();
       }
       loaded.value = true;
     });
 
     watch(
-      () => config.$state.data.locale,
-      (newLocale) => {
-        const target: AppLocale = isAppLocale(newLocale) ? newLocale : 'pt-BR';
-        applyRuntimeLocale(target);
+      () => campaign.data.mode,
+      (newMode) => {
+        const modeDef = getModeDefinition(newMode);
+        if (typeof document !== 'undefined') {
+          document.documentElement.dataset.mode = modeDef.id;
+        }
+        const locale: AppLocale = isAppLocale(config.data.locale) ? config.data.locale : 'pt-BR';
+        applyModeI18n(locale, modeDef.id);
+        const modeTheme =
+          campaign.data.theme ||
+          config.data.themesByMode?.[modeDef.id] ||
+          defaultTheme(modeDef.id);
+        applyTheme(modeTheme, modeDef.id);
       },
       { immediate: true }
     );
 
     watch(
-      () => config.$state.data.theme,
-      (newTheme) => {
-        applyTheme(newTheme);
+      () => config.$state.data.locale,
+      (newLocale) => {
+        const target: AppLocale = isAppLocale(newLocale) ? newLocale : 'pt-BR';
+        applyRuntimeLocale(target, activeMode.value.id);
       },
-      { deep: true, immediate: true }
+      { immediate: true }
+    );
+
+    watch(
+      () => config.$state.data.themesByMode,
+      () => {
+        applyTheme(resolveActiveTheme(), activeMode.value.id);
+      },
+      { deep: true }
+    );
+
+    watch(
+      () => campaign.data.theme,
+      () => {
+        applyTheme(resolveActiveTheme(), activeMode.value.id);
+      },
+      { deep: true }
     );
 
     watch(
@@ -141,15 +183,18 @@ export default defineComponent({
       { deep: true }
     );
 
-    const crtEnabled = computed(() => Boolean(config.data.crtMode));
+    const crtEnabled = computed(
+      () => activeMode.value.features.crtEffects && Boolean(config.data.crtMode)
+    );
     const phosphorMatrix = computed(() =>
-      computePhosphorMatrix(config.data.theme?.primary || '#18ff62')
+      computePhosphorMatrix(resolveActiveTheme().primary || '#18ff62')
     );
 
     return {
       skipIntro,
       loaded,
       msg,
+      activeMode,
       crtEnabled,
       phosphorMatrix,
     };

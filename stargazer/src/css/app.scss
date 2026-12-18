@@ -100,23 +100,28 @@ textarea {
   height: 100%;
 }
 
-.q-tab__label,
+[data-mode='wasteforged'] .q-tab__label,
 .pip-mono,
 .wf-mono {
   font-family: ShareTechMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .sf-header {
-  font-family: ShareTechMono, Teko, monospace;
-  letter-spacing: 0.06em;
+  font-family: Teko, Encode, sans-serif;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-// Scaleform-style phosphor filter applied across all img icons and HexMap SVG images
-.pip-icon,
-.q-icon img,
-svg g.icons image,
-svg image.ship {
+[data-mode='wasteforged'] .sf-header {
+  font-family: ShareTechMono, Teko, monospace;
+  letter-spacing: 0.06em;
+}
+
+// Scaleform-style phosphor filter applied ONLY in Wasteforged / Pip-Boy mode
+[data-mode='wasteforged'] .pip-icon,
+[data-mode='wasteforged'] .q-icon img,
+[data-mode='wasteforged'] svg g.icons image,
+[data-mode='wasteforged'] svg image.ship {
   filter: url(#pipboy-phosphor) drop-shadow(0 0 3px var(--pip-glow));
 }
 
@@ -205,8 +210,8 @@ svg image.ship {
   border-radius: 2px;
 }
 
-// Subtle flicker-free CRT scanline overlay (enabled by default, toggleable)
-.crt::before {
+// Subtle flicker-free CRT scanline overlay (scoped to Wasteforged mode)
+[data-mode='wasteforged'] .crt::before {
   content: ' ';
   display: block;
   position: fixed;
@@ -226,7 +231,7 @@ svg image.ship {
   pointer-events: none;
 }
 
-.crt::after {
+[data-mode='wasteforged'] .crt::after {
   content: ' ';
   display: block;
   position: fixed;

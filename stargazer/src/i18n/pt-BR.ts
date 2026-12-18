@@ -58,7 +58,7 @@ const ptBR: MessageSchema = {
     nothingHere: 'Ops. Nada por aqui...',
   },
   nav: {
-    appTitle: 'PIP-BOY',
+    appTitle: 'WORLDFORGED',
     pipTabs: {
       stat: 'EST',
       inv: 'INV',
@@ -90,8 +90,8 @@ const ptBR: MessageSchema = {
     campaign: 'Campanha',
     journal: 'Diário',
     challenges: 'Desafios',
-    combat: 'V.A.T.S.',
-    sector: 'Mapa',
+    combat: 'Combate',
+    sector: 'Setor',
     oraclesHeader: 'ORÁCULOS',
     movesHeader: 'MOVIMENTOS',
     referenceHeader: 'REFERÊNCIA',
@@ -126,6 +126,10 @@ const ptBR: MessageSchema = {
     appearance: 'Aparência & Cores',
     themePreset: 'Tema Predefinido',
     themePresets: {
+      nord: 'Nord (Starforged)',
+      amber: 'Âmbar',
+      emerald: 'Esmeralda',
+      highContrast: 'Alto Contraste',
       pipBoyGreen: 'Verde Pip-Boy Clássico',
       mojaveAmber: 'Âmbar Mojave (FO:NV)',
       vaultTecBlue: 'Azul Vault-Tec',
@@ -133,6 +137,10 @@ const ptBR: MessageSchema = {
       brotherhoodSteel: 'Irmandade do Aço',
       railroad: 'Ferrovia',
       minutemen: 'Minutemen',
+      sharnBrass: 'Bronze de Sharn',
+      khorvaireParchment: 'Pergaminho de Khorvaire',
+      mournlandMist: 'Névoa do Luto',
+      silverFlame: 'Chama Prateada',
       custom: 'Personalizado',
     },
     themePrimary: 'Primária',
@@ -961,6 +969,25 @@ const ptBR: MessageSchema = {
       empty: 'vazio',
       passage: 'passagem',
       location: 'local',
+    },
+  },
+  modes: {
+    dialogTitle: 'Nova Campanha',
+    campaignNameLabel: 'Nome da campanha (opcional)',
+    campaignNameHint: 'Deixe em branco para um nome automático',
+    selectMode: 'Escolha o modo da campanha',
+    createBtn: 'Criar Campanha',
+    starforged: {
+      label: 'Starforged',
+      description: 'Ficção científica e exploração espacial com Verdades, mapa de setor e temas clássicos.',
+    },
+    wasteforged: {
+      label: 'Wasteforged',
+      description: 'Interface pós-apocalíptica Pip-Boy 3000 Mk IV com radiação, sucata, rádio e oráculos FO4.',
+    },
+    eberron: {
+      label: 'Eberron',
+      description: 'Fantasia noir magitech com mapas ilustrados de RPG, marcador universal e Casas Marcadas.',
     },
   },
 };

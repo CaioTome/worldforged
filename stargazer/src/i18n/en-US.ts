@@ -56,7 +56,7 @@ const enUS = {
     nothingHere: 'Oops. Nothing here...',
   },
   nav: {
-    appTitle: 'PIP-BOY',
+    appTitle: 'WORLDFORGED',
     pipTabs: {
       stat: 'STAT',
       inv: 'INV',
@@ -88,8 +88,8 @@ const enUS = {
     campaign: 'Campaign',
     journal: 'Journal',
     challenges: 'Challenges',
-    combat: 'V.A.T.S.',
-    sector: 'Map',
+    combat: 'Combat',
+    sector: 'Sector',
     oraclesHeader: 'ORACLES',
     movesHeader: 'MOVES',
     referenceHeader: 'REFERENCE',
@@ -124,6 +124,10 @@ const enUS = {
     appearance: 'Appearance & Colors',
     themePreset: 'Theme Preset',
     themePresets: {
+      nord: 'Nord (Starforged)',
+      amber: 'Amber',
+      emerald: 'Emerald',
+      highContrast: 'High Contrast',
       pipBoyGreen: 'Pip-Boy Green (Classic)',
       mojaveAmber: 'Mojave Amber (FO:NV)',
       vaultTecBlue: 'Vault-Tec Blue',
@@ -131,6 +135,10 @@ const enUS = {
       brotherhoodSteel: 'Brotherhood of Steel',
       railroad: 'Railroad',
       minutemen: 'Minutemen',
+      sharnBrass: 'Sharn Brass',
+      khorvaireParchment: 'Khorvaire Parchment',
+      mournlandMist: 'Mournland Mist',
+      silverFlame: 'Silver Flame',
       custom: 'Custom',
     },
     themePrimary: 'Primary',
@@ -958,6 +966,25 @@ const enUS = {
       empty: 'empty',
       passage: 'passage',
       location: 'location',
+    },
+  },
+  modes: {
+    dialogTitle: 'New Campaign',
+    campaignNameLabel: 'Campaign name (optional)',
+    campaignNameHint: 'Leave blank for an automatic name',
+    selectMode: 'Choose campaign mode',
+    createBtn: 'Create Campaign',
+    starforged: {
+      label: 'Starforged',
+      description: 'Sci-fi & space exploration with Truths, spatial sector map, and classic themes.',
+    },
+    wasteforged: {
+      label: 'Wasteforged',
+      description: 'Post-apocalyptic Pip-Boy 3000 Mk IV interface with radiation, scrap, radio, and FO4 oracles.',
+    },
+    eberron: {
+      label: 'Eberron',
+      description: 'Noir magitech fantasy with illustrated RPG atlas maps, universal pins, and Dragonmarked Houses.',
     },
   },
 };
