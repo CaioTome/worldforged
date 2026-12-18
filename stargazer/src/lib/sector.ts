@@ -15,6 +15,8 @@ import {
   ISector,
   ISectorCell,
   ISettlement,
+  ISighting,
+  IStar,
   IStarship,
   IVault,
 } from 'src/components/models';
@@ -23,6 +25,20 @@ import { translateKey } from 'src/i18n';
 import { getFo4MarkerUrl } from 'src/lib/fo4Icons';
 import { rollSectorName } from './names';
 import { NewProgressTrack } from './tracks';
+
+export const NewStar = (): IStar => {
+  return {
+    name: translateKey('sector.defaults.newStar'),
+    description: '',
+  };
+};
+
+export const NewSighting = (): ISighting => {
+  return {
+    name: translateKey('sector.defaults.newSighting'),
+    notes: '',
+  };
+};
 
 export const NewAnnotation = (title = '', text = '', icon = ''): ICellAnnotation => {
   return {

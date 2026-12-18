@@ -140,6 +140,7 @@ export interface IConfig {
     width: number;
     hexSize: number;
     animations: boolean;
+    starfield?: boolean;
     topoGrid?: boolean;
     showLabels?: boolean;
     defaultPassage?: boolean;

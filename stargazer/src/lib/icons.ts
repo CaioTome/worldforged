@@ -301,4 +301,10 @@ export const icon = {
     }
     return 'mdi-card-bulleted-outline';
   },
+
+  truth: (name: string): string => {
+    const baseUrl =
+      'https://raw.githubusercontent.com/aureyia/roll20-character-sheets/starforged-ui-components/Ironsworn-Starforged/assets/icons/';
+    return `img:${baseUrl}setting-truth-${name.toLowerCase().replace(/ /gi, '-')}.svg`;
+  },
 };

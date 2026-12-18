@@ -1,0 +1,604 @@
+<template>
+  <div class="hexmap-shell q-mx-auto" :style="{ width: '100%', maxWidth: `${config.data.map.width}px` }">
+    <div class="hexmap-controls row items-center q-gutter-xs">
+      <q-btn round dense size="xs" color="secondary" icon="mdi-minus" :disable="zoom <= 1" @click="adjustZoom(-0.25)">
+        <q-tooltip>{{ $t('sector.zoomOut') }}</q-tooltip>
+      </q-btn>
+      <q-badge color="dark" text-color="white" class="text-caption">{{ Math.round(zoom * 100) }}%</q-badge>
+      <q-btn round dense size="xs" color="secondary" icon="mdi-plus" :disable="zoom >= 3" @click="adjustZoom(0.25)">
+        <q-tooltip>{{ $t('sector.zoomIn') }}</q-tooltip>
+      </q-btn>
+      <q-btn v-if="zoom > 1 || panX !== 0 || panY !== 0" round dense size="xs" color="secondary" icon="mdi-restore" @click="resetView">
+        <q-tooltip>{{ $t('sector.zoomReset') }}</q-tooltip>
+      </q-btn>
+    </div>
+
+    <div
+      class="hexmap"
+      ref="hexmap"
+      :style="{
+        width: '100%',
+        aspectRatio: `${config.data.map.width} / ${config.data.map.height}`,
+        touchAction: zoom > 1 ? 'none' : 'pan-y',
+      }"
+      @pointerdown="onPointerDown"
+      @pointermove="onPointerMove"
+      @pointerup="onPointerUp"
+      @pointercancel="onPointerCancel"
+      @click="click($event)"
+    ></div>
+  </div>
+
+  <q-dialog v-model="showDialog" transition-show="fade" transition-hide="fade" :maximized="$q.screen.lt.sm || $q.platform.is.mobile">
+    <q-card class="card-bg" style="min-width: 40%">
+      <q-card-section class="row justify-between items-center bg-secondary text-h5">
+        <q-input
+          class="col"
+          :label="$t('sector.cellName')"
+          v-model="campaign.data.sectors[config.data.sector].cells[selectedID].name"
+          dense
+          borderless
+        />
+        <q-btn class="col-shrink" icon="close" flat dense @click="showDialog = false" />
+      </q-card-section>
+
+      <q-card-section class="q-pa-sm q-mb-sm">
+        <div class="row q-gutter-sm items-center">
+          <q-select
+            class="col-grow"
+            :label="$t('sector.setCellStatus')"
+            :hint="$t('sector.setCellStatusHint')"
+            v-model="campaign.data.sectors[config.data.sector].cells[selectedID].stat"
+            :options="cellStatusOpts"
+            map-options
+            emit-value
+          />
+          <q-btn
+            class="col-shrink"
+            dense
+            outline
+            :label="$t('sector.goHere')"
+            @click="campaign.data.character.location = selectedID"
+          />
+        </div>
+      </q-card-section>
+
+      <q-card-section class="q-pa-sm">
+        <cell :sectorID="config.data.sector" :cellID="selectedID" />
+      </q-card-section>
+    </q-card>
+  </q-dialog>
+</template>
+
+<script lang="ts">
+import { computed, defineComponent, onMounted, ref, watch, PropType } from 'vue';
+
+import { ECellStatus, ESectorOpts, ISearchResults } from '../models';
+
+import { useCampaign } from 'src/store/campaign';
+import { useConfig } from 'src/store/config';
+
+import { CellLabel, NewCell } from 'src/lib/sector';
+import { enumOptions } from 'src/i18n';
+import { Svg, SVG } from '@svgdotjs/svg.js';
+import { extendHex, defineGrid } from 'honeycomb-grid';
+import { icon } from 'src/lib/icons';
+import { colours } from 'src/lib/colours';
+import seedrandom from 'seedrandom';
+
+import Cell from './StarforgedCell.vue';
+
+export default defineComponent({
+  components: { Cell },
+  name: 'HexMap',
+  props: {
+    searchResults: {
+      type: Object as PropType<ISearchResults>,
+      default: <ISearchResults>{},
+    },
+  },
+  setup(props) {
+    // Grab stores
+    const campaign = useCampaign();
+    const config = useConfig();
+    const showDialog = ref(false);
+    const selectedID = ref('');
+    const cellStatusOpts = computed(() => enumOptions(Object.values(ECellStatus), 'enums.cellStatus'));
+
+    // Instantiate a null ref
+    const hexmap = ref(null);
+    const h = (x: number, y: number): string => {
+      return `h-${x}-${y}`;
+    };
+
+    // Define initial grid data
+    const Hex = extendHex({ size: config.data.map.hexSize });
+    const Grid = defineGrid(Hex);
+    const grid = Grid.rectangle({
+      width: Math.floor(config.data.map.width / (config.data.map.hexSize * 2)) + 3,
+      height: Math.floor(config.data.map.height / (config.data.map.hexSize * 2)) + 3,
+    });
+    const corners = Hex().corners();
+    const points = corners.map((p) => `${p.x},${p.y}`).join(' ');
+
+    let map: Svg;
+    const zoom = ref(1);
+    const panX = ref(0);
+    const panY = ref(0);
+
+    const clampPan = () => {
+      const w = config.data.map.width;
+      const hVal = config.data.map.height;
+      const vbW = w / zoom.value;
+      const vbH = hVal / zoom.value;
+      panX.value = Math.max(0, Math.min(w - vbW, panX.value));
+      panY.value = Math.max(0, Math.min(hVal - vbH, panY.value));
+    };
+
+    const syncViewBox = () => {
+      if (!map) return;
+      clampPan();
+      const vbW = config.data.map.width / zoom.value;
+      const vbH = config.data.map.height / zoom.value;
+      map.viewbox(panX.value, panY.value, vbW, vbH);
+    };
+
+    const adjustZoom = (delta: number) => {
+      const next = Math.max(1, Math.min(3, Number((zoom.value + delta).toFixed(2))));
+      if (next === zoom.value) return;
+      const oldW = config.data.map.width / zoom.value;
+      const oldH = config.data.map.height / zoom.value;
+      const newW = config.data.map.width / next;
+      const newH = config.data.map.height / next;
+      panX.value += (oldW - newW) / 2;
+      panY.value += (oldH - newH) / 2;
+      zoom.value = next;
+      syncViewBox();
+    };
+
+    const resetView = () => {
+      zoom.value = 1;
+      panX.value = 0;
+      panY.value = 0;
+      syncViewBox();
+    };
+
+    onMounted(() => {
+      map = SVG()
+        .addTo(hexmap.value as unknown as HTMLElement)
+        .size('100%', '100%')
+        .viewbox(0, 0, config.data.map.width, config.data.map.height);
+      fullRender();
+      renderPlayer();
+    });
+
+    /* MAP RENDER FUNCTIONS */
+    const getXY = (id: string): { x: number; y: number } => {
+      const s = id.split(/-/g);
+      if (s.length === 3) {
+        // h, x, y
+        const hex = grid.get({ x: +s[1], y: +s[2] });
+        if (hex) {
+          const { x, y } = hex.toPoint();
+          return { x: x, y: y };
+        }
+      }
+      return { x: 0, y: 0 };
+    };
+
+    const fullRender = () => {
+      if (!map) return;
+      renderMap();
+      renderStarfield();
+      renderFills();
+      renderIcons();
+      renderLabels();
+      renderSearch();
+      // renderPlayer();
+    };
+
+    const renderFills = () => {
+      if (!map) return;
+      const cells = campaign.data.sectors[config.data.sector].cells;
+      Object.keys(cells).forEach((id) => {
+        map.find(`.${id}`).forEach((cell) => {
+          const c = cells[id];
+          switch (c.stat) {
+            case ECellStatus.Location:
+              cell.fill(
+                map.gradient('linear', function (add) {
+                  let count = 0;
+                  const addFn = (colour: string) => {
+                    add.stop(count, colour);
+                    count++;
+                  };
+                  if (c.stars?.length) addFn(colours[ESectorOpts.Stars]);
+                  if (c.planets?.length) addFn(colours[ESectorOpts.Planets]);
+                  if (c.settlements?.length) addFn(colours[ESectorOpts.Settlements]);
+                  if (c.ships?.length) addFn(colours[ESectorOpts.Ships]);
+                  if (c.derelicts?.length) addFn(colours[ESectorOpts.Derelicts]);
+                  if (c.vaults?.length) addFn(colours[ESectorOpts.Vaults]);
+                  if (c.creatures?.length) addFn(colours[ESectorOpts.Creatures]);
+                  if (c.npcs?.length) addFn(colours[ESectorOpts.NPCs]);
+                  if (c.sightings?.length) addFn(colours[ESectorOpts.Sightings]);
+                })
+              );
+              break;
+
+            case ECellStatus.Passage:
+              cell.fill(colours.Passage);
+              break;
+
+            default:
+              cell.fill('none');
+              break;
+          }
+        });
+      });
+    };
+
+    const renderIcons = () => {
+      if (!map) return;
+      // Clear any existing icon groups
+      map.find('.icons').forEach((i) => i.remove());
+
+      // Create a new group
+      const icons = SVG().group().addClass('icons');
+
+      // Populate it
+      const cells = campaign.data.sectors[config.data.sector].cells;
+      Object.keys(cells).forEach((id) => {
+        const c = cells[id];
+        if (c.stat != ECellStatus.Location) return;
+
+        const { x, y } = getXY(id);
+        let path = '';
+        if (c.sightings?.length) path = icon.sighting(c.sightings[0].name);
+        if (c.npcs?.length) path = icon.npc();
+        if (c.creatures?.length) path = icon.creature(c.creatures[0].form);
+        if (c.vaults?.length) path = icon.vault();
+        if (c.derelicts?.length) path = icon.derelict();
+        if (c.ships?.length) path = icon.starship();
+        if (c.settlements?.length) path = icon.settlement();
+        if (c.planets?.length) path = icon.planet(c.planets[0].type);
+        if (c.stars?.length) path = icon.star(c.stars[0].description);
+
+        const i = SVG()
+          .image(path)
+          .addClass('icon')
+          .size(config.data.map.hexSize, config.data.map.hexSize)
+          .addTo(icons)
+          .move(x + (config.data.map.hexSize / 2) * 0.7, y + config.data.map.hexSize / 2);
+
+        i.mouseenter(() => {
+          i.animate(100).transform({ scale: 1.3 });
+        });
+
+        i.mouseleave(() => {
+          i.animate(100).transform({ scale: 1 });
+        });
+      });
+
+      // Slap it on the map
+      icons.addTo(map);
+
+      // Move the ship icon to the front just in case
+      map.find('.ship').forEach((s) => s.front());
+    };
+
+    const renderStarfield = () => {
+      if (!map) return;
+      // Clear an existing starfield if it exists
+      map.find('.starfield').forEach((i) => i.remove());
+
+      if (!config.data.map.starfield) return;
+
+      // Render a star field
+      const stars = SVG().group().addClass('starfield');
+      // Get a pseudorandom generator to produce consistent results)
+      const random = seedrandom(
+        `${campaign.data.sectors[config.data.sector].name}:${campaign.data.sectors[config.data.sector].region}`
+      );
+
+      const star = SVG().circle('10');
+      for (let i = 0; i < Math.floor(grid.length * 1.5); i++) {
+        const hw = Math.floor(random() * (config.data.map.hexSize / 4));
+        const x = Math.floor(random() * config.data.map.width - 1);
+        const y = Math.floor(random() * config.data.map.height - 1);
+
+        const r = Math.floor(random() * 64) + 194;
+        const g = Math.floor(random() * 64) + 194;
+        const b = Math.floor(random() * 64) + 194;
+
+        const n = star.clone();
+        n.fill(`rgb(${r}, ${g}, ${b})`).size(hw, hw).addTo(stars).dx(x).dy(y);
+
+        if (config.data.map.animations && i % 10 == 0) {
+          n.animate(2000 + Math.floor(Math.random() * 5000))
+            .attr({ fill: '#2e3440' })
+            .loop();
+        }
+      }
+
+      stars.addTo(map).back();
+    };
+
+    const renderLabels = () => {
+      if (!map) return;
+      map.find('.labels').forEach((i) => i.remove());
+
+      if (config.data.map.showLabels === false) return;
+
+      // Create a new group
+      const labels = SVG().group().addClass('labels');
+
+      // Populate it
+      const cells = campaign.data.sectors[config.data.sector].cells;
+      Object.keys(cells).forEach((id) => {
+        const c = cells[id];
+        const customName = c.name?.trim();
+        if (!customName || customName === id) return;
+
+        const { type } = CellLabel(c, id);
+        const { x, y } = getXY(id);
+
+        SVG()
+          .text(customName)
+          .addClass('label')
+          .addTo(labels)
+          .font({ fill: colours[type] || 'white', weight: 'bold', size: config.data.map.hexSize * 0.8 })
+          .stroke({ color: 'black', width: 1 })
+          .move(x - config.data.map.hexSize * 0.5, y - config.data.map.hexSize * 1);
+      });
+
+      labels.addTo(map).front();
+    };
+
+    const renderSearch = () => {
+      if (!map) return;
+      map.find('.search-label').forEach((i) => i.remove());
+      map.find('.search-match').forEach((i) => i.removeClass('search-match'));
+
+      const sectorResults = props.searchResults?.[config.data.sector];
+      if (!sectorResults) return;
+
+      Object.keys(sectorResults).forEach((id) => {
+        if (campaign.data.sectors[config.data.sector].cells[id]) {
+          map.find(`.${id}`).forEach((hexEl) => hexEl.addClass('search-match'));
+        }
+      });
+    };
+
+    const renderPlayer = () => {
+      if (!map) return;
+      if (campaign.data.character.location != '') {
+        // Clear existing player ship
+        map.find('.ship').forEach((i) => i.remove());
+
+        const { x, y } = getXY(campaign.data.character.location);
+
+        SVG()
+          .image(icon.player().replace('img:', ''))
+          .addClass('ship')
+          .size(config.data.map.hexSize, config.data.map.hexSize)
+          .addTo(map)
+          .move(x + config.data.map.hexSize, y)
+          .front();
+      }
+    };
+
+    const renderMap = () => {
+      if (!map) return;
+      map.clear();
+
+      // Place hexes and content
+      grid.forEach((hex) => {
+        const { x, y } = hex.toPoint();
+        const id = h(hex.x, hex.y);
+        const cell = map.polygon(points).addClass('hex').addClass(id);
+        cell.translate(x, y);
+        cell.fill('none');
+      });
+    };
+
+    let dragging = false;
+    let pointerMoved = false;
+    let startClientX = 0;
+    let startClientY = 0;
+    let startPanX = 0;
+    let startPanY = 0;
+
+    const onPointerDown = (ev: PointerEvent) => {
+      if (zoom.value <= 1) return;
+      dragging = true;
+      pointerMoved = false;
+      startClientX = ev.clientX;
+      startClientY = ev.clientY;
+      startPanX = panX.value;
+      startPanY = panY.value;
+    };
+
+    const onPointerMove = (ev: PointerEvent) => {
+      if (!dragging || zoom.value <= 1) return;
+      const dx = ev.clientX - startClientX;
+      const dy = ev.clientY - startClientY;
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+        pointerMoved = true;
+      }
+      if (!pointerMoved) return;
+      const el = hexmap.value as HTMLElement | null;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const vbW = config.data.map.width / zoom.value;
+      const vbH = config.data.map.height / zoom.value;
+      panX.value = startPanX - (dx / rect.width) * vbW;
+      panY.value = startPanY - (dy / rect.height) * vbH;
+      syncViewBox();
+    };
+
+    const onPointerUp = () => {
+      dragging = false;
+    };
+
+    const onPointerCancel = () => {
+      dragging = false;
+      pointerMoved = false;
+    };
+
+    const toSvgPoint = (ev: MouseEvent): { x: number; y: number } => {
+      const svgEl = (hexmap.value as HTMLElement | null)?.querySelector('svg');
+      if (svgEl) {
+        const ctm = svgEl.getScreenCTM();
+        if (ctm) {
+          const pt = svgEl.createSVGPoint();
+          pt.x = ev.clientX;
+          pt.y = ev.clientY;
+          const transformed = pt.matrixTransform(ctm.inverse());
+          return { x: transformed.x, y: transformed.y };
+        }
+        const rect = svgEl.getBoundingClientRect();
+        if (rect.width && rect.height) {
+          const vbW = config.data.map.width / zoom.value;
+          const vbH = config.data.map.height / zoom.value;
+          return {
+            x: panX.value + ((ev.clientX - rect.left) / rect.width) * vbW,
+            y: panY.value + ((ev.clientY - rect.top) / rect.height) * vbH,
+          };
+        }
+      }
+      return { x: ev.offsetX, y: ev.offsetY };
+    };
+
+    // PRIMARY CLICK EVENT
+    const click = (ev: MouseEvent) => {
+      if (pointerMoved) {
+        pointerMoved = false;
+        return;
+      }
+      const { x, y } = toSvgPoint(ev);
+      const hex = grid.get(Grid.pointToHex(x, y));
+      if (!hex) return;
+
+      // Derive its ID
+      const id = h(hex.x, hex.y);
+
+      // If no data exists for the cell then create it initially and make it a passage
+      // Note that all changes to cell data should happen in the renderMap function as
+      // the map will re-render whenever the underlying cell data changes.
+      if (
+        !campaign.data.sectors[config.data.sector].cells[id] ||
+        campaign.data.sectors[config.data.sector].cells[id].stat == ECellStatus.Empty
+      ) {
+        // Set hex fill here (rather than trigger a map re-render) for better mobile performance
+        map.find(`.${id}`).forEach((c) => c.fill(colours.Passage));
+
+        const c = NewCell(id);
+        c.stat = ECellStatus.Passage;
+        campaign.data.sectors[config.data.sector].cells[id] = c;
+        return;
+      }
+
+      // If we've reached here then we probably want to open the dialog and do something with it
+      // const c = campaign.data.sectors[config.data.sector].cells[id]
+      selectedID.value = id;
+      showDialog.value = true;
+    };
+
+    /* RENDER TRIGGERS */
+    watch(
+      () => config.data.map,
+      () => renderStarfield(),
+      { deep: true }
+    );
+
+    watch(
+      () => config.data.map.showLabels,
+      () => renderLabels()
+    );
+
+    watch(
+      () => campaign.data.character.location,
+      () => renderPlayer()
+    );
+
+    watch(
+      () => props.searchResults,
+      () => renderSearch(),
+      { deep: true }
+    );
+
+    watch(
+      () => campaign.$state.data.sectors[config.data.sector].cells,
+      () => {
+        renderFills();
+        renderIcons();
+        renderLabels();
+      },
+      { deep: true }
+    );
+
+    watch(
+      () => config.data.sector,
+      () => fullRender()
+    );
+
+    watch(
+      () => campaign.data.id,
+      () => fullRender()
+    );
+
+    watch(
+      () => campaign.data.sectors[config.data.sector].name,
+      () => renderStarfield()
+    );
+
+    return {
+      campaign,
+      config,
+      hexmap,
+      zoom,
+      panX,
+      panY,
+      adjustZoom,
+      resetView,
+      onPointerDown,
+      onPointerMove,
+      onPointerUp,
+      onPointerCancel,
+
+      click,
+      showDialog,
+      selectedID,
+      ECellStatus,
+      cellStatusOpts,
+    };
+  },
+});
+</script>
+
+<style lang="sass">
+.hexmap-shell
+  position: relative
+  overflow: hidden
+
+.hexmap-controls
+  position: absolute
+  top: 6px
+  right: 6px
+  z-index: 5
+  background: rgba(30, 34, 42, 0.72)
+  padding: 3px 6px
+  border-radius: 6px
+
+svg polygon.hex
+  stroke: $secondary
+  stroke-width: 1pt
+
+svg polygon.hex.search-match
+  stroke: #ebcb8b
+  stroke-width: 2.5pt
+
+svg .label
+  paint-order: stroke fill
+</style>
