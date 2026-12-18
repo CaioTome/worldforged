@@ -61,9 +61,41 @@ export function isAppLocale(value: unknown): value is AppLocale {
   return value === 'en-US' || value === 'pt-BR';
 }
 
+export type CampaignMode = 'starforged' | 'wasteforged' | 'eberron';
+
+export type AtlasPinCategory =
+  | 'city'
+  | 'district'
+  | 'rail'
+  | 'airship'
+  | 'house'
+  | 'ruin'
+  | 'quest'
+  | 'poi';
+
+export interface IAtlasPin {
+  id: string;
+  xPct: number; // 0 a 100 (coordenada horizontal percentual na imagem)
+  yPct: number; // 0 a 100 (coordenada vertical percentual na imagem)
+  title: string;
+  category: AtlasPinCategory;
+  region?: string;
+  factionId?: string;
+  notes: string;
+}
+
+export interface IAtlasMap {
+  id: string;
+  name: string;
+  imageSource: 'preset' | 'db' | 'url';
+  imageRef: string; // caminho em public/maps/..., id em db.atlasImages, ou URL externa
+  pins: IAtlasPin[];
+}
+
 export interface IIndexItem {
   name: string;
   id: string;
+  mode?: CampaignMode;
 }
 
 export interface IThemeConfig {
@@ -332,11 +364,23 @@ export interface ITruths {
   [index: string]: string;
 }
 
+// Stars
+export interface IStar {
+  name: string;
+  description: string;
+}
+
+// Space sightings
+export interface ISighting {
+  name: string;
+  notes: string;
+}
+
 // SearchResults as follows:
 // [sector][cell] -> matched annotation IDs (empty array if hex name matched)
 export interface ISearchResults {
   [index: number]: {
-    [index: string]: string[];
+    [index: string]: string[] | { [index: string]: number[] };
   };
 }
 
@@ -346,6 +390,37 @@ export enum ECellStatus {
   Empty = 'empty',
   Passage = 'passage',
   Location = 'location',
+}
+
+export enum ESectorItem {
+  Star = 'Star',
+  Planet = 'Planet',
+  Settlement = 'Settlement',
+  Ship = 'Ship',
+  Person = 'Person',
+  Creature = 'Creature',
+  Derelict = 'Derelict',
+  Vault = 'Vault',
+  Sighting = 'Sighting',
+}
+
+export enum ESectorOpts { // values need to match the keys in ISectorCell
+  Stars = 'stars',
+  Planets = 'planets',
+  Settlements = 'settlements',
+  Ships = 'ships',
+  NPCs = 'npcs',
+  Creatures = 'creatures',
+  Derelicts = 'derelicts',
+  Vaults = 'vaults',
+  Sightings = 'sightings',
+}
+
+export interface ICellHook {
+  id: string;
+  title: string;
+  description: string;
+  convertedToVow?: boolean;
 }
 
 export interface ICellAnnotation {
@@ -363,6 +438,19 @@ export interface ISectorCell {
   markerId?: string;
   markerDiscovered?: boolean;
   powerArmor?: boolean;
+  // Starforged spatial sector fields
+  factions?: string[];
+  notes?: string;
+  stars?: IStar[];
+  planets?: IPlanet[];
+  settlements?: ISettlement[];
+  derelicts?: IDerelict[];
+  ships?: IStarship[];
+  npcs?: INPC[];
+  creatures?: ICreature[];
+  vaults?: IVault[];
+  sightings?: ISighting[];
+  hooks?: ICellHook[];
 }
 
 export interface ISector {
@@ -444,11 +532,15 @@ export interface ICombatState {
 export interface ICampaign {
   id: string;
   name: string;
+  mode?: CampaignMode;
+  theme?: IThemeConfig;
   character: ICharacter;
   progressTracks: IProgressTrack[];
   journal: IJournalEntry[];
   truths?: ITruths;
   sectors: ISector[];
+  atlasMaps?: IAtlasMap[];
+  activeAtlasMapId?: string;
   factions: IFaction[];
   relationships?: IRelationship[];
   combat?: ICombatState;

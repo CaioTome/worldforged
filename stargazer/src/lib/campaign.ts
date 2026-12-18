@@ -1,4 +1,6 @@
 import {
+  CampaignMode,
+  IAtlasMap,
   ICampaign,
   ICharacter,
   ICombatState,
@@ -162,12 +164,24 @@ export const NewCombatState = (): ICombatState => {
   };
 };
 
-export const NewCampaign = (): ICampaign => {
-  const character = NewCharacter();
-
+export const NewDefaultAtlasMap = (): IAtlasMap => {
   return {
     id: uuid(),
-    name: `${translateKey('campaign.defaults.newCampaignPrefix')} - ${character.name}`,
+    name: 'Khorvaire',
+    imageSource: 'preset',
+    imageRef: 'maps/eberron/khorvaire-placeholder.svg',
+    pins: [],
+  };
+};
+
+export const NewCampaign = (mode: CampaignMode = 'starforged', name?: string): ICampaign => {
+  const character = NewCharacter();
+  const defaultName = `${translateKey('campaign.defaults.newCampaignPrefix')} - ${character.name}`;
+  const trimmedName = name?.trim();
+  const campaign: ICampaign = {
+    id: uuid(),
+    name: trimmedName || defaultName,
+    mode,
     character: character,
     truths: {},
     progressTracks: [NewProgressTrack()],
@@ -177,4 +191,12 @@ export const NewCampaign = (): ICampaign => {
     relationships: [],
     combat: NewCombatState(),
   };
+
+  if (mode === 'eberron') {
+    const initialMap = NewDefaultAtlasMap();
+    campaign.atlasMaps = [initialMap];
+    campaign.activeAtlasMapId = initialMap.id;
+  }
+
+  return campaign;
 };

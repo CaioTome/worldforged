@@ -3,6 +3,7 @@ import { IConfig, isAppLocale } from 'components/models';
 import { defaultRegions, NewConfig } from 'src/lib/config';
 import { defaultTheme, THEME_PRESETS } from 'src/lib/theme';
 import { db } from 'src/lib/db';
+import { inferCampaignMode } from 'src/modes';
 
 export const useConfig = defineStore({
   id: 'config',
@@ -81,6 +82,7 @@ export const useConfig = defineStore({
       this.data.index = campaigns.map((c) => ({
         name: c.name,
         id: c.id,
+        mode: inferCampaignMode(c),
       }));
     },
   },

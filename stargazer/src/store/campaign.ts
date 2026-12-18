@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia';
-import { ECellStatus, ICampaign, ICellAnnotation, ISectorCell } from 'components/models';
-import { NewCampaign, NewCombatState, NewJournal, NewWealthTrack } from 'src/lib/campaign';
+import { CampaignMode, ECellStatus, ICampaign, ICellAnnotation, ISectorCell } from 'components/models';
+import { NewCampaign, NewCombatState, NewDefaultAtlasMap, NewJournal, NewWealthTrack } from 'src/lib/campaign';
 import { NewAnnotation } from 'src/lib/sector';
 import { NewContaminationTrack, NewScrapLedger, normalizeFactionReputation } from 'src/lib/wasteforgedHelpers';
+import { inferCampaignMode } from 'src/modes';
 import { translateKey } from 'src/i18n';
 import { useConfig } from './config';
 import { exportFile } from 'quasar';
@@ -174,17 +175,18 @@ export const useCampaign = defineStore({
       }
     },
 
-    async new() {
+    async new(mode: CampaignMode = 'starforged', name?: string) {
       const config = useConfig();
       config.data.sector = 0;
 
-      const newCam = NewCampaign();
+      const newCam = NewCampaign(mode, name);
       this.data = newCam;
 
       config.data.current = this.data.id;
       config.data.index.push({
         name: this.data?.name,
         id: this.data.id,
+        mode: this.data.mode,
       });
 
       const storeCopy = JSON.parse(JSON.stringify(this.data)) as ICampaign;
@@ -226,6 +228,12 @@ export const useCampaign = defineStore({
           config.data.sector = 0;
 
           // Load campaign data
+          campaign.mode = inferCampaignMode(campaign);
+          if (campaign.mode === 'eberron' && (!Array.isArray(campaign.atlasMaps) || campaign.atlasMaps.length === 0)) {
+            const initialMap = NewDefaultAtlasMap();
+            campaign.atlasMaps = [initialMap];
+            campaign.activeAtlasMapId = initialMap.id;
+          }
           if (!campaign.character.wealth) {
             campaign.character.wealth = NewWealthTrack();
           }
@@ -260,7 +268,9 @@ export const useCampaign = defineStore({
           if (Array.isArray(campaign.sectors)) {
             campaign.sectors.forEach((sec) => {
               if (!sec.cells) sec.cells = {};
-              Object.values(sec.cells).forEach((cell) => normalizeSectorCell(cell));
+              if (campaign.mode === 'wasteforged') {
+                Object.values(sec.cells).forEach((cell) => normalizeSectorCell(cell));
+              }
             });
           }
           this.data = campaign;
@@ -303,6 +313,9 @@ export const useCampaign = defineStore({
       const reader = new FileReader();
       reader.onload = async (ev) => {
         const campaigns = JSON.parse(ev.target?.result as string) as ICampaign[];
+        campaigns.forEach((c) => {
+          c.mode = inferCampaignMode(c);
+        });
         try {
           await db.campaign.bulkPut(campaigns);
           // Repopulate store with updated content
