@@ -192,12 +192,11 @@ import { computed, defineComponent, ref } from 'vue';
 import { v4 as uuid } from 'uuid';
 import { useQuasar } from 'quasar';
 
-import { ECellStatus, ESectorItem, ESectorOpts, ICellHook } from '../models';
+import { ECellStatus, ERegion, ESectorItem, ESectorOpts, ICellHook } from '../models';
 
 import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 import { enumOptions, translateKey } from 'src/i18n';
-import { resolveBaseRegion } from 'src/lib/config';
 import { NewProgressTrack } from 'src/lib/tracks';
 
 import {
@@ -256,7 +255,10 @@ export default defineComponent({
     const $q = useQuasar();
 
     const cell = computed(() => campaign.data.sectors[props.sectorID].cells[props.cellID]);
-    const sectorRegion = computed(() => resolveBaseRegion(config.data, campaign.data.sectors[props.sectorID].region));
+    const sectorRegion = computed(() => {
+      const reg = campaign.data.sectors[props.sectorID]?.region;
+      return Object.values(ERegion).includes(reg as ERegion) ? (reg as ERegion) : ERegion.Terminus;
+    });
     const hooksList = computed((): ICellHook[] => cell.value.hooks || []);
 
     const ensureLocationStatus = () => {

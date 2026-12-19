@@ -19667,7 +19667,7 @@
               },
               {
                 "$id": "Starforged/Moves/Exploration/Undertake_an_Expedition/Trigger/Options/2",
-                "Text": "Keep under the radar",
+                "Text": "Keep a low profile",
                 "Roll type": "Action roll",
                 "Method": "Any",
                 "Using": [
@@ -19684,9 +19684,9 @@
                 ]
               }
             ],
-            "Text": "When you trailblaze a route through perilous space, journey over hazardous terrain, or survey a mysterious site..."
+            "Text": "When you sail an unfamiliar route through perilous seas, find the way across hazardous terrain, or explore a mysterious site..."
           },
-          "Text": "**When you trailblaze a route through perilous space, journey over hazardous terrain, or survey a mysterious site**, give the expedition a name and rank. Then, for each segment of the expedition, envision your approach. If you...\n\n  * Move at speed: Roll +edge\n  * Keep under the radar: Roll +shadow\n  * Stay vigilant: Roll +wits\n\nOn a **strong hit**, you reach a waypoint. Envision the location and mark progress per the rank of the expedition.\n\nOn a **weak hit**, as above, but this progress costs you. Choose one.\n\n  * Suffer costs en route: Make a suffer move (-2), or two suffer moves (-1).\n  * Face a peril at the waypoint: Envision what you encounter.\n\nOn a **miss**, you are waylaid by a crisis, or arrive at a waypoint to confront an immediate hardship or threat. Do not mark progress, and [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).",
+          "Text": "**When you sail an unfamiliar route through perilous seas, find the way across hazardous terrain, or explore a mysterious site**, give the expedition a name and rank. Then, for each segment of the expedition, envision your approach. If you...\n\n  * Move at speed: Roll +edge\n  * Keep a low profile: Roll +shadow\n  * Stay vigilant: Roll +wits\n\nOn a **strong hit**, you reach a waypoint. Envision the location and mark progress per the rank of the expedition.\n\nOn a **weak hit**, as above, but this progress costs you. Choose one.\n\n  * Suffer costs en route: Make a suffer move (-2), or two suffer moves (-1).\n  * Face a peril at the waypoint: Envision what you encounter.\n\nOn a **miss**, you are waylaid by a crisis, or arrive at a waypoint to confront an immediate hardship or threat. Do not mark progress, and [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).",
           "Outcomes": {
             "$id": "Starforged/Moves/Exploration/Undertake_an_Expedition/Outcomes",
             "Strong Hit": {
@@ -19780,7 +19780,7 @@
             "$id": "Starforged/Moves/Exploration/Make_a_Discovery/Trigger",
             "Text": "When your exploration of a waypoint uncovers something wondrous"
           },
-          "Text": "**When your exploration of a waypoint uncovers something wondrous**, roll on the table below or choose one. Then, envision the nature of the discovery and how it is revealed. When you first experience or engage with the discovery, you and your allies may mark two ticks on your discoveries legacy track.\n\nRoll   | Result\n-------|---------------------------------------------------------------\n1-4    | Advanced technology waiting to be harnessed or salvaged\n5-8    | Ancient archive or message\n9-10   | Artificial consciousness evolved to a higher state\n11-12  | Clues to a crucial resource or uncharted domain\n13-14  | Envoy from another time or reality\n15-22  | Extraordinary natural phenomenon\n23-24  | First contact with intelligent life\n25-26  | Gateway to another time or alternate reality\n27-28  | Key to unlocking a language or method of communication\n29-34  | Lost or hidden people\n35-42  | Majestic or unusual lifeforms\n43-46  | Marvel of ancient engineering\n47-50  | Miraculously preserved artifact or specimen\n51-56  | Monumental architecture or artistry of an ancient civilization\n57-62  | Mysterious device or artifact of potential value\n63-66  | New understanding of an enduring mystery\n67-68  | Pathway or means of travel to a distant location\n69-70  | Person or lifeform with phenomenal abilities\n71-78  | Place of awe-inspiring beauty\n79-86  | Rare and valuable resource\n87-88  | Safeguarded or idyllic location\n89-90  | Visions or prophesies of the future\n91-100 | Roll twice",
+          "Text": "**When your exploration of a waypoint uncovers something wondrous**, roll on the table below or choose one. Then, envision the nature of the discovery and how it is revealed. When you first experience or engage with the discovery, you and your allies may mark two ticks on your discoveries legacy track.\n\nRoll | Result\n------|------\n1–5 | Abundant and unusual life\n6–10 | Archive or map with revelatory details\n11–15 | Awe-inspiring natural feature\n16–19 | Beneficial enchantment or powers\n20–23 | Benevolent spirit or apparition\n24–28 | Clues to an enduring mystery\n29–33 | Extraordinary natural phenomenon\n34–38 | Majestic or remarkable creature\n39–42 | Manifestation of a myth or legend\n43–47 | Monumental architecture or artistry\n48–52 | Otherworldly path or passage\n53–57 | People with phenomenal abilities\n58–61 | Prized natural resource\n62–65 | Relic of legendary power\n66–70 | Safeguarded or hidden location\n71–75 | Sizable treasure\n76–80 | Unique machine or technology\n81–85 | Well-preserved artifact or specimen\n86–90 | Wondrous visions or prophesies\n91–100 | Roll twice",
           "Oracles": [
             "Starforged/Oracles/Moves/Make_a_Discovery"
           ]
@@ -19806,7 +19806,7 @@
             "$id": "Starforged/Moves/Exploration/Confront_Chaos/Trigger",
             "Text": "When your exploration of a waypoint uncovers something dreadful..."
           },
-          "Text": "**When your exploration of a waypoint uncovers something dreadful**, decide the number of aspects: one, two, or three. Roll that number of times or choose that number of aspects on the table below. Then, envision how the encounter begins.\n\nFor each result, when you first confront that aspect within the scope of the encounter, you and your allies may mark one tick on your discoveries legacy track.\n\nRoll   | Result\n-------|---------------------------------------------\n1-4    | Baneful weapon of mass destruction\n5-9    | Cataclysmic environmental effects\n10-12  | Dead given unnatural life\n13-17  | Destructive lifeform of monstrous proportion\n18-20  | Dread hallucinations or illusions\n21-24  | Harbingers of an imminent invasion\n25-27  | Horde of insatiable hunger or fury\n28-32  | Horrific lifeforms of inscrutable purpose\n33-36  | Impostors in human form\n37-41  | Machines made enemy\n42-45  | Malignant contagion or parasite\n46-50  | Messenger or signal with a dire warning\n51-53  | Passage to a grim alternate reality\n54-58  | People corrupted by chaos\n59-63  | Powerful distortions of time or space\n64-68  | Signs of an impending catastrophe\n69-72  | Site of a baffling disappearance\n73-77  | Site of a horrible disaster\n78-82  | Site of terrible carnage\n83-87  | Technology nullified or made unstable\n88-92  | Technology warped for dark purpose\n93-96  | Vault of dread technology or power\n97-100 | Worshipers of great and malevolent powers",
+          "Text": "**When your exploration of a waypoint uncovers something dreadful**, decide the number of aspects: one, two, or three. Roll that number of times or choose that number of aspects on the table below. Then, envision how the encounter begins.\n\nFor each result, when you first confront that aspect within the scope of the encounter, you and your allies may mark one tick on your discoveries legacy track.\n\nRoll | Result\n------|------\n1–5 | Archive or map bearing a dire warning\n6–10 | Baneful spells or wards\n11–15 | Blighted or corrupted habitat\n16–20 | Cataclysmic natural phenomenon\n21–25 | Cursed treasure of irresistible lure\n26–30 | Dead given unnatural life\n31–35 | Fanatical followers of a dreadful power\n36–40 | Fearsome creature of monstrous size\n41–45 | Harrowing visions or prophesies\n46–50 | Malevolent being of dreadful power\n51–55 | Malignant affliction or parasite\n56–60 | People of monstrous form\n61–65 | Relic of accursed power\n66–70 | Ruinous machine or technology\n71–75 | Signs of an awakened evil\n76–80 | Site of a baffling disappearance\n81–85 | Site of great destruction\n86–90 | Site of terrible carnage\n91–95 | Swarming creatures of insatiable fury\n96–100 | Wrathful spirit or apparition",
           "Oracles": [
             "Starforged/Oracles/Moves/Confront_Chaos"
           ]
@@ -19889,9 +19889,9 @@
                 ]
               }
             ],
-            "Text": "When you follow a known route through perilous space, across hazardous terrain, or within a mysterious site..."
+            "Text": "When you travel a known route through perilous seas, across hazardous terrain, or within a mysterious site..."
           },
-          "Text": "**When you follow a known route through perilous space, across hazardous terrain, or within a mysterious site**, roll +supply.\n\nOn a **strong hit**, you reach your destination and the situation there favors you. Take +1 momentum.\n\nOn a **weak hit**, you arrive, but face a cost or complication. Choose one.\n\n  * Suffer costs en route: Make a suffer move (-2), or two suffer moves (-1).\n  * Face a complication at the destination: Envision what you encounter.\n\nOn a **miss**, you are waylaid by a significant threat, and must [Pay the Price](Starforged/Moves/Fate/Pay_the_Price). If you overcome this obstacle, you may push on safely to your destination.",
+          "Text": "**When you travel a known route through perilous seas, across hazardous terrain, or within a mysterious site**, roll +supply.\n\nOn a **strong hit**, you reach your destination and the situation there favors you. Take +1 momentum.\n\nOn a **weak hit**, you arrive, but face a cost or complication. Choose one.\n\n  * Suffer costs en route: Make a suffer move (-2), or two suffer moves (-1).\n  * Face a complication at the destination: Envision what you encounter.\n\nOn a **miss**, you are waylaid by a significant threat, and must [Pay the Price](Starforged/Moves/Fate/Pay_the_Price). If you overcome this obstacle, you may push on safely to your destination.",
           "Outcomes": {
             "$id": "Starforged/Moves/Exploration/Set_a_Course/Outcomes",
             "Strong Hit": {
@@ -20712,7 +20712,7 @@
             ],
             "Text": "When your vehicle faces a damaging situation or environment..."
           },
-          "Text": "**When your vehicle faces a damaging situation or environment**, suffer -1 integrity for minor damage, -2 for serious damage, or -3 for major damage. If your integrity is 0, [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) equal to any remaining damage.\n\nThen, if your integrity is 0 or you choose to resist the damage, roll +integrity.\n\nOn a **strong hit**, choose one.\n\n  * Bypass: If your vehicle is not battered, take +1 integrity\n  * Ride it out: Take +1 momentum\n\nOn a **weak hit**, if your vehicle is not battered, you may [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) (-1) in exchange for +1 integrity. Otherwise, press on.\n\nOn a **miss**, it’s worse than you thought. Suffer an additional -1 integrity or [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) (-2). If your integrity is 0, also suffer a cost according to the vehicle type.\n\n  * **Command vehicle:** Mark the vehicle as **battered** or **cursed**, mark a module as **broken**, destroy a broken module by discarding it, or roll on the table below. If the command vehicle is destroyed, [Overcome Destruction](Starforged/Moves/Threshold/Overcome_Destruction).\n  * **Support vehicle:** Mark the vehicle as **battered** or roll on the table below. If the vehicle is destroyed, discard the asset.\n  * **Incidental vehicle:** Roll on the table below.\n\nRoll   | Result\n-------|-------------------\n1-10   | Immediate catastrophic destruction. All aboard must [Endure Harm](Starforged/Moves/Suffer/Endure_Harm) or [Face Death](Starforged/Moves/Threshold/Face_Death), as appropriate.\n11-25  | Destruction is imminent and unavoidable. If you do not have the means or intention to get clear, [Endure Harm](Starforged/Moves/Suffer/Endure_Harm) or [Face Death](Starforged/Moves/Threshold/Face_Death), as appropriate.\n26-40  | Destruction is imminent, but can be averted if you [Repair](Starforged/Moves/Recover/Repair) your vehicle and raise its integrity above 0. If you fail, see 11-25.\n41-55  | You cannot [Repair](Starforged/Moves/Recover/Repair) this vehicle until you [Resupply](Starforged/Moves/Recover/Resupply) and obtain a crucial replacement part. If you roll this result again prior to that, see 11-25.\n56-70  | The vehicle is crippled or out of your control. To get it back in action, you must [Repair](Starforged/Moves/Recover/Repair) and raise its integrity above 0.\n71-85  | It’s a rough ride. All aboard must make the [Endure Harm](Starforged/Moves/Suffer/Endure_Harm), [Endure Stress](Starforged/Moves/Suffer/Endure_Stress), or [Companion Takes a Hit](Starforged/Moves/Suffer/Companion_Takes_a_Hit) move, suffering a serious (-2) cost.\n86-95  | You’ve lost fuel, energy, or cargo. [Sacrifice Resources](Starforged/Moves/Suffer/Sacrifice_Resources) (-2).\n96-100 | Against all odds, the vehicle holds together.",
+          "Text": "**When your vehicle faces a damaging situation or environment**, suffer -1 integrity for minor damage, -2 for serious damage, or -3 for major damage. If your integrity is 0, [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) equal to any remaining damage.\n\nThen, if your integrity is 0 or you choose to resist the damage, roll +integrity.\n\nOn a **strong hit**, choose one.\n\n  * Damage control: If your vehicle is not battered, take +1 integrity\n  * Ride it out: Take +1 momentum\n\nOn a **weak hit**, if your vehicle is not battered, you may [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) (-1) in exchange for +1 integrity. Otherwise, press on.\n\nOn a **miss**, it’s worse than you thought. Suffer an additional -1 integrity or [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) (-2). If your integrity is 0, also suffer a cost according to the vehicle type.\n\n  * **Command vehicle:** Mark the vehicle as **battered** or **cursed**, mark a module as **broken**, destroy a broken module by discarding it, or roll on the table below. If the command vehicle is destroyed or sunk, [Overcome Destruction](Starforged/Moves/Threshold/Overcome_Destruction).\n  * **Support vehicle:** Mark the vehicle as **battered** or roll on the table below. If the vehicle is destroyed or sunk, discard the asset.\n  * **Incidental vehicle:** Roll on the table below.\n\nRoll | Result\n------|------\n1–10 | Immediate catastrophic destruction or sinking. You and your allies must [Endure Harm](Starforged/Moves/Suffer/Endure_Harm) or [Face Death](Starforged/Moves/Threshold/Face_Death), as appropriate.\n11–25 | Destruction or sinking is imminent and unavoidable. All aboard must find a way to safety.\n26–40 | Destruction or sinking is imminent, but can be averted if you [Repair](Starforged/Moves/Recover/Repair) your vehicle and raise its integrity above 0. If you fail, see 11–25.\n41–55 | You cannot [Repair](Starforged/Moves/Recover/Repair) this vehicle until you [Resupply](Starforged/Moves/Recover/Resupply) and obtain crucial parts or materials. If you roll this result again prior to that, see 11–25.\n56–70 | The vehicle is crippled. To get it back in action, you must [Repair](Starforged/Moves/Recover/Repair) and raise its integrity above 0.\n71–85 | Those aboard bear the brunt of the damage. You and your allies must make the [Endure Harm](Starforged/Moves/Suffer/Endure_Harm), [Endure Stress](Starforged/Moves/Suffer/Endure_Stress), or [Companion Takes a Hit](Starforged/Moves/Suffer/Companion_Takes_a_Hit) move, suffering a serious (-2) cost.\n86–95 | You’ve lost gear, cargo, or provisions. [Sacrifice Resources](Starforged/Moves/Suffer/Sacrifice_Resources) (-2).\n96–100 | Against all odds, the vehicle holds together.",
           "Oracles": [
             "Starforged/Oracles/Moves/Withstand_Damage"
           ],
@@ -20736,6 +20736,171 @@
       "Display": {
         "Title": "Suffer Moves",
         "Color": "#C50000"
+      },
+      "Optional": false
+    },
+    {
+      "$id": "Starforged/Moves/Threshold",
+      "Name": "Threshold",
+      "Source": {
+        "Title": "Ironsworn: Starforged Rulebook",
+        "Authors": [
+          "Shawn Tomkin"
+        ],
+        "Date": "050622",
+        "Page": 216
+      },
+      "Description": "Despite your best efforts to overcome the perils of the Forge, calamitous events may bring you to the precipice of life and death, redemption and desolation, perseverance and destruction.\n\nIn these moments you face your greatest tests. What will become of you when all seems lost? Will you see your character undone, or find yourself on a path of renewed purpose? Make these **threshold moves** to find out.",
+      "Moves": [
+        {
+          "Source": {
+            "Title": "Ironsworn: Starforged Rulebook",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "050622",
+            "Page": 217
+          },
+          "$id": "Starforged/Moves/Threshold/Face_Death",
+          "Name": "Face Death",
+          "Optional": false,
+          "Category": "Starforged/Moves/Threshold",
+          "Display": {
+            "Title": "Face Death",
+            "Color": "#676767"
+          },
+          "Trigger": {
+            "$id": "Starforged/Moves/Threshold/Face_Death/Trigger",
+            "Options": [
+              {
+                "$id": "Starforged/Moves/Threshold/Face_Death/Trigger/Options/1",
+                "Roll type": "Action roll",
+                "Method": "Any",
+                "Using": [
+                  "Heart"
+                ]
+              }
+            ],
+            "Text": "When you are brought to the brink of death with a chance for recovery or redemption..."
+          },
+          "Text": "**When you encounter a situation where death is an immediate and unavoidable outcome**, you are dead. **When you are instead brought to the brink of death with a chance for recovery or redemption**, roll +heart.\n\nOn a **strong hit**, you are cast back into the mortal world.\n\nOn a **weak hit**, choose one.\n\n  * You die, but not before making a noble sacrifice. Envision your final moments.\n  * There is more to be done. Envision what is revealed or asked of you at death's door, and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest. You return to the mortal world and must mark **doomed**. When you complete the deathbound quest, clear the impact.\n\nOn a **miss**, you are dead.",
+          "Outcomes": {
+            "$id": "Starforged/Moves/Threshold/Face_Death/Outcomes",
+            "Strong Hit": {
+              "$id": "Starforged/Moves/Threshold/Face_Death/Outcomes/Strong_Hit",
+              "Text": "You are cast back into the mortal world."
+            },
+            "Weak Hit": {
+              "$id": "Starforged/Moves/Threshold/Face_Death/Outcomes/Weak_Hit",
+              "Text": "Choose one.\n\n  * You die, but not before making a noble sacrifice. Envision your final moments.\n  * There is more to be done. Envision what is revealed or asked of you at death's door, and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest. You return to the mortal world and must mark **doomed**. When you complete the deathbound quest, clear the impact."
+            },
+            "Miss": {
+              "$id": "Starforged/Moves/Threshold/Face_Death/Outcomes/Miss",
+              "Text": "You are dead."
+            }
+          }
+        },
+        {
+          "Source": {
+            "Title": "Ironsworn: Starforged Rulebook",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "050622",
+            "Page": 218
+          },
+          "$id": "Starforged/Moves/Threshold/Face_Desolation",
+          "Name": "Face Desolation",
+          "Optional": false,
+          "Category": "Starforged/Moves/Threshold",
+          "Display": {
+            "Title": "Face Desolation",
+            "Color": "#676767"
+          },
+          "Trigger": {
+            "$id": "Starforged/Moves/Threshold/Face_Desolation/Trigger",
+            "Options": [
+              {
+                "$id": "Starforged/Moves/Threshold/Face_Desolation/Trigger/Options/1",
+                "Roll type": "Action roll",
+                "Method": "Any",
+                "Using": [
+                  "Heart"
+                ]
+              }
+            ],
+            "Text": "When you are brought to the brink of desolation..."
+          },
+          "Text": "**When you are brought to the brink of desolation**, roll +heart.\n\nOn a **strong hit**, you resist and press on.\n\nOn a **weak hit**, choose one.\n\n  * Your spirit breaks, but not before you make a noble sacrifice. Envision your final moments.\n  * You see a vision of a dreaded event coming to pass. Envision that dark future, and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to prevent it through an extreme quest. You return to your senses and must mark **tormented**. When you complete the soul-bound quest, clear the impact.\n\nOn a **miss**, you succumb to despair or horror and are lost.",
+          "Outcomes": {
+            "$id": "Starforged/Moves/Threshold/Face_Desolation/Outcomes",
+            "Strong Hit": {
+              "$id": "Starforged/Moves/Threshold/Face_Desolation/Outcomes/Strong_Hit",
+              "Text": "You resist and press on."
+            },
+            "Weak Hit": {
+              "$id": "Starforged/Moves/Threshold/Face_Desolation/Outcomes/Weak_Hit",
+              "Text": "Choose one.\n\n  * Your spirit breaks, but not before you make a noble sacrifice. Envision your final moments.\n  * You see a vision of a dreaded event coming to pass. Envision that dark future, and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to prevent it through an extreme quest. You return to your senses and must mark **tormented**. When you complete the soul-bound quest, clear the impact."
+            },
+            "Miss": {
+              "$id": "Starforged/Moves/Threshold/Face_Desolation/Outcomes/Miss",
+              "Text": "You succumb to despair or horror and are lost."
+            }
+          }
+        },
+        {
+          "Source": {
+            "Title": "Ironsworn: Starforged Rulebook",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "050622",
+            "Page": 220
+          },
+          "$id": "Starforged/Moves/Threshold/Overcome_Destruction",
+          "Name": "Overcome Destruction",
+          "Optional": false,
+          "Category": "Starforged/Moves/Threshold",
+          "Progress Move": true,
+          "Display": {
+            "Title": "Overcome Destruction",
+            "Color": "#676767"
+          },
+          "Trigger": {
+            "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Trigger",
+            "Options": [
+              {
+                "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Trigger/Options/1",
+                "Roll type": "Progress roll",
+                "Method": "Any",
+                "Using": [
+                  "Bonds"
+                ]
+              }
+            ],
+            "Text": "When your command vehicle is destroyed or irrevocably lost..."
+          },
+          "Text": "**When your command vehicle is destroyed or irrevocably lost**, you must discard the asset, along with any modules and docked support vehicles.\n\nIf you survive, you may use your connections to replace some of what was lost. To learn the cost, roll the challenge dice and compare to the progress on your bonds legacy track.\n\nOn a **strong hit**, you may call in a favor. This comes without conditions.\n\nOn a **weak hit**, you owe someone. You must mark **indebted** and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest in their service. When you complete the duty-bound quest, clear the impact.\n\nOn a **miss**, as with the weak hit result, but this quest is against your nature, forces you to [Forsake Your Vow](Starforged/Moves/Quest/Forsake_Your_Vow) on another quest, or is in the service of an enemy.\n\nIf you accept the cost, take 1 experience for every marked ability on the discarded assets (minimum 3 experience). Spend this experience only on a new command vehicle, modules, and support vehicles.",
+          "Outcomes": {
+            "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Outcomes",
+            "Strong Hit": {
+              "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Outcomes/Strong_Hit",
+              "Text": "You may call in a favor. This comes without conditions.\n\nIf you accept the cost, take 1 experience for every marked ability on the discarded assets (minimum 3 experience). Spend this experience only on a new command vehicle, modules, and support vehicles."
+            },
+            "Weak Hit": {
+              "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Outcomes/Weak_Hit",
+              "Text": "You owe someone. You must mark **indebted** and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest in their service. When you complete the duty-bound quest, clear the impact.\n\nIf you accept the cost, take 1 experience for every marked ability on the discarded assets (minimum 3 experience). Spend this experience only on a new command vehicle, modules, and support vehicles."
+            },
+            "Miss": {
+              "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Outcomes/Miss",
+              "Text": "You owe someone. You must mark **indebted** and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest in their service. This quest is against your nature, forces you to [Forsake Your Vow](Starforged/Moves/Quest/Forsake_Your_Vow) on another quest, or is in the service of an enemy.\n\nWhen you complete the duty-bound quest, clear the impact.\n\nIf you accept the cost, take 1 experience for every marked ability on the discarded assets (minimum 3 experience). Spend this experience only on a new command vehicle, modules, and support vehicles."
+            }
+          }
+        }
+      ],
+      "Display": {
+        "Title": "Threshold Moves",
+        "Color": "#676767"
       },
       "Optional": false
     },
@@ -20984,7 +21149,7 @@
             ],
             "Text": "When you attempt to bolster your readiness..."
           },
-          "Text": "**When you attempt to bolster your readiness**, envision the opportunity and your approach. If you...\n\n  * Barter or make an appeal: Roll +heart\n  * Threaten or seize: Roll +iron\n  * Steal or swindle: Roll +shadow\n  * Scavenge or craft: Roll +wits\n  * Gear up from your ship’s stores (hold): Roll +supply\n\nOn a **strong hit**, choose one.\n\n  * If you are unprepared, clear the impact and take +1 supply. Otherwise, take +2 supply.\n  * If you are in need of a specific item, resource, or service that can reasonably be obtained, you acquire it. Take +1 momentum.\n\nOn a **weak hit**, as above, but you must first deal with a cost, complication, or demand. Envision the nature of this obstacle.\n\nOn a **miss**, you gain nothing and the situation worsens. [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).",
+          "Text": "**When you attempt to bolster your readiness**, envision the opportunity and your approach. If you...\n\n  * Barter or make an appeal: Roll +heart\n  * Threaten or seize: Roll +iron\n  * Steal or swindle: Roll +shadow\n  * Scavenge or craft: Roll +wits\n  * Gear up from your ship's stores: Roll +supply (hold)\n\nOn a **strong hit**, choose one.\n\n  * If you are unprepared, clear the impact and take +1 supply. Otherwise, take +2 supply.\n  * If you are in need of a specific item, resource, or service that can reasonably be obtained, you acquire it. Take +1 momentum.\n\nOn a **weak hit**, as above, but you must first deal with a cost, complication, or demand. Envision the nature of this obstacle.\n\nOn a **miss**, you gain nothing and the situation worsens. [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).",
           "Outcomes": {
             "$id": "Starforged/Moves/Recover/Resupply/Outcomes",
             "Strong Hit": {
@@ -21042,7 +21207,7 @@
             ],
             "Text": "When you make repairs to your vehicles, modules, mechanical companions, or other devices..."
           },
-          "Text": "**When you make or obtain repairs to your vehicles, modules, mechanical companions, or other equipment**, envision the situation and roll. If you...\n\n  * Make your own repairs, or direct companions or crewmembers to make repairs: Roll +wits\n  * Obtain repair services at a facility: Roll +heart\n\nOn a **hit**, you gain repair points as appropriate to the situation, per the table below. Additionally, if you make your own repairs, you may [Sacrifice Resources](Starforged/Moves/Suffer/Sacrifice_Resources) and exchange each -1 of supply for 1 extra repair point (up to 3 points).\n\nSituation             | Strong Hit | Weak Hit\n----------------------|------------|---------\nAt a facility         | 7 points   | 5 points\nDocked / Safe orbit   | 4 points   | 2 points\nUnderway              | 3 points   | 1 point\nUnder fire            | 2 points   | 0 points\n\nSpend repair points as follows. Unused points are discarded.\n\n  * Clear the battered impact on a vehicle: 2 points\n  * Fix one broken module: 2 points\n  * Take +1 integrity on a vehicle: 1 point\n  * Take +1 health for a mechanical companion: 1 point\n  * Repair any other component or device: 3 points\n  * Repair any other equipment or device, but with a complication or malfunction: 2 points\n\nOn a **miss**, the repairs are not made and the situation worsens. [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).",
+          "Text": "**When you make or obtain repairs to your vehicles, modules, mechanical companions, or other equipment**, envision the situation and roll. If you...\n\n  * Make your own repairs, or direct companions or crewmembers to make repairs: Roll +wits\n  * Obtain repair services at a facility: Roll +heart\n\nOn a **hit**, you gain repair points as appropriate to the situation, per the table below. Additionally, if you make your own repairs, you may [Sacrifice Resources](Starforged/Moves/Suffer/Sacrifice_Resources) (hold) and exchange each -1 of supply for 1 extra repair point (up to 3 points).\n\nSituation             | Strong Hit | Weak Hit\n----------------------|------------|---------\nAt a facility         | 7 points   | 5 points\nDocked / Safe orbit   | 4 points   | 2 points\nUnderway              | 3 points   | 1 point\nUnder fire            | 2 points   | 0 points\n\nSpend repair points as follows. Unused points are discarded.\n\n  * Clear the battered impact on a vehicle: 2 points\n  * Fix one broken module: 2 points\n  * Take +1 integrity on a vehicle: 1 point\n  * Take +1 health for a mechanical companion: 1 point\n  * Repair any other component or device: 3 points\n  * Repair any other equipment or device, but with a complication or malfunction: 2 points\n\nOn a **miss**, the repairs are not made and the situation worsens. [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).",
           "Outcomes": {
             "$id": "Starforged/Moves/Recover/Repair/Outcomes",
             "Strong Hit": {
@@ -21063,171 +21228,6 @@
       "Display": {
         "Title": "Recover Moves",
         "Color": "#179F0E"
-      },
-      "Optional": false
-    },
-    {
-      "$id": "Starforged/Moves/Threshold",
-      "Name": "Threshold",
-      "Source": {
-        "Title": "Ironsworn: Starforged Rulebook",
-        "Authors": [
-          "Shawn Tomkin"
-        ],
-        "Date": "050622",
-        "Page": 216
-      },
-      "Description": "Despite your best efforts to overcome the perils of the Forge, calamitous events may bring you to the precipice of life and death, redemption and desolation, perseverance and destruction.\n\nIn these moments you face your greatest tests. What will become of you when all seems lost? Will you see your character undone, or find yourself on a path of renewed purpose? Make these **threshold moves** to find out.",
-      "Moves": [
-        {
-          "Source": {
-            "Title": "Ironsworn: Starforged Rulebook",
-            "Authors": [
-              "Shawn Tomkin"
-            ],
-            "Date": "050622",
-            "Page": 217
-          },
-          "$id": "Starforged/Moves/Threshold/Face_Death",
-          "Name": "Face Death",
-          "Optional": false,
-          "Category": "Starforged/Moves/Threshold",
-          "Display": {
-            "Title": "Face Death",
-            "Color": "#676767"
-          },
-          "Trigger": {
-            "$id": "Starforged/Moves/Threshold/Face_Death/Trigger",
-            "Options": [
-              {
-                "$id": "Starforged/Moves/Threshold/Face_Death/Trigger/Options/1",
-                "Roll type": "Action roll",
-                "Method": "Any",
-                "Using": [
-                  "Heart"
-                ]
-              }
-            ],
-            "Text": "When you are brought to the brink of death with a chance for recovery or redemption..."
-          },
-          "Text": "**When you encounter a situation where death is an immediate and unavoidable outcome**, you are dead. **When you are instead brought to the brink of death with a chance for recovery or redemption**, roll +heart.\n\nOn a **strong hit**, you are cast back into the mortal world.\n\nOn a **weak hit**, choose one.\n\n  * You die, but not before making a noble sacrifice. Envision your final moments.\n  * There is more to be done. Envision what is revealed or asked of you at death's door, and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest. You return to the mortal world and must mark **doomed**. When you complete the deathbound quest, clear the impact.\n\nOn a **miss**, you are dead.",
-          "Outcomes": {
-            "$id": "Starforged/Moves/Threshold/Face_Death/Outcomes",
-            "Strong Hit": {
-              "$id": "Starforged/Moves/Threshold/Face_Death/Outcomes/Strong_Hit",
-              "Text": "You are cast back into the mortal world."
-            },
-            "Weak Hit": {
-              "$id": "Starforged/Moves/Threshold/Face_Death/Outcomes/Weak_Hit",
-              "Text": "Choose one.\n\n  * You die, but not before making a noble sacrifice. Envision your final moments.\n  * There is more to be done. Envision what is revealed or asked of you at death's door, and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest. You return to the mortal world and must mark **doomed**. When you complete the deathbound quest, clear the impact."
-            },
-            "Miss": {
-              "$id": "Starforged/Moves/Threshold/Face_Death/Outcomes/Miss",
-              "Text": "You are dead."
-            }
-          }
-        },
-        {
-          "Source": {
-            "Title": "Ironsworn: Starforged Rulebook",
-            "Authors": [
-              "Shawn Tomkin"
-            ],
-            "Date": "050622",
-            "Page": 218
-          },
-          "$id": "Starforged/Moves/Threshold/Face_Desolation",
-          "Name": "Face Desolation",
-          "Optional": false,
-          "Category": "Starforged/Moves/Threshold",
-          "Display": {
-            "Title": "Face Desolation",
-            "Color": "#676767"
-          },
-          "Trigger": {
-            "$id": "Starforged/Moves/Threshold/Face_Desolation/Trigger",
-            "Options": [
-              {
-                "$id": "Starforged/Moves/Threshold/Face_Desolation/Trigger/Options/1",
-                "Roll type": "Action roll",
-                "Method": "Any",
-                "Using": [
-                  "Heart"
-                ]
-              }
-            ],
-            "Text": "When you are brought to the brink of desolation..."
-          },
-          "Text": "**When you are brought to the brink of desolation**, roll +heart.\n\nOn a **strong hit**, you resist and press on.\n\nOn a **weak hit**, choose one.\n\n  * Your spirit breaks, but not before you make a noble sacrifice. Envision your final moments.\n  * You see a vision of a dreaded event coming to pass. Envision that dark future, and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to prevent it through an extreme quest. You return to your senses and must mark **tormented**. When you complete the soul-bound quest, clear the impact.\n\nOn a **miss**, you succumb to despair or horror and are lost.",
-          "Outcomes": {
-            "$id": "Starforged/Moves/Threshold/Face_Desolation/Outcomes",
-            "Strong Hit": {
-              "$id": "Starforged/Moves/Threshold/Face_Desolation/Outcomes/Strong_Hit",
-              "Text": "You resist and press on."
-            },
-            "Weak Hit": {
-              "$id": "Starforged/Moves/Threshold/Face_Desolation/Outcomes/Weak_Hit",
-              "Text": "Choose one.\n\n  * Your spirit breaks, but not before you make a noble sacrifice. Envision your final moments.\n  * You see a vision of a dreaded event coming to pass. Envision that dark future, and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to prevent it through an extreme quest. You return to your senses and must mark **tormented**. When you complete the soul-bound quest, clear the impact."
-            },
-            "Miss": {
-              "$id": "Starforged/Moves/Threshold/Face_Desolation/Outcomes/Miss",
-              "Text": "You succumb to despair or horror and are lost."
-            }
-          }
-        },
-        {
-          "Source": {
-            "Title": "Ironsworn: Starforged Rulebook",
-            "Authors": [
-              "Shawn Tomkin"
-            ],
-            "Date": "050622",
-            "Page": 220
-          },
-          "$id": "Starforged/Moves/Threshold/Overcome_Destruction",
-          "Name": "Overcome Destruction",
-          "Optional": false,
-          "Category": "Starforged/Moves/Threshold",
-          "Progress Move": true,
-          "Display": {
-            "Title": "Overcome Destruction",
-            "Color": "#676767"
-          },
-          "Trigger": {
-            "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Trigger",
-            "Options": [
-              {
-                "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Trigger/Options/1",
-                "Roll type": "Progress roll",
-                "Method": "Any",
-                "Using": [
-                  "Bonds"
-                ]
-              }
-            ],
-            "Text": "When your command vehicle is destroyed or irrevocably lost..."
-          },
-          "Text": "**When your command vehicle is destroyed or irrevocably lost**, you must discard the asset, along with any modules and docked support vehicles.\n\nIf you survive, you may use your connections to replace some of what was lost. To learn the cost, roll the challenge dice and compare to the progress on your bonds legacy track.\n\nOn a **strong hit**, you may call in a favor. This comes without conditions.\n\nOn a **weak hit**, you owe someone. You must mark **indebted** and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest in their service. When you complete the duty-bound quest, clear the impact.\n\nOn a **miss**, as with the weak hit result, but this quest is against your nature, forces you to [Forsake Your Vow](Starforged/Moves/Quest/Forsake_Your_Vow) on another quest, or is in the service of an enemy.\n\nIf you accept the cost, take 1 experience for every marked ability on the discarded assets (minimum 3 experience). Spend this experience only on a new command vehicle, modules, and support vehicles.",
-          "Outcomes": {
-            "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Outcomes",
-            "Strong Hit": {
-              "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Outcomes/Strong_Hit",
-              "Text": "You may call in a favor. This comes without conditions.\n\nIf you accept the cost, take 1 experience for every marked ability on the discarded assets (minimum 3 experience). Spend this experience only on a new command vehicle, modules, and support vehicles."
-            },
-            "Weak Hit": {
-              "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Outcomes/Weak_Hit",
-              "Text": "You owe someone. You must mark **indebted** and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest in their service. When you complete the duty-bound quest, clear the impact.\n\nIf you accept the cost, take 1 experience for every marked ability on the discarded assets (minimum 3 experience). Spend this experience only on a new command vehicle, modules, and support vehicles."
-            },
-            "Miss": {
-              "$id": "Starforged/Moves/Threshold/Overcome_Destruction/Outcomes/Miss",
-              "Text": "You owe someone. You must mark **indebted** and [Swear an Iron Vow](Starforged/Moves/Quest/Swear_an_Iron_Vow) to complete an extreme quest in their service. This quest is against your nature, forces you to [Forsake Your Vow](Starforged/Moves/Quest/Forsake_Your_Vow) on another quest, or is in the service of an enemy.\n\nWhen you complete the duty-bound quest, clear the impact.\n\nIf you accept the cost, take 1 experience for every marked ability on the discarded assets (minimum 3 experience). Spend this experience only on a new command vehicle, modules, and support vehicles."
-            }
-          }
-        }
-      ],
-      "Display": {
-        "Title": "Threshold Moves",
-        "Color": "#676767"
       },
       "Optional": false
     },
@@ -44776,241 +44776,124 @@
           },
           "Table": [
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/1-4",
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/1-5",
               "Floor": 1,
-              "Ceiling": 4,
-              "Result": "Advanced technology waiting to be harnessed or salvaged",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
+              "Ceiling": 5,
+              "Result": "Abundant and unusual life"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/5-8",
-              "Floor": 5,
-              "Ceiling": 8,
-              "Result": "Ancient archive or message",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Action",
-                  "Starforged/Oracles/Core/Theme"
-                ]
-              }
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/9-10",
-              "Floor": 9,
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/6-10",
+              "Floor": 6,
               "Ceiling": 10,
-              "Result": "Artificial consciousness evolved to a higher state"
+              "Result": "Archive or map with revelatory details"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/11-12",
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/11-15",
               "Floor": 11,
-              "Ceiling": 12,
-              "Result": "Clues to a crucial resource or uncharted domain",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
+              "Ceiling": 15,
+              "Result": "Awe-inspiring natural feature"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/13-14",
-              "Floor": 13,
-              "Ceiling": 14,
-              "Result": "Envoy from another time or reality"
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/16-19",
+              "Floor": 16,
+              "Ceiling": 19,
+              "Result": "Beneficial enchantment or powers"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/15-22",
-              "Floor": 15,
-              "Ceiling": 22,
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/20-23",
+              "Floor": 20,
+              "Ceiling": 23,
+              "Result": "Benevolent spirit or apparition"
+            },
+            {
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/24-28",
+              "Floor": 24,
+              "Ceiling": 28,
+              "Result": "Clues to an enduring mystery"
+            },
+            {
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/29-33",
+              "Floor": 29,
+              "Ceiling": 33,
               "Result": "Extraordinary natural phenomenon"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/23-24",
-              "Floor": 23,
-              "Ceiling": 24,
-              "Result": "First contact with intelligent life",
-              "Suggestions": {
-                "Game objects": [
-                  {
-                    "Object type": "Creature"
-                  }
-                ]
-              }
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/34-38",
+              "Floor": 34,
+              "Ceiling": 38,
+              "Result": "Majestic or remarkable creature"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/25-26",
-              "Floor": 25,
-              "Ceiling": 26,
-              "Result": "Gateway to another time or alternate reality",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Action",
-                  "Starforged/Oracles/Core/Theme"
-                ]
-              }
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/27-28",
-              "Floor": 27,
-              "Ceiling": 28,
-              "Result": "Key to unlocking a language or method of communication"
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/29-34",
-              "Floor": 29,
-              "Ceiling": 34,
-              "Result": "Lost or hidden people"
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/35-42",
-              "Floor": 35,
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/39-42",
+              "Floor": 39,
               "Ceiling": 42,
-              "Result": "Majestic or unusual lifeforms",
-              "Suggestions": {
-                "Game objects": [
-                  {
-                    "Object type": "Creature"
-                  }
-                ]
-              }
+              "Result": "Manifestation of a myth or legend"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/43-46",
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/43-47",
               "Floor": 43,
-              "Ceiling": 46,
-              "Result": "Marvel of ancient engineering",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
+              "Ceiling": 47,
+              "Result": "Monumental architecture or artistry"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/47-50",
-              "Floor": 47,
-              "Ceiling": 50,
-              "Result": "Miraculously preserved artifact or specimen",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/48-52",
+              "Floor": 48,
+              "Ceiling": 52,
+              "Result": "Otherworldly path or passage"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/51-56",
-              "Floor": 51,
-              "Ceiling": 56,
-              "Result": "Monumental architecture or artistry of an ancient civilization",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/53-57",
+              "Floor": 53,
+              "Ceiling": 57,
+              "Result": "People with phenomenal abilities"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/57-62",
-              "Floor": 57,
-              "Ceiling": 62,
-              "Result": "Mysterious device or artifact of potential value",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/58-61",
+              "Floor": 58,
+              "Ceiling": 61,
+              "Result": "Prized natural resource"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/63-66",
-              "Floor": 63,
-              "Ceiling": 66,
-              "Result": "New understanding of an enduring mystery",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Action",
-                  "Starforged/Oracles/Core/Theme"
-                ]
-              }
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/62-65",
+              "Floor": 62,
+              "Ceiling": 65,
+              "Result": "Relic of legendary power"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/67-68",
-              "Floor": 67,
-              "Ceiling": 68,
-              "Result": "Pathway or means of travel to a distant location",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Space/Sighting/Terminus",
-                  "Starforged/Oracles/Space/Sighting/Outlands",
-                  "Starforged/Oracles/Space/Sighting/Expanse"
-                ]
-              }
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/69-70",
-              "Floor": 69,
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/66-70",
+              "Floor": 66,
               "Ceiling": 70,
-              "Result": "Person or lifeform with phenomenal abilities",
-              "Suggestions": {
-                "Game objects": [
-                  {
-                    "Object type": "Character"
-                  }
-                ]
-              }
+              "Result": "Safeguarded or hidden location"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/71-78",
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/71-75",
               "Floor": 71,
-              "Ceiling": 78,
-              "Result": "Place of awe-inspiring beauty"
+              "Ceiling": 75,
+              "Result": "Sizable treasure"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/79-86",
-              "Floor": 79,
-              "Ceiling": 86,
-              "Result": "Rare and valuable resource",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/76-80",
+              "Floor": 76,
+              "Ceiling": 80,
+              "Result": "Unique machine or technology"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/87-88",
-              "Floor": 87,
-              "Ceiling": 88,
-              "Result": "Safeguarded or idyllic location"
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/81-85",
+              "Floor": 81,
+              "Ceiling": 85,
+              "Result": "Well-preserved artifact or specimen"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/89-90",
-              "Floor": 89,
+              "$id": "Starforged/Oracles/Moves/Make_a_Discovery/86-90",
+              "Floor": 86,
               "Ceiling": 90,
-              "Result": "Visions or prophesies of the future",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Action",
-                  "Starforged/Oracles/Core/Theme"
-                ]
-              }
+              "Result": "Wondrous visions or prophesies"
             },
             {
               "$id": "Starforged/Oracles/Moves/Make_a_Discovery/91-100",
               "Floor": 91,
               "Ceiling": 100,
-              "Result": "Roll twice",
-              "Multiple rolls": {
-                "Amount": 2,
-                "Allow duplicates": false,
-                "Make it worse": false
-              }
+              "Result": "Roll twice"
             }
           ]
         },
@@ -45051,193 +44934,124 @@
           },
           "Table": [
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/1-4",
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/1-5",
               "Floor": 1,
-              "Ceiling": 4,
-              "Result": "Baneful weapon of mass destruction",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
+              "Ceiling": 5,
+              "Result": "Archive or map bearing a dire warning"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/5-9",
-              "Floor": 5,
-              "Ceiling": 9,
-              "Result": "Cataclysmic environmental effects"
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/6-10",
+              "Floor": 6,
+              "Ceiling": 10,
+              "Result": "Baneful spells or wards"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/10-12",
-              "Floor": 10,
-              "Ceiling": 12,
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/11-15",
+              "Floor": 11,
+              "Ceiling": 15,
+              "Result": "Blighted or corrupted habitat"
+            },
+            {
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/16-20",
+              "Floor": 16,
+              "Ceiling": 20,
+              "Result": "Cataclysmic natural phenomenon"
+            },
+            {
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/21-25",
+              "Floor": 21,
+              "Ceiling": 25,
+              "Result": "Cursed treasure of irresistible lure"
+            },
+            {
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/26-30",
+              "Floor": 26,
+              "Ceiling": 30,
               "Result": "Dead given unnatural life"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/13-17",
-              "Floor": 13,
-              "Ceiling": 17,
-              "Result": "Destructive lifeform of monstrous proportion",
-              "Suggestions": {
-                "Game objects": [
-                  {
-                    "Object type": "Creature"
-                  }
-                ]
-              }
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/31-35",
+              "Floor": 31,
+              "Ceiling": 35,
+              "Result": "Fanatical followers of a dreadful power"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/18-20",
-              "Floor": 18,
-              "Ceiling": 20,
-              "Result": "Dread hallucinations or illusions"
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/36-40",
+              "Floor": 36,
+              "Ceiling": 40,
+              "Result": "Fearsome creature of monstrous size"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/21-24",
-              "Floor": 21,
-              "Ceiling": 24,
-              "Result": "Harbingers of an imminent invasion"
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/25-27",
-              "Floor": 25,
-              "Ceiling": 27,
-              "Result": "Horde of insatiable hunger or fury"
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/28-32",
-              "Floor": 28,
-              "Ceiling": 32,
-              "Result": "Horrific lifeforms of inscrutable purpose",
-              "Suggestions": {
-                "Game objects": [
-                  {
-                    "Object type": "Creature"
-                  }
-                ]
-              }
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/33-36",
-              "Floor": 33,
-              "Ceiling": 36,
-              "Result": "Impostors in human form"
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/37-41",
-              "Floor": 37,
-              "Ceiling": 41,
-              "Result": "Machines made enemy",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/42-45",
-              "Floor": 42,
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/41-45",
+              "Floor": 41,
               "Ceiling": 45,
-              "Result": "Malignant contagion or parasite"
+              "Result": "Harrowing visions or prophesies"
             },
             {
               "$id": "Starforged/Oracles/Moves/Confront_Chaos/46-50",
               "Floor": 46,
               "Ceiling": 50,
-              "Result": "Messenger or signal with a dire warning",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Action",
-                  "Starforged/Oracles/Core/Theme"
-                ]
-              }
+              "Result": "Malevolent being of dreadful power"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/51-53",
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/51-55",
               "Floor": 51,
-              "Ceiling": 53,
-              "Result": "Passage to a grim alternate reality"
+              "Ceiling": 55,
+              "Result": "Malignant affliction or parasite"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/54-58",
-              "Floor": 54,
-              "Ceiling": 58,
-              "Result": "People corrupted by chaos"
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/56-60",
+              "Floor": 56,
+              "Ceiling": 60,
+              "Result": "People of monstrous form"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/59-63",
-              "Floor": 59,
-              "Ceiling": 63,
-              "Result": "Powerful distortions of time or space"
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/61-65",
+              "Floor": 61,
+              "Ceiling": 65,
+              "Result": "Relic of accursed power"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/64-68",
-              "Floor": 64,
-              "Ceiling": 68,
-              "Result": "Signs of an impending catastrophe"
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/66-70",
+              "Floor": 66,
+              "Ceiling": 70,
+              "Result": "Ruinous machine or technology"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/69-72",
-              "Floor": 69,
-              "Ceiling": 72,
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/71-75",
+              "Floor": 71,
+              "Ceiling": 75,
+              "Result": "Signs of an awakened evil"
+            },
+            {
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/76-80",
+              "Floor": 76,
+              "Ceiling": 80,
               "Result": "Site of a baffling disappearance"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/73-77",
-              "Floor": 73,
-              "Ceiling": 77,
-              "Result": "Site of a horrible disaster",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Action",
-                  "Starforged/Oracles/Core/Theme"
-                ]
-              }
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/81-85",
+              "Floor": 81,
+              "Ceiling": 85,
+              "Result": "Site of great destruction"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/78-82",
-              "Floor": 78,
-              "Ceiling": 82,
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/86-90",
+              "Floor": 86,
+              "Ceiling": 90,
               "Result": "Site of terrible carnage"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/83-87",
-              "Floor": 83,
-              "Ceiling": 87,
-              "Result": "Technology nullified or made unstable",
-              "Suggestions": {
-                "Oracle rolls": [
-                  "Starforged/Oracles/Core/Descriptor",
-                  "Starforged/Oracles/Core/Focus"
-                ]
-              }
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/91-95",
+              "Floor": 91,
+              "Ceiling": 95,
+              "Result": "Swarming creatures of insatiable fury"
             },
             {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/88-92",
-              "Floor": 88,
-              "Ceiling": 92,
-              "Result": "Technology warped for dark purpose"
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/93-96",
-              "Floor": 93,
-              "Ceiling": 96,
-              "Result": "Vault of dread technology or power",
-              "Suggestions": {
-                "Game objects": [
-                  {
-                    "Object type": "Precursor Vault"
-                  }
-                ]
-              }
-            },
-            {
-              "$id": "Starforged/Oracles/Moves/Confront_Chaos/97-100",
-              "Floor": 97,
+              "$id": "Starforged/Oracles/Moves/Confront_Chaos/96-100",
+              "Floor": 96,
               "Ceiling": 100,
-              "Result": "Worshipers of great and malevolent powers"
+              "Result": "Wrathful spirit or apparition"
             }
           ]
         },
@@ -45485,43 +45299,43 @@
               "$id": "Starforged/Oracles/Moves/Withstand_Damage/1-10",
               "Floor": 1,
               "Ceiling": 10,
-              "Result": "Immediate catastrophic destruction. All aboard must [Endure Harm](Starforged/Moves/Suffer/Endure_Harm) or [Face Death](Starforged/Moves/Threshold/Face_Death), as appropriate."
+              "Result": "Immediate catastrophic destruction or sinking. You and your allies must [Endure Harm](Starforged/Moves/Suffer/Endure_Harm) or [Face Death](Starforged/Moves/Threshold/Face_Death), as appropriate."
             },
             {
               "$id": "Starforged/Oracles/Moves/Withstand_Damage/11-25",
               "Floor": 11,
               "Ceiling": 25,
-              "Result": "Destruction is imminent and unavoidable. If you do not have the means or intention to get clear, [Endure Harm](Starforged/Moves/Suffer/Endure_Harm) or [Face Death](Starforged/Moves/Threshold/Face_Death) as appropriate."
+              "Result": "Destruction or sinking is imminent and unavoidable. All aboard must find a way to safety."
             },
             {
               "$id": "Starforged/Oracles/Moves/Withstand_Damage/26-40",
               "Floor": 26,
               "Ceiling": 40,
-              "Result": "Destruction is imminent, but can be averted if you [Repair](Starforged/Moves/Recover/Repair) your vehicle and raise its integrity above 0. If you fail, see 11-25."
+              "Result": "Destruction or sinking is imminent, but can be averted if you [Repair](Starforged/Moves/Recover/Repair) your vehicle and raise its integrity above 0. If you fail, see 11–25."
             },
             {
               "$id": "Starforged/Oracles/Moves/Withstand_Damage/41-55",
               "Floor": 41,
               "Ceiling": 55,
-              "Result": "You cannot [Repair](Starforged/Moves/Recover/Repair) this vehicle until you [Resupply](Starforged/Moves/Recover/Resupply) and obtain a crucial replacement part. If you roll this result again prior to that, see 11-25."
+              "Result": "You cannot [Repair](Starforged/Moves/Recover/Repair) this vehicle until you [Resupply](Starforged/Moves/Recover/Resupply) and obtain crucial parts or materials. If you roll this result again prior to that, see 11–25."
             },
             {
               "$id": "Starforged/Oracles/Moves/Withstand_Damage/56-70",
               "Floor": 56,
               "Ceiling": 70,
-              "Result": "The vehicle is crippled or out of your control. To get it back in action, you must [Repair](Starforged/Moves/Recover/Repair) and raise its integrity above 0."
+              "Result": "The vehicle is crippled. To get it back in action, you must [Repair](Starforged/Moves/Recover/Repair) and raise its integrity above 0."
             },
             {
               "$id": "Starforged/Oracles/Moves/Withstand_Damage/71-85",
               "Floor": 71,
               "Ceiling": 85,
-              "Result": "It's a rough ride. All aboard must make the [Endure Harm](Starforged/Moves/Suffer/Endure_Harm), [Endure Stress](Starforged/Moves/Suffer/Endure_Stress), or [Companion Takes a Hit](Starforged/Moves/Suffer/Companion_Takes_a_Hit) move, suffering a serious (-2) cost."
+              "Result": "Those aboard bear the brunt of the damage. You and your allies must make the [Endure Harm](Starforged/Moves/Suffer/Endure_Harm), [Endure Stress](Starforged/Moves/Suffer/Endure_Stress), or [Companion Takes a Hit](Starforged/Moves/Suffer/Companion_Takes_a_Hit) move, suffering a serious (-2) cost."
             },
             {
               "$id": "Starforged/Oracles/Moves/Withstand_Damage/86-95",
               "Floor": 86,
               "Ceiling": 95,
-              "Result": "You’ve lost fuel, energy, or cargo. [Sacrifice Resources](Starforged/Moves/Suffer/Sacrifice_Resources) (-2)."
+              "Result": "You’ve lost gear, cargo, or provisions. [Sacrifice Resources](Starforged/Moves/Suffer/Sacrifice_Resources) (-2)."
             },
             {
               "$id": "Starforged/Oracles/Moves/Withstand_Damage/96-100",

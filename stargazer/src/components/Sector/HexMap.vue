@@ -1,5 +1,5 @@
 <template>
-  <div class="hexmap-shell q-mx-auto" :style="{ width: '100%', maxWidth: `${config.data.map.width}px` }">
+  <div class="wf-hexmap-shell q-mx-auto" :style="{ width: '100%', maxWidth: `${config.data.map.width}px` }">
     <div class="hexmap-controls row items-center q-gutter-xs">
       <q-btn round dense size="xs" color="secondary" icon="mdi-minus" :disable="zoom <= 1" @click="adjustZoom(-0.25)">
         <q-tooltip>{{ $t('sector.zoomOut') }}</q-tooltip>
@@ -684,37 +684,37 @@ export default defineComponent({
 </script>
 
 <style lang="sass">
-.hexmap-shell
+.wf-hexmap-shell
   position: relative
   overflow: hidden
 
-.hexmap-controls
-  position: absolute
-  top: 6px
-  right: 6px
-  z-index: 5
-  background: var(--pip-bg-surface)
-  border: 1px solid var(--pip-border)
-  padding: 3px 6px
-  border-radius: 2px
+  .hexmap-controls
+    position: absolute
+    top: 6px
+    right: 6px
+    z-index: 5
+    background: var(--pip-bg-surface)
+    border: 1px solid var(--pip-border)
+    padding: 3px 6px
+    border-radius: 2px
 
-svg polygon.hex
-  stroke: var(--pip-phosphor-dim)
-  stroke-width: 1pt
+  svg polygon.hex
+    stroke: var(--pip-phosphor-dim)
+    stroke-width: 1pt
 
-svg polygon.hex.hex-location
-  stroke: var(--pip-phosphor-mid)
-  stroke-width: 1.4pt
+  svg polygon.hex.hex-location
+    stroke: var(--pip-phosphor-mid)
+    stroke-width: 1.4pt
 
-svg polygon.hex.hex-rumor
-  stroke: var(--pip-phosphor-mid)
-  stroke-dasharray: 4 3
-  stroke-width: 1.2pt
+  svg polygon.hex.hex-rumor
+    stroke: var(--pip-phosphor-mid)
+    stroke-dasharray: 4 3
+    stroke-width: 1.2pt
 
-svg polygon.hex.search-match
-  stroke: var(--pip-phosphor)
-  stroke-width: 2.5pt
+  svg polygon.hex.search-match
+    stroke: var(--pip-phosphor)
+    stroke-width: 2.5pt
 
-svg .label
-  paint-order: stroke fill
+  svg .label
+    paint-order: stroke fill
 </style>

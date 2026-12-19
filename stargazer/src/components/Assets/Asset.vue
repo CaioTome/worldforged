@@ -16,7 +16,8 @@
         class="col sf-header q-mx-xs text-center row items-center justify-center q-gutter-xs"
         :class="$q.screen.lt.sm ? 'text-subtitle1' : 'text-h5'"
       >
-        <pip-icon :name="resolvedIcon" size="20px" />
+        <pip-icon v-if="isWasteforged" :name="resolvedIcon" size="20px" />
+        <q-icon v-else :name="neutralAssetIcon" size="20px" />
         <span>{{ data.title }}</span>
         <q-btn flat dense round size="xs" icon="edit" @click="openCustomizer">
           <q-tooltip>{{ $t('assets.renameTitle') }}</q-tooltip>
@@ -90,7 +91,8 @@
       <q-card class="card-bg" style="min-width: 340px; width: 680px; max-width: 96vw">
         <q-card-section class="bg-secondary row items-center justify-between q-py-sm">
           <div class="row items-center q-gutter-xs">
-            <pip-icon :name="resolvedIcon" size="22px" />
+            <pip-icon v-if="isWasteforged" :name="resolvedIcon" size="22px" />
+            <q-icon v-else :name="neutralAssetIcon" size="22px" />
             <div class="sf-header text-h6">{{ $t('assets.renameTitle') }}</div>
             <q-badge
               v-if="data.originalTitle && data.originalTitle !== data.title"
@@ -130,8 +132,8 @@
             </div>
           </div>
 
-          <!-- 2. FO4Icons quick picker -->
-          <div class="q-pa-xs pip-frame">
+          <!-- 2. FO4Icons quick picker (Wasteforged only) -->
+          <div v-if="isWasteforged" class="q-pa-xs pip-frame">
             <div class="text-caption pip-mono text-primary q-mb-xs">{{ $t('assets.iconPickerLabel') }}</div>
             <div class="row q-gutter-xs items-center">
               <q-btn
@@ -263,11 +265,12 @@ import { v4 as uuid } from 'uuid';
 
 import { ISGAsset } from '../models';
 
+import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 import { useAssets } from 'src/store/assets';
 
 import { currentStarforged } from 'src/lib/dataforged';
-import { findOriginalDFAsset, hydrateAssetOriginals, resolveAssetIcon } from 'src/lib/assets';
+import { findOriginalDFAsset, getAssetCategory, hydrateAssetOriginals, resolveAssetIcon } from 'src/lib/assets';
 import { translateKey } from 'src/i18n';
 import { mdToHtml } from 'src/lib/util';
 
@@ -313,8 +316,20 @@ export default defineComponent({
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const $q = useQuasar();
+    const campaign = useCampaign();
     const config = useConfig();
     const customAssets = useAssets();
+    const isWasteforged = computed(() => (campaign.data.mode || 'starforged') === 'wasteforged');
+    const neutralAssetIcon = computed(() => {
+      const cat = getAssetCategory(data.value);
+      if (cat === 'Command Vehicle') return 'mdi-rocket-launch';
+      if (cat === 'Module') return 'mdi-puzzle';
+      if (cat === 'Support Vehicle') return 'mdi-ship-wheel';
+      if (cat === 'Path') return 'mdi-compass';
+      if (cat === 'Companion') return 'mdi-paw';
+      if (cat === 'Deed') return 'mdi-medal';
+      return 'mdi-card-text';
+    });
 
     const data = ref(props.modelValue);
     watch(
@@ -469,6 +484,8 @@ export default defineComponent({
     const dExpanded = ref(props.expanded);
     return {
       data,
+      isWasteforged,
+      neutralAssetIcon,
       displayType,
       resolvedIcon,
       dExpanded,

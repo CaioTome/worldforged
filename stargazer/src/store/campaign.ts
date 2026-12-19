@@ -242,22 +242,33 @@ export const useCampaign = defineStore({
       meta.setAttribute('charset', 'utf-8');
       doc.head.prepend(meta);
       const style = doc.createElement('style');
+      const rootStyle = getComputedStyle(document.documentElement);
+      const bg = rootStyle.getPropertyValue('--sf-card-bg').trim() || '#2e3440';
+      const fg = rootStyle.getPropertyValue('--sf-text-color').trim() || '#eceff4';
+      const deep = rootStyle.getPropertyValue('--sf-dark-bg').trim() || '#242933';
+      const border = rootStyle.getPropertyValue('--q-secondary').trim() || '#4c566a';
       style.textContent =
-        'body{background:#09170c;color:#18ff62;font-family:monospace,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55}' +
-        '.entry{border:1px solid #0c4d20;padding:1rem;margin-bottom:1rem;background:#040c06}' +
-        '.entry h3{margin-top:0;border-bottom:1px solid #0c4d20;padding-bottom:.4rem}';
+        `body{background:${bg};color:${fg};font-family:sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55}` +
+        `.entry{border:1px solid ${border};border-radius:6px;padding:1rem;margin-bottom:1rem;background:${deep}}` +
+        `.entry h3{margin-top:0;border-bottom:1px solid ${border};padding-bottom:.4rem}`;
       doc.head.append(style);
 
       this.data.journal.forEach((j) => {
         const div = doc.createElement('div');
         div.classList.add('entry');
-        div.innerHTML = `<h3>${j.title}</h3><div class="content">${j.content}</div>`;
+        const h3 = doc.createElement('h3');
+        h3.textContent = j.title || '';
+        const contentDiv = doc.createElement('div');
+        contentDiv.classList.add('content');
+        contentDiv.innerHTML = j.content || '';
+        div.append(h3, contentDiv);
 
         doc.body.prepend(div);
       });
 
+      const mode = this.data.mode || 'starforged';
       const text = '<!DOCTYPE html>\n' + new XMLSerializer().serializeToString(doc);
-      const status = exportFile(`PipBoy-journal-${now()}.html`, text, {
+      const status = exportFile(`worldforged-${mode}-journal-${now()}.html`, text, {
         mimeType: 'text/html;charset=utf-8',
       });
       if (status != true) alert(status);
@@ -415,7 +426,7 @@ export const useCampaign = defineStore({
 
     async exportData() {
       const data = JSON.stringify(await db.campaign.toArray());
-      const status = exportFile(`PipBoy-campaign-${now()}.json`, data, {
+      const status = exportFile(`worldforged-campaigns-${now()}.json`, data, {
         mimeType: 'application/json',
       });
       if (status != true) alert(status);

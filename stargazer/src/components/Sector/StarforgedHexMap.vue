@@ -1,5 +1,5 @@
 <template>
-  <div class="hexmap-shell q-mx-auto" :style="{ width: '100%', maxWidth: `${config.data.map.width}px` }">
+  <div class="sf-hexmap-shell q-mx-auto" :style="{ width: '100%', maxWidth: `${config.data.map.width}px` }">
     <div class="hexmap-controls row items-center q-gutter-xs">
       <q-btn round dense size="xs" color="secondary" icon="mdi-minus" :disable="zoom <= 1" @click="adjustZoom(-0.25)">
         <q-tooltip>{{ $t('sector.zoomOut') }}</q-tooltip>
@@ -58,7 +58,7 @@
             dense
             outline
             :label="$t('sector.goHere')"
-            @click="campaign.data.character.location = selectedID"
+            @click="setPlayerHere"
           />
         </div>
       </q-card-section>
@@ -369,22 +369,29 @@ export default defineComponent({
       });
     };
 
+    const setPlayerHere = () => {
+      if (!selectedID.value) return;
+      campaign.data.character.location = selectedID.value;
+      campaign.data.character.locationSector = config.data.sector;
+    };
+
     const renderPlayer = () => {
       if (!map) return;
-      if (campaign.data.character.location != '') {
-        // Clear existing player ship
-        map.find('.ship').forEach((i) => i.remove());
+      map.find('.ship').forEach((i) => i.remove());
+      const loc = (campaign.data.character.location || '').trim();
+      if (!loc) return;
+      const locSector = campaign.data.character.locationSector;
+      if (locSector !== undefined && locSector !== config.data.sector) return;
 
-        const { x, y } = getXY(campaign.data.character.location);
+      const { x, y } = getXY(loc);
 
-        SVG()
-          .image(icon.player().replace('img:', ''))
-          .addClass('ship')
-          .size(config.data.map.hexSize, config.data.map.hexSize)
-          .addTo(map)
-          .move(x + config.data.map.hexSize, y)
-          .front();
-      }
+      SVG()
+        .image(icon.player().replace('img:', ''))
+        .addClass('ship')
+        .size(config.data.map.hexSize, config.data.map.hexSize)
+        .addTo(map)
+        .move(x + config.data.map.hexSize, y)
+        .front();
     };
 
     const renderMap = () => {
@@ -518,7 +525,7 @@ export default defineComponent({
     );
 
     watch(
-      () => campaign.data.character.location,
+      () => [campaign.data.character.location, campaign.data.character.locationSector],
       () => renderPlayer()
     );
 
@@ -568,6 +575,7 @@ export default defineComponent({
       onPointerCancel,
 
       click,
+      setPlayerHere,
       showDialog,
       selectedID,
       ECellStatus,
@@ -578,27 +586,27 @@ export default defineComponent({
 </script>
 
 <style lang="sass">
-.hexmap-shell
+.sf-hexmap-shell
   position: relative
   overflow: hidden
 
-.hexmap-controls
-  position: absolute
-  top: 6px
-  right: 6px
-  z-index: 5
-  background: rgba(30, 34, 42, 0.72)
-  padding: 3px 6px
-  border-radius: 6px
+  .hexmap-controls
+    position: absolute
+    top: 6px
+    right: 6px
+    z-index: 5
+    background: rgba(30, 34, 42, 0.72)
+    padding: 3px 6px
+    border-radius: 6px
 
-svg polygon.hex
-  stroke: $secondary
-  stroke-width: 1pt
+  svg polygon.hex
+    stroke: var(--q-secondary)
+    stroke-width: 1pt
 
-svg polygon.hex.search-match
-  stroke: #ebcb8b
-  stroke-width: 2.5pt
+  svg polygon.hex.search-match
+    stroke: var(--q-primary)
+    stroke-width: 2.5pt
 
-svg .label
-  paint-order: stroke fill
+  svg .label
+    paint-order: stroke fill
 </style>

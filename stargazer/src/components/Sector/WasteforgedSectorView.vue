@@ -21,16 +21,6 @@
         icon="delete"
         @click="removeSector"
       />
-      <q-select
-        class="col"
-        :label="$t('common.region')"
-        v-model="campaign.data.sectors[config.data.sector].region"
-        :options="regionOpts"
-        map-options
-        emit-value
-        outlined
-        dense
-      />
       <i-input class="col" :label="$t('sector.factionControl')" v-model="campaign.data.sectors[config.data.sector].control" />
     </div>
     <div v-else>
@@ -56,16 +46,6 @@
         />
       </div>
       <div class="row q-gutter-sm q-mb-sm">
-        <q-select
-          class="col"
-          :label="$t('common.region')"
-          v-model="campaign.data.sectors[config.data.sector].region"
-          :options="regionOpts"
-          map-options
-          emit-value
-          outlined
-          dense
-        />
         <i-input class="col" :label="$t('sector.factionControl')" v-model="campaign.data.sectors[config.data.sector].control" />
       </div>
     </div>
@@ -155,7 +135,6 @@
 
 <script lang="ts">
 import { defineComponent, computed, ref, watch } from 'vue';
-import { useI18n } from 'vue-i18n';
 
 import { ECellStatus, ICellAnnotation, ISearchResults, ISelectOpt } from 'src/components/models';
 
@@ -163,7 +142,6 @@ import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 
 import { CellLabel, hasCellContent, NewSector } from 'src/lib/sector';
-import { getRegionOptions } from 'src/lib/config';
 
 import IInput from 'src/components/Widgets/IInput.vue';
 import NameInput from 'src/components/Widgets/NameInput.vue';
@@ -176,9 +154,7 @@ export default defineComponent({
   setup() {
     const campaign = useCampaign();
     const config = useConfig();
-    const { t: i18nT } = useI18n();
     const showMapConfig = ref(false);
-    const regionOpts = computed(() => getRegionOptions(config.data, i18nT));
 
     const sectorOpts = computed(() => {
       const out: ISelectOpt[] = [];
@@ -306,7 +282,6 @@ export default defineComponent({
       campaign,
       config,
       showMapConfig,
-      regionOpts,
       CellLabel,
       sectorOpts,
       addSector,

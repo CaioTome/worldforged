@@ -15,93 +15,50 @@ export interface IReferenceSection {
 
 const REFERENCE_EN: IReferenceSection[] = [
   {
+    id: 'commonTerms',
+    title: 'Common Terms (Playkit)',
+    icon: 'mdi-book-open-variant',
+    items: [
+      {
+        title: '"When you..."',
+        summary: 'A move trigger. When you do this thing, or encounter this situation, make the move.',
+      },
+      {
+        title: '"Roll +[Stat/Meter/Other]"',
+        summary: 'Basic action roll: add the stat or meter value to your action die (d6) and compare to two challenge dice (d10).',
+      },
+      {
+        title: '"Add +X"',
+        summary: 'Add this value to your action die. Multiple bonuses for a single action stack.',
+      },
+      {
+        title: '"Take +X"',
+        summary: 'Add this number to the indicated meter (e.g., "take +2 momentum").',
+      },
+      {
+        title: '"Mark Progress"',
+        summary: 'Check the rank of the challenge and fill the appropriate number of boxes or ticks. Multiple prompts stack.',
+      },
+      {
+        title: '"Mark Progress Twice"',
+        summary: 'Mark double the number of ticks or boxes per the rank of the challenge.',
+      },
+      {
+        title: '"Progress Move"',
+        summary: 'Tally filled boxes (4 ticks each) as your progress score and roll challenge dice. You cannot burn momentum.',
+      },
+    ],
+  },
+  {
     id: 'stats',
     title: 'Attributes (Stats)',
     icon: 'mdi-account-details',
     items: [
-      {
-        title: 'Agility (Edge)',
-        summary: 'Quickness, mobility, and prowess at speed or from a distance.',
-        details: 'Used for dodging hazards, driving under pressure, ranged attacks, and swift maneuvers.',
-      },
-      {
-        title: 'Charisma (Heart)',
-        summary: 'Courage, willpower, empathy, and sociability.',
-        details: 'Used for inspiring allies, forging bonds, resisting fear, and standing resolute.',
-      },
-      {
-        title: 'Body (Iron)',
-        summary: 'Physical strength, endurance, toughness, and close combat.',
-        details: 'Used for melee strikes, forcing barriers, enduring harm, and intimidation.',
-      },
-      {
-        title: 'Shadow',
-        summary: 'Stealth, deception, cunning, and trickery.',
-        details: 'Used for sneaking, disguises, sleight of hand, ambushes, and misleading others.',
-      },
-      {
-        title: 'Mind (Wits)',
-        summary: 'Expertise, knowledge, perception, and technical skill.',
-        details: 'Used for investigating clues, repairing systems, navigating the wasteland, and gathering info.',
-      },
-    ],
-  },
-  {
-    id: 'wasteforged',
-    title: 'Wasteforged Survival Mechanics',
-    icon: 'mdi-radioactive',
-    items: [
-      {
-        title: 'Radiation Track (10 boxes / 40 ticks)',
-        summary: 'Tracks radiation exposure using the inverted rank scale.',
-        details:
-          'Troublesome = 1 tick, Dangerous = 2 ticks, Formidable = 1 box (4), Extreme = 2 boxes (8), Epic = 3 boxes (12). Reaching 40 ticks adds +1 Block (X) to max Health and carries over excess ticks.',
-      },
-      {
-        title: 'Health Blocks (X) & Ghoul',
-        summary: 'Each Radiation Block (X) locks 1 point on the right end of Health.',
-        details:
-          'Ghouls ignore the first 2 Blocks (X) and can once per scene clear the bar on overflow to recover +1 Health instead of marking a Block.',
-      },
-      {
-        title: 'Scrap Ledger & Upkeep',
-        summary: 'Tracks Salvage/Caps lots (Value 1–5) with optional tags and maintenance cost.',
-        details:
-          'Tags [Mechanics], [Electronics/Nuclear], and [Chemistry/Medical] grant +1 Momentum when matched. Buying 1 Supply for 1 Value is capped at 1x per Sojourn.',
-      },
-      {
-        title: 'Weirdness Die (1d10)',
-        summary: 'Extra d10 rolled on root Oracles (depth === 0).',
-        details: 'Triggers an anomalous/mutant twist according to the campaign Weirdness Mode (e.g. 10 = 10%, 9–10 = 20%).',
-      },
-    ],
-  },
-  {
-    id: 'impacts',
-    title: 'Conditions & Impacts',
-    icon: 'mdi-alert-circle-outline',
-    items: [
-      {
-        title: 'Momentum Penalty (General Rule)',
-        summary: 'Each marked impact reduces Max Momentum by 1 (10 - impacts).',
-        details: '1 marked impact lowers Momentum Reset to +1. 2 or more marked impacts lower Momentum Reset to 0.',
-      },
-      {
-        title: 'Wounded / Shaken / Unprepared',
-        summary: 'Core Misfortunes cleared via Heal, Hearten, or Resupply.',
-      },
-      {
-        title: 'Permanently Harmed / Traumatized',
-        summary: 'Lasting Effects (also used for severe radiation/mutation sequelae).',
-      },
-      {
-        title: 'Tormented / Doomed / Indebted',
-        summary: 'Burdens.',
-      },
-      {
-        title: 'Battered / Irreparable (Vehicle)',
-        summary: 'Structural vehicle conditions cleared via Repair or fiction.',
-      },
+      { title: 'Edge', summary: 'Speed, mobility, agility, and ranged prowess.' },
+      { title: 'Heart', summary: 'Resolve, command, courage, empathy, and sociability.' },
+      { title: 'Iron', summary: 'Strength, endurance, aggression, and close combat.' },
+      { title: 'Shadow', summary: 'Deception, stealth, cunning, and trickery.' },
+      { title: 'Wits', summary: 'Expertise, focus, observation, and technical skill.' },
     ],
   },
   {
@@ -112,13 +69,46 @@ const REFERENCE_EN: IReferenceSection[] = [
       {
         title: 'In Control',
         summary: 'You hold the initiative and dictate the pace of the fight.',
-        details: 'Proactive moves: Strike, Gain Ground, Take Decisive Action.',
+        details: 'Proactive moves: Gain Ground, Strike, Take Decisive Action.',
       },
       {
         title: 'In a Bad Spot',
-        summary: 'You are on the defensive, pinned, or reacting to an imminent threat.',
-        details: 'Reactive moves: Clash, React Under Fire, Suffer Moves.',
+        summary: 'You are on the defensive or reacting to an imminent threat.',
+        details: 'Reactive moves: React Under Fire, Clash, Suffer Moves.',
       },
+    ],
+  },
+  {
+    id: 'clocks',
+    title: 'Campaign & Tension Clocks',
+    icon: 'mdi-clock-outline',
+    items: [
+      {
+        title: 'Campaign Clocks',
+        summary: 'Resolve background actions of factions and major threats across sessions (4, 6, 8, or 10 segments).',
+        details: 'Check active clocks when you Begin a Session. Default odds to advance: Likely (75 or less).',
+      },
+      {
+        title: 'Tension Clocks',
+        summary: 'Represent a looming threat or deadline in a scene (4, 6, 8, or 10 segments).',
+        details: 'Fill a segment when you Pay the Price or suffer a setback (two segments on a miss with a match).',
+      },
+    ],
+  },
+  {
+    id: 'impacts',
+    title: 'Impacts & Momentum Penalty',
+    icon: 'mdi-alert-circle-outline',
+    items: [
+      {
+        title: 'Max Momentum & Reset',
+        summary: 'Max Momentum starts at +10 and decreases by 1 per marked impact.',
+        details: '0 impacts = +2 reset · 1 impact = +1 reset · 2+ impacts = 0 reset.',
+      },
+      { title: 'Misfortunes', summary: 'Wounded, Shaken, Unprepared.' },
+      { title: 'Burdens', summary: 'Doomed, Tormented, Indebted.' },
+      { title: 'Lasting Effects', summary: 'Permanently Harmed, Traumatized.' },
+      { title: 'Vehicle Troubles', summary: 'Battered, Cursed.' },
     ],
   },
   {
@@ -126,129 +116,61 @@ const REFERENCE_EN: IReferenceSection[] = [
     title: 'Challenge Ranks',
     icon: 'mdi-chart-timeline-variant',
     items: [
-      { title: 'Troublesome', summary: '3 boxes (12 ticks) per mark. Harm/Stress: 1.' },
-      { title: 'Dangerous', summary: '2 boxes (8 ticks) per mark. Harm/Stress: 2.' },
-      { title: 'Formidable', summary: '1 box (4 ticks) per mark. Harm/Stress: 3.' },
-      { title: 'Extreme', summary: '2 ticks (1/2 box) per mark. Harm/Stress: 4.' },
-      { title: 'Epic', summary: '1 tick (1/4 box) per mark. Harm/Stress: 5.' },
+      { title: 'Troublesome', summary: '3 boxes (12 ticks) per mark. Legacy reward: 1 tick.' },
+      { title: 'Dangerous', summary: '2 boxes (8 ticks) per mark. Legacy reward: 2 ticks.' },
+      { title: 'Formidable', summary: '1 box (4 ticks) per mark. Legacy reward: 1 box.' },
+      { title: 'Extreme', summary: '2 ticks (1/2 box) per mark. Legacy reward: 2 boxes.' },
+      { title: 'Epic', summary: '1 tick (1/4 box) per mark. Legacy reward: 3 boxes.' },
     ],
   },
 ];
 
 const REFERENCE_PT: IReferenceSection[] = [
   {
+    id: 'commonTerms',
+    title: 'Termos Comuns (Playkit)',
+    icon: 'mdi-book-open-variant',
+    items: [
+      {
+        title: '"Quando você..."',
+        summary: 'Este é um gatilho de movimento. Quando você faz essa ação ou enfrenta essa situação, faça o movimento.',
+      },
+      {
+        title: '"Role +[Atributo/Medidor/Outro]"',
+        summary: 'Rolagem de ação básica: some o atributo ou medidor ao dado de ação (d6) e compare com os dados de desafio (2d10).',
+      },
+      {
+        title: '"Some +X"',
+        summary: 'Adicione este valor ao seu dado de ação. Múltiplos bônus na mesma ação são cumulativos.',
+      },
+      {
+        title: '"Receba +X"',
+        summary: 'Adicione este número ao medidor indicado (ex.: "receba +2 de momentum").',
+      },
+      {
+        title: '"Marque Progresso"',
+        summary: 'Verifique o ranque do desafio e preencha a quantidade correspondente de caixas ou traços. Comandos múltiplos acumulam.',
+      },
+      {
+        title: '"Marque Progresso Duas Vezes"',
+        summary: 'Marque o dobro de traços ou caixas conforme o ranque do desafio.',
+      },
+      {
+        title: '"Movimento de Progresso"',
+        summary: 'Conte apenas caixas completas (4 traços) como sua pontuação e role os dados de desafio. Você não pode queimar momentum.',
+      },
+    ],
+  },
+  {
     id: 'stats',
-    title: 'Atributos do Sobrevivente',
+    title: 'Atributos',
     icon: 'mdi-account-details',
     items: [
-      {
-        title: 'Gume',
-        summary: 'Rapidez, mobilidade, reflexos e destreza à distância ou em direção tática.',
-        details: 'Usado para esquivar de perigos, dirigir sob pressão, ataques à distância e manobras rápidas.',
-      },
-      {
-        title: 'Coração',
-        summary: 'Coragem, força de vontade, empatia, liderança e sociabilidade.',
-        details: 'Usado para Estadiar, inspirar aliados, forjar vínculos, resistir ao desespero e manter a humanidade.',
-      },
-      {
-        title: 'Ferro',
-        summary: 'Força física, resistência biológica, brutalidade e combate corpo a corpo.',
-        details: 'Usado para ataques corpo a corpo, forçar barreiras, Suportar Ferimentos/Radiação e intimidar.',
-      },
-      {
-        title: 'Sombra',
-        summary: 'Furtividade, enganação, astúcia, infiltração e trapaças.',
-        details: 'Usado para esgueirar-se por ruínas, disfarces, emboscadas, blefes e sabotagens.',
-      },
-      {
-        title: 'Centelha',
-        summary: 'Conhecimento técnico, percepção, perícia médica/mecânica e raciocínio.',
-        details: 'Usado para investigar pistas, hackear terminais, reparar equipamentos, Curar e navegar pelo Ermo.',
-      },
-    ],
-  },
-  {
-    id: 'contamination',
-    title: 'Radiação e Bloqueios X',
-    icon: 'mdi-radioactive',
-    items: [
-      {
-        title: 'Trilha de Radiação (10 caixas / 40 marcas)',
-        summary: 'Mede exposição à radiação na escala inversa dos Propósitos.',
-        details:
-          'Problemático = 1 marca (¼ caixa) · Perigoso = 2 marcas (½) · Formidável = 1 caixa (4m) · Extremo = 2 caixas (8m) · Épico = 3 caixas (12m).',
-      },
-      {
-        title: 'Bloqueios (X) na Saúde Máxima',
-        summary: 'Ao atingir 40 marcas, soma +1 Bloqueio (X) na ponta direita da Saúde e reinicia mantendo o excedente.',
-        details:
-          'Cada Bloqueio X reduz o teto efetivo da Saúde em 1 ponto. Ao atingir 5 Bloqueios, aciona Colapso Celular (ou Surto Feral no caso de Ghoul).',
-      },
-    ],
-  },
-  {
-    id: 'scrap',
-    title: 'Sucata, Tags e Manutenção (Upkeep)',
-    icon: 'mdi-wrench',
-    items: [
-      {
-        title: 'Lotes de Sucata (Valor 1–5)',
-        summary: 'Substitui Riquezas: cada achado tem Valor 1–5, flag Divisível/Item Único e Tag opcional.',
-        details:
-          'Itens únicos podem ser liquidados (-1 passo de Valor) para virar Caps/sucata divisível.',
-      },
-      {
-        title: 'Tags de Componente (+1 Ímpeto)',
-        summary: 'Tags opcionais: [Mecânica], [Eletrônica/Nuclear] e [Química/Médica].',
-        details: 'Sempre que gastar um lote cuja tag combine com a ação ou reparo, receba +1 de Ímpeto.',
-      },
-      {
-        title: 'Manutenção (Upkeep) & Compra 1×/Estadia',
-        summary: 'Ao Estadiar, pague seu Upkeep em Sucata (ex.: Power Armor = 1, Comboio = 2–3).',
-        details: 'Você pode converter 1 Valor de Sucata em +1 Suprimento apenas 1× por Estadia.',
-      },
-    ],
-  },
-  {
-    id: 'weirdness',
-    title: 'Dado de Bizarrices',
-    icon: 'mdi-biohazard',
-    items: [
-      {
-        title: 'Dado de Bizarrices (1d10 sem cascata)',
-        summary: 'Rolado apenas uma vez na geração raiz (depth === 0) conforme o Modo de Bizarrices da campanha.',
-        details:
-          'Desligado (0%) · Sombrio (5% em 20) · Padrão (10% em 10) · Ermo Insólito (20% em 9–10) · Anômalo (25% em 4 no d4).',
-      },
-    ],
-  },
-  {
-    id: 'impacts',
-    title: 'Condições, Impactos e Veículos',
-    icon: 'mdi-alert-circle-outline',
-    items: [
-      {
-        title: 'Penalidade no Ímpeto (Regra Geral)',
-        summary: 'Cada impacto marcado reduz o Ímpeto Máximo em 1 (10 - impactos).',
-        details: '1 impacto reduz o Reinício de Ímpeto para +1. 2 ou mais impactos reduzem o Reinício para 0.',
-      },
-      {
-        title: 'Ferido / Abalado / Despreparado (Infortúnios)',
-        summary: 'Condições temporárias removidas com Curar, Reconfortar ou Reabastecer.',
-      },
-      {
-        title: 'Permanentemente Ferido / Traumatizado (Duradouros)',
-        summary: 'Sequelas permanentes de combate, mutações severas ou colapsos mentais.',
-      },
-      {
-        title: 'Condenado / Atormentado / Endividado (Fardos)',
-        summary: 'Fardos narrativos graves (dependência química severa usa Atormentado).',
-      },
-      {
-        title: 'Avariado / Irreparável (Impactos de Veículo)',
-        summary: 'Avariado é removido com Reparar. Irreparável (substitui Amaldiçoado) exige reconstrução ou troca.',
-      },
+      { title: 'Gume', summary: 'Velocidade, mobilidade, agilidade e precisão à distância.' },
+      { title: 'Coração', summary: 'Determinação, comando, coragem, empatia e sociabilidade.' },
+      { title: 'Ferro', summary: 'Força física, resistência, agressividade e combate corpo a corpo.' },
+      { title: 'Sombra', summary: 'Engano, furtividade, astúcia e ardil.' },
+      { title: 'Centelha', summary: 'Especialidade, foco, observação e perícia técnica.' },
     ],
   },
   {
@@ -258,43 +180,59 @@ const REFERENCE_PT: IReferenceSection[] = [
     items: [
       {
         title: 'No Controle',
-        summary: 'Você detém a iniciativa e dita o ritmo do confronto.',
-        details:
-          'Movimentos proativos: Atacar, Ganhar Terreno, Tomar Ação Decisiva (rolagem de progresso para encerrar).',
+        summary: 'Você detém a iniciativa e dita o ritmo da luta.',
+        details: 'Movimentos proativos: Ganhar Terreno, Atacar, Tomar Ação Decisiva.',
       },
       {
         title: 'Em Apuros',
-        summary: 'Você está na defensiva, encurralado ou reagindo a uma ameaça imediata.',
-        details:
-          'Movimentos reativos: Confrontar, Reagir Sob Fogo, Suportar Ferimentos / Estresse / Radiação.',
+        summary: 'Você está na defensiva ou reagindo a uma ameaça iminente.',
+        details: 'Movimentos reativos: Reagir Sob Fogo, Revidar, Movimentos de Sofrimento.',
       },
     ],
   },
   {
-    id: 'ranks',
-    title: 'Ranques de Propósito, Combate e Radiação',
-    icon: 'mdi-chart-timeline-variant',
+    id: 'clocks',
+    title: 'Relógios de Campanha e Tensão',
+    icon: 'mdi-clock-outline',
     items: [
       {
-        title: 'Problemático',
-        summary: 'Propósito/Combate: 3 caixas (12 marcas) | Dano: 1 | Radiação: 1 marca.',
+        title: 'Relógios de Campanha',
+        summary: 'Resolvem ações de facções e grandes ameaças em segundo plano entre sessões (4, 6, 8 ou 10 segmentos).',
+        details: 'Verifique os relógios ativos ao Iniciar uma Sessão. Chance padrão de avanço: Provável (75 ou menos).',
       },
       {
-        title: 'Perigoso',
-        summary: 'Propósito/Combate: 2 caixas (8 marcas) | Dano: 2 | Radiação: 2 marcas.',
+        title: 'Relógios de Tensão',
+        summary: 'Representam uma ameaça iminente ou prazo em uma cena (4, 6, 8 ou 10 segmentos).',
+        details: 'Preencha 1 segmento ao Pagar o Preço ou sofrer um revés (2 segmentos em falha com par).',
       },
+    ],
+  },
+  {
+    id: 'impacts',
+    title: 'Impactos e Penalidade de Momentum',
+    icon: 'mdi-alert-circle-outline',
+    items: [
       {
-        title: 'Formidável',
-        summary: 'Propósito/Combate: 1 caixa (4 marcas) | Dano: 3 | Radiação: 1 caixa (4m).',
+        title: 'Momentum Máximo e Reinício',
+        summary: 'O Momentum Máximo começa em +10 e diminui em 1 para cada impacto marcado.',
+        details: '0 impactos = reinício +2 · 1 impacto = reinício +1 · 2 ou mais impactos = reinício 0.',
       },
-      {
-        title: 'Extremo',
-        summary: 'Propósito/Combate: 2 marcas (½ caixa) | Dano: 4 | Radiação: 2 caixas (8m).',
-      },
-      {
-        title: 'Épico',
-        summary: 'Propósito/Combate: 1 marca (¼ caixa) | Dano: 5 | Radiação: 3 caixas (12m).',
-      },
+      { title: 'Infortúnios', summary: 'Ferido, Abalado, Despreparado.' },
+      { title: 'Fardos', summary: 'Condenado, Atormentado, Endividado.' },
+      { title: 'Efeitos Duradouros', summary: 'Permanentemente Ferido, Traumatizado.' },
+      { title: 'Problemas de Veículo', summary: 'Avariado, Amaldiçoado.' },
+    ],
+  },
+  {
+    id: 'ranks',
+    title: 'Ranques de Desafio',
+    icon: 'mdi-chart-timeline-variant',
+    items: [
+      { title: 'Problemático', summary: '3 caixas (12 traços) por marcação. Recompensa de legado: 1 traço.' },
+      { title: 'Perigoso', summary: '2 caixas (8 traços) por marcação. Recompensa de legado: 2 traços.' },
+      { title: 'Formidável', summary: '1 caixa (4 traços) por marcação. Recompensa de legado: 1 caixa.' },
+      { title: 'Extremo', summary: '2 traços (½ caixa) por marcação. Recompensa de legado: 2 caixas.' },
+      { title: 'Épico', summary: '1 traço (¼ caixa) por marcação. Recompensa de legado: 3 caixas.' },
     ],
   },
 ];

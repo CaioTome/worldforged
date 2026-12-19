@@ -59,10 +59,8 @@ import { useI18n } from 'vue-i18n';
 import { ISettlement, ESLocation, ERegion, ESettPop } from 'src/components/models';
 
 import { useCampaign } from 'src/store/campaign';
-import { useConfig } from 'src/store/config';
 
 import * as oracle from 'src/lib/oracles';
-import { getRegionOptions, resolveBaseRegion } from 'src/lib/config';
 import { formatOracleAsAnnotation, NewSettlement } from 'src/lib/sector';
 import { enumOptions } from 'src/i18n';
 
@@ -75,10 +73,8 @@ export default defineComponent({
   name: 'OSettlement',
   setup() {
     const data = ref(NewSettlement());
-    const config = useConfig();
-    const { t } = useI18n();
     const regionSelect = ref<string>(ERegion.Terminus);
-    const regionOpts = computed(() => getRegionOptions(config.data, t));
+    const regionOpts = computed(() => enumOptions(Object.values(ERegion), 'enums.region'));
     const locOpts = computed(() => enumOptions(Object.values(ESLocation), 'enums.location'));
     const popOpts = computed(() => enumOptions(Object.values(ESettPop), 'enums.settPop'));
 
@@ -90,7 +86,7 @@ export default defineComponent({
         data.value.name = oracle.roll('Starforged/Oracles/Settlements/Name');
       },
       Pop: () => {
-        const base = resolveBaseRegion(config.data, regionSelect.value);
+        const base = (Object.values(ERegion).includes(regionSelect.value as ERegion) ? regionSelect.value : ERegion.Terminus) as ERegion;
         data.value.population = oracle.rollEn(`Starforged/Oracles/Settlements/Population/${base}`);
       },
       First: () => {

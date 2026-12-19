@@ -243,7 +243,6 @@
 
 <script lang="ts">
 import { defineComponent, computed, ref, watch } from 'vue';
-import { useI18n } from 'vue-i18n';
 
 import {
   ERegion,
@@ -266,7 +265,6 @@ import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 
 import { NewSector, CellLabel } from 'src/lib/sector';
-import { getRegionOptions, resolveBaseRegion } from 'src/lib/config';
 import { enumOptions, translateKey } from 'src/i18n';
 
 import IInput from 'src/components/Widgets/IInput.vue';
@@ -288,11 +286,12 @@ export default defineComponent({
   setup() {
     const campaign = useCampaign();
     const config = useConfig();
-    const { t: i18nT } = useI18n();
     const showMapConfig = ref(false);
-    const regionOpts = computed(() => getRegionOptions(config.data, i18nT));
-    const sectorRegion = (sectorIdx: number) =>
-      resolveBaseRegion(config.data, campaign.data.sectors[sectorIdx]?.region || ERegion.Terminus);
+    const regionOpts = computed(() => enumOptions(Object.values(ERegion), 'enums.region'));
+    const sectorRegion = (sectorIdx: number) => {
+      const reg = campaign.data.sectors[sectorIdx]?.region;
+      return Object.values(ERegion).includes(reg as ERegion) ? (reg as ERegion) : ERegion.Terminus;
+    };
     const filterOpts = computed(() => enumOptions(Object.values(ESectorOpts), 'enums.sectorOpts'));
 
     const sectorOpts = computed(() => {

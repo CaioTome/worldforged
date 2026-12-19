@@ -28,13 +28,16 @@ export const NewWealthTrack = (): IWealthTrack => {
   };
 };
 
-export const NewCharacter = (): ICharacter => {
+export const NewCharacter = (mode: CampaignMode = 'starforged'): ICharacter => {
+  const isStarforged = mode === 'starforged';
   return {
-    name: `${oracle.roll('Starforged/Oracles/Characters/Name/Given_Name')} ${oracle.roll(
-      'Starforged/Oracles/Characters/Name/Family_Name'
-    )}`,
+    name: isStarforged
+      ? `${oracle.roll('Starforged/Oracles/Characters/Name/Given_Name')} ${oracle.roll(
+          'Starforged/Oracles/Characters/Name/Family_Name'
+        )}`
+      : '',
     pronouns: '',
-    callsign: oracle.roll('Starforged/Oracles/Characters/Name/Callsign'),
+    callsign: isStarforged ? oracle.roll('Starforged/Oracles/Characters/Name/Callsign') : '',
     characteristics: '',
     location: '',
     stats: {
@@ -177,8 +180,9 @@ export const NewDefaultAtlasMap = (): IAtlasMap => {
 
 export const NewCampaign = (mode: CampaignMode = 'starforged', name?: string): ICampaign => {
   setActiveMode(mode);
-  const character = NewCharacter();
-  const defaultName = `${translateKey('campaign.defaults.newCampaignPrefix')} - ${character.name}`;
+  const character = NewCharacter(mode);
+  const defaultPrefix = translateKey('campaign.defaults.newCampaignPrefix');
+  const defaultName = character.name ? `${defaultPrefix} - ${character.name}` : defaultPrefix;
   const trimmedName = name?.trim();
   const campaign: ICampaign = {
     id: uuid(),

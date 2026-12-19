@@ -20,7 +20,7 @@
       :label="label"
       @update:modelValue="updateValue"
       outlined
-      :input-style="{ color: 'var(--pip-phosphor)', fontSize: $q.screen.lt.sm ? '1.4em' : '2em' }"
+      :input-style="{ color: 'var(--q-primary)', fontSize: $q.screen.lt.sm ? '1.4em' : '2em' }"
     >
       <template v-if="progressionMode" #append>
         <input
@@ -98,7 +98,7 @@ export default defineComponent({
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  border: 1.5px solid var(--pip-phosphor);
+  border: 1.5px solid var(--q-primary);
   background: transparent;
   padding: 0;
   cursor: pointer;
@@ -111,8 +111,8 @@ export default defineComponent({
 
   &.is-marked {
     opacity: 1;
-    background: var(--pip-phosphor);
-    box-shadow: 0 0 6px var(--pip-phosphor);
+    background: var(--q-primary);
+    box-shadow: 0 0 6px var(--q-primary);
   }
 }
 
@@ -141,7 +141,7 @@ export default defineComponent({
   border: none;
   border-bottom: 1px dotted transparent;
   background: transparent;
-  color: var(--pip-phosphor);
+  color: var(--q-primary);
   opacity: 0.72;
   font-size: 0.8rem;
   line-height: 1.1;
@@ -160,12 +160,12 @@ export default defineComponent({
 
   &:hover {
     opacity: 1;
-    border-bottom-color: var(--pip-border);
+    border-bottom-color: rgba(128, 128, 128, 0.45);
   }
 
   &:focus {
     opacity: 1;
-    border-bottom-color: var(--pip-phosphor);
+    border-bottom-color: var(--q-primary);
   }
 }
 </style>

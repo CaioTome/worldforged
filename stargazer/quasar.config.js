@@ -158,8 +158,8 @@ module.exports = configure(function (ctx) {
         start_url: '.',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#050e07',
-        theme_color: '#18ff62',
+        background_color: '#2e3440',
+        theme_color: '#81a1c1',
         icons: [
           {
             src: 'icons/icon-128x128.png',

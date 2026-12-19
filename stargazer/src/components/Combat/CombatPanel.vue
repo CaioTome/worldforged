@@ -27,7 +27,6 @@
       @burn="ui.burnMomentum"
       @select-choice="ui.selectChoice"
       @roll-oracle="ui.rollAlertOracle"
-      @trigger-contamination="scrollToSuffer"
       @focus-suffer="scrollToSuffer"
       @trigger-threshold="onTriggerThreshold"
       @mark-cursed="ui.markVehicleCursed"
@@ -56,7 +55,6 @@
             :selected-companion-idx="ui.selectedCompanionIdx.value"
             :active-suffer-alert="ui.activeSufferAlert.value"
             @suffer="onTriggerSufferMove"
-            @suffer-contamination="onTriggerContaminationSuffer"
             @update:selected-vehicle-idx="(v) => (ui.selectedVehicleIdx.value = v)"
             @update:selected-companion-idx="(v) => (ui.selectedCompanionIdx.value = v)"
           />
@@ -169,11 +167,6 @@ export default defineComponent({
       scrollToTop();
     };
 
-    const onTriggerContaminationSuffer = (rank: 1 | 2 | 3 | 4 | 5): void => {
-      ui.triggerContaminationSuffer(rank);
-      scrollToTop();
-    };
-
     const onTriggerThreshold = (moveId: ThresholdMoveId, assetIdx?: number, groupId?: string): void => {
       ui.triggerThresholdMove(moveId, assetIdx, groupId);
       scrollToTop();
@@ -197,7 +190,6 @@ export default defineComponent({
       scrollToSuffer,
       onRollCombatMove,
       onTriggerSufferMove,
-      onTriggerContaminationSuffer,
       onTriggerThreshold,
       onTakeDecisiveAction,
       onFaceDefeat,

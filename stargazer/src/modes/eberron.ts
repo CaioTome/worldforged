@@ -51,8 +51,6 @@ export const eberronMode: IModeDefinition = {
     radioTab: false,
     crtEffects: false,
     bootScreen: false,
-    falloutOracles: false,
-    eberronOracles: true,
   },
   i18nOverrides: {
     'pt-BR': {

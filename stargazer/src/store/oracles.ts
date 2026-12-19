@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
-import { ICustomOracle } from 'src/components/models';
+import { CampaignMode, ICustomOracle } from 'src/components/models';
 import { db } from 'src/lib/db';
+import { useCampaign } from 'src/store/campaign';
 import { exportFile, Notify } from 'quasar';
 import { stripTags, now } from 'src/lib/util';
 import { translateKey } from 'src/i18n';
@@ -8,7 +9,7 @@ import { translateKey } from 'src/i18n';
 const DICE_RE = /^\d+d\d+$/i;
 const CUSTOM_ORACLE_PREFIX = 'Stargazer/Oracles/Custom/';
 
-function validateAndNormalizeOracle(raw: unknown, idx: number): ICustomOracle | null {
+function validateAndNormalizeOracle(raw: unknown, idx: number, defaultMode: CampaignMode): ICustomOracle | null {
   if (!raw || typeof raw !== 'object') return null;
   const obj = raw as Record<string, unknown>;
   if (typeof obj.Name !== 'string' || !obj.Name.trim()) return null;
@@ -34,9 +35,14 @@ function validateAndNormalizeOracle(raw: unknown, idx: number): ICustomOracle | 
     id = `${CUSTOM_ORACLE_PREFIX}${slug}`;
   }
 
+  const mode = (obj.mode === 'starforged' || obj.mode === 'wasteforged' || obj.mode === 'eberron')
+    ? obj.mode
+    : defaultMode;
+
   return {
     ...(obj as unknown as ICustomOracle),
     $id: id,
+    mode,
     Name: obj.Name.trim(),
     Dice: obj.Dice.trim().toLowerCase(),
   };
@@ -103,7 +109,7 @@ export const useOracles = defineStore({
       const oracles = await db.oracles.toArray();
 
       const data = JSON.stringify(strip(oracles));
-      const status = exportFile(`PipBoy-oracles-${now()}.json`, data, {
+      const status = exportFile(`worldforged-oracles-${now()}.json`, data, {
         mimeType: 'application/json',
       });
       if (status != true) alert(status);
@@ -134,8 +140,9 @@ export const useOracles = defineStore({
 
         const valid: ICustomOracle[] = [];
         let skipped = 0;
+        const defaultMode: CampaignMode = useCampaign().data.mode || 'starforged';
         parsed.forEach((item, idx) => {
-          const normalized = validateAndNormalizeOracle(item, idx);
+          const normalized = validateAndNormalizeOracle(item, idx, defaultMode);
           if (normalized) valid.push(normalized);
           else skipped++;
         });

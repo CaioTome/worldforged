@@ -23,7 +23,6 @@ import {
 import { getActiveLocale } from 'src/lib/dataforged';
 import * as oracle from 'src/lib/oracles';
 import { d } from 'src/lib/roll';
-import { resolveTag } from 'src/lib/structures';
 import { translateKey } from 'src/i18n';
 import { NewProgressTrack } from 'src/lib/tracks';
 import { NewFactionReputation } from 'src/lib/wasteforgedHelpers';
@@ -98,14 +97,9 @@ export const generateFaction = (colour = 'red'): IFaction => {
   const typeLabel = cleanOracleLabel(typeRoll.result);
   const sphereTarget = typeRoll.linkTarget || resolveFactionSphereTarget(typeLabel);
   const dominion = sphereTarget === 'Starforged/Oracles/Factions/Dominion';
-  const isPt = getActiveLocale() === 'pt-BR';
-  const enclaveProject = isPt
-    ? `${cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Projects'))} (${resolveTag('[ashes-inspired/enclaves-e-crises#crises-imediatas-do-enclave]').text})`
-    : cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Projects'));
+  const enclaveProject = cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Projects'));
   const leaderText = dominion
-    ? isPt
-      ? `${cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Leadership'))} — ${resolveTag('[ashes-inspired/enclaves-e-crises#lideranca-local]').text}`
-      : cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Leadership'))
+    ? cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Leadership'))
     : '';
 
   return {

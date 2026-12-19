@@ -218,14 +218,9 @@
     <i-input class="q-mt-md q-mb-md" :label="$t('character.gearNotes')" v-model="campaign.data.character.gear" autogrow />
 
     <scrap-ledger
-      v-if="activeMode.features.resourceLedger && config.data.wealthTrack && campaign.data.character.scrapLedger"
+      v-if="config.data.wealthTrack && campaign.data.character.scrapLedger"
       class="q-mb-md"
       v-model="campaign.data.character.scrapLedger"
-    />
-    <wealth-track
-      v-else-if="!activeMode.features.resourceLedger && config.data.wealthTrack && campaign.data.character.wealth"
-      class="q-mb-md"
-      v-model="campaign.data.character.wealth"
     />
 
     <q-separator />
@@ -279,7 +274,6 @@ import ResourceTrack from 'src/components/Tracks/ResourceTrack.vue';
 import LegacyTrack from 'src/components/Tracks/LegacyTrack.vue';
 import ContaminationTrack from 'src/components/Tracks/ContaminationTrack.vue';
 import ScrapLedger from 'src/components/Tracks/ScrapLedger.vue';
-import WealthTrack from 'src/components/Tracks/WealthTrack.vue';
 import IInput from 'src/components/Widgets/IInput.vue';
 import NameInput from 'src/components/Widgets/NameInput.vue';
 import SufferMoveDialog from 'src/components/Combat/SufferMoveDialog.vue';
@@ -292,7 +286,6 @@ export default defineComponent({
     ResourceTrack,
     ContaminationTrack,
     ScrapLedger,
-    WealthTrack,
     Stats,
     IInput,
     NameInput,

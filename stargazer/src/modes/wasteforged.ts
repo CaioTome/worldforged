@@ -75,8 +75,6 @@ export const wasteforgedMode: IModeDefinition = {
     radioTab: true,
     crtEffects: true,
     bootScreen: true,
-    falloutOracles: true,
-    eberronOracles: false,
   },
   i18nOverrides: {
     'pt-BR': {
@@ -101,31 +99,6 @@ export const wasteforgedMode: IModeDefinition = {
       },
       challenges: {
         vows: 'Missões',
-      },
-      oracles: {
-        categories: {
-          space: 'Estradas & Ermo',
-          planet: 'Locais & Terreno',
-          settlement: 'Assentamentos & Comunidades',
-          starship: 'Caravanas, Patrulhas & Veículos',
-          creature: 'Inimigos, Criaturas & Robôs',
-          derelict: 'Ruínas & Complexos',
-          vault: 'Refúgios Vault-Tec & Bunkers',
-        },
-        fields: {
-          observedFromSpace: 'Vista no Horizonte',
-          planetsideFeature: 'Característica do Local',
-          planetsideFeatures: 'Características do Local',
-          planetsidePeril: 'Perigo Local',
-          planetsideOpportunity: 'Oportunidade Local',
-          authority: 'Liderança / Autoridade',
-          trouble: 'Problema Atual',
-          sighting: 'Evento dos Ermos',
-          sectorName: 'Nome do Mapa / Região',
-          stellarObject: 'Clima / Radiação',
-          class: 'Tipo / Veículo',
-          fleet: 'Facção / Escolta',
-        },
       },
       sector: {
         sectorName: 'Nome da Região',
@@ -185,31 +158,6 @@ export const wasteforgedMode: IModeDefinition = {
       },
       challenges: {
         vows: 'Quests',
-      },
-      oracles: {
-        categories: {
-          space: 'Roads & Wasteland',
-          planet: 'Locations & Terrain',
-          settlement: 'Settlements & Communities',
-          starship: 'Caravans, Patrols & Vehicles',
-          creature: 'Enemies, Creatures & Robots',
-          derelict: 'Ruins & Complexes',
-          vault: 'Vault-Tec Vaults & Bunkers',
-        },
-        fields: {
-          observedFromSpace: 'Horizon View',
-          planetsideFeature: 'Location Feature',
-          planetsideFeatures: 'Location Features',
-          planetsidePeril: 'Local Peril',
-          planetsideOpportunity: 'Local Opportunity',
-          authority: 'Leadership / Authority',
-          trouble: 'Current Trouble',
-          sighting: 'Wasteland Event',
-          sectorName: 'Map / Region Name',
-          stellarObject: 'Weather / Radiation',
-          class: 'Type / Vehicle',
-          fleet: 'Faction / Escort',
-        },
       },
       sector: {
         sectorName: 'Region name',

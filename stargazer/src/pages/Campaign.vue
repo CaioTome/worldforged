@@ -11,7 +11,7 @@
         </q-item-section>
         <q-item-section side>
           <div class="row items-center q-gutter-xs">
-            <q-btn icon="mdi-dice-6" color="primary" flat dense @click.stop="generateAndAddFaction">
+            <q-btn v-if="activeMode.id === 'starforged'" icon="mdi-dice-6" color="primary" flat dense @click.stop="generateAndAddFaction">
               <q-tooltip>{{ $t('faction.generate') }}</q-tooltip>
             </q-btn>
             <q-btn icon="add_circle" flat dense @click.stop="addFaction">
@@ -53,7 +53,7 @@
             >
               <q-tooltip>{{ $t('relationships.importNpc') }}</q-tooltip>
             </q-btn>
-            <q-btn icon="mdi-dice-6" color="primary" flat dense @click.stop="generateAndAddRelationship">
+            <q-btn v-if="activeMode.id === 'starforged'" icon="mdi-dice-6" color="primary" flat dense @click.stop="generateAndAddRelationship">
               <q-tooltip>{{ $t('relationships.generate') }}</q-tooltip>
             </q-btn>
             <q-btn icon="add_circle" flat dense @click.stop="addRelationship">

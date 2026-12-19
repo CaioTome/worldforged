@@ -66,27 +66,6 @@
             </q-list>
           </div>
 
-          <!-- Wasteforged Oracles -->
-          <div v-if="wfResults.length > 0">
-            <div class="text-overline text-primary q-px-sm">Wasteforged ({{ wfResults.length }})</div>
-            <q-list dense separator>
-              <q-item v-for="w in wfResults" :key="w.key">
-                <q-item-section>
-                  <q-item-label class="text-weight-bold">{{ w.name }}</q-item-label>
-                  <q-item-label caption>{{ w.category }}</q-item-label>
-                  <q-item-label v-if="rolledResults[w.key]" class="text-positive q-mt-xs">
-                    {{ rolledResults[w.key] }}
-                  </q-item-label>
-                </q-item-section>
-                <q-item-section side>
-                  <q-btn flat dense icon="mdi-dice-6" color="primary" @click="rollWf(w)">
-                    <q-tooltip>{{ $t('quickSearch.rollOracle') }}</q-tooltip>
-                  </q-btn>
-                </q-item-section>
-              </q-item>
-            </q-list>
-          </div>
-
           <!-- Oracles -->
           <div v-if="oracleResults.length > 0">
             <div class="text-overline text-primary q-px-sm">{{ $t('nav.oraclesHeader') }} ({{ oracleResults.length }})</div>
@@ -100,7 +79,7 @@
                   </q-item-label>
                 </q-item-section>
                 <q-item-section side>
-                  <q-btn flat dense icon="mdi-dice-6" color="primary" @click="rollOracle(o.id)">
+                  <q-btn flat dense icon="mdi-dice-6" color="primary" @click="o.custom ? rollCustomOracle(o.id) : rollOracle(o.id)">
                     <q-tooltip>{{ $t('quickSearch.rollOracle') }}</q-tooltip>
                   </q-btn>
                 </q-item-section>
@@ -136,7 +115,7 @@ import * as oracle from 'src/lib/oracles';
 import { mdToHtml } from 'src/lib/util';
 import { useConfig } from 'src/store/config';
 import { useCampaign } from 'src/store/campaign';
-import { ORACLE_FILES, resolveTag } from 'src/lib/structures';
+import { useOracles } from 'src/store/oracles';
 import { IOracleCategory } from 'dataforged';
 
 export default defineComponent({
@@ -151,6 +130,7 @@ export default defineComponent({
   setup(props, ctx) {
     const config = useConfig();
     const campaign = useCampaign();
+    const customOracles = useOracles();
     const query = ref('');
     const rolledResults = ref<Record<string, string>>({});
 
@@ -196,7 +176,22 @@ export default defineComponent({
     const oracleResults = computed(() => {
       const q = trimmedQuery.value;
       if (!q) return [];
-      const out: Array<{ id: string; name: string; category: string }> = [];
+      const activeMode = campaign.data.mode || 'starforged';
+      const out: Array<{ id: string; name: string; category: string; custom?: boolean }> = [];
+
+      // Custom oracles scoped to active mode
+      for (const co of customOracles.data) {
+        if ((co.mode || 'starforged') !== activeMode) continue;
+        if (out.length >= 20) break;
+        if (co.Name.toLowerCase().includes(q)) {
+          out.push({ id: co.$id, name: co.Name, category: 'Personalizado', custom: true });
+        }
+      }
+
+      // Official Starforged oracles ONLY in starforged mode
+      if (activeMode !== 'starforged') {
+        return out;
+      }
 
       const visitCategory = (cat: IOracleCategory, parentName: string) => {
         const catPath = parentName ? `${parentName} / ${cat.Name}` : cat.Name;
@@ -239,39 +234,16 @@ export default defineComponent({
       return out;
     });
 
-    const wfResults = computed(() => {
-      const q = trimmedQuery.value;
-      if (!q) return [];
-      const out: Array<{ key: string; name: string; category: string; path: string; slug?: string }> = [];
-      for (const file of ORACLE_FILES) {
-        for (const st of file.subtables) {
-          if (st.title.toLowerCase().includes(q) || file.title.toLowerCase().includes(q)) {
-            out.push({
-              key: `wf:${file.path}#${st.slug}`,
-              name: st.title,
-              category: `${file.title} (${file.origem})`,
-              path: file.path,
-              slug: st.slug,
-            });
-          }
-          if (out.length >= 20) return out;
-        }
-      }
-      return out;
-    });
-
     const totalResults = computed(
-      () => moveResults.value.length + wfResults.value.length + oracleResults.value.length + referenceResults.value.length
+      () => moveResults.value.length + oracleResults.value.length + referenceResults.value.length
     );
-
-    const rollWf = (item: { key: string; path: string; slug?: string }) => {
-      const ctx = { weirdnessMode: campaign.data.weirdnessMode ?? 'padrao' };
-      const res = resolveTag(`[${item.path}${item.slug ? '#' + item.slug : ''}]`, 0, ctx);
-      rolledResults.value[item.key] = res.text;
-    };
 
     const rollOracle = (id: string) => {
       rolledResults.value[id] = oracle.roll(id);
+    };
+
+    const rollCustomOracle = (id: string) => {
+      rolledResults.value[id] = oracle.rollCustom(id);
     };
 
     const oracleName = (id: string) => oracle.name(id);
@@ -281,13 +253,12 @@ export default defineComponent({
       query,
       trimmedQuery,
       moveResults,
-      wfResults,
       oracleResults,
       referenceResults,
       totalResults,
       rolledResults,
       rollOracle,
-      rollWf,
+      rollCustomOracle,
       oracleName,
       mdToHtml,
     };

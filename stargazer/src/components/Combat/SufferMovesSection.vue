@@ -118,7 +118,7 @@
                   :label="$t('combat.suffer.selectCompanion')"
                 />
 
-                <q-badge :color="move.id === 'endureContamination' ? 'light-green-7' : 'negative'" text-color="white" class="text-weight-bold q-pa-xs">
+                <q-badge color="negative" text-color="white" class="text-weight-bold q-pa-xs">
                   {{ meterBadge(move.id) }}
                 </q-badge>
               </div>
@@ -129,25 +129,8 @@
               {{ $t(`combat.suffer.moves.${move.id}.desc`) }} · {{ formulaText(move) }}
             </div>
 
-            <!-- Contamination Rank Controls -->
-            <template v-if="move.id === 'endureContamination'">
-              <div class="row q-gutter-xs">
-                <q-btn
-                  v-for="r in contaminationRanks"
-                  :key="`cr-${r.rank}`"
-                  size="xs"
-                  color="light-green-7"
-                  outline
-                  no-caps
-                  class="col"
-                  :label="r.label"
-                  @click="$emit('suffer-contamination', r.rank)"
-                />
-              </div>
-            </template>
-
             <!-- Severity Buttons -->
-            <div v-else class="row q-gutter-xs">
+            <div class="row q-gutter-xs">
               <q-btn
                 v-for="sev in severities"
                 :key="sev"
@@ -172,10 +155,6 @@
 import { computed, defineComponent, PropType, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { IStats, ITracks } from 'src/components/models';
-import { useCampaign } from 'src/store/campaign';
-import { useConfig } from 'src/store/config';
-import { getModeDefinition } from 'src/modes';
-import { getContaminationTotalTicks } from 'src/lib/wasteforgedHelpers';
 import { ISufferMoveDef, SEVERITIES, SUFFER_MOVES } from './rules';
 import { ICombatAlert, ISufferTarget, Severity, SufferMoveId } from './types';
 
@@ -213,26 +192,11 @@ export default defineComponent({
       ),
     'update:selectedVehicleIdx': (idx: number) => typeof idx === 'number',
     'update:selectedCompanionIdx': (idx: number) => typeof idx === 'number',
-    'suffer-contamination': (rank: 1 | 2 | 3 | 4 | 5) =>
-      Boolean(rank >= 1 && rank <= 5),
   },
   setup(props, { emit }) {
     const { t } = useI18n();
-    const campaign = useCampaign();
-    const config = useConfig();
-    const activeMode = computed(() => getModeDefinition(campaign.data.mode));
-    const showHazardTrack = computed(
-      () => activeMode.value.features.hazardTrack && Boolean(config.data.radiationTrack)
-    );
     const expanded = ref(!props.collapsible);
     const rollToResist = ref(true);
-    const contaminationRanks: Array<{ rank: 1 | 2 | 3 | 4 | 5; label: string }> = [
-      { rank: 1, label: `${t('tracks.difficulty.1')} (1m)` },
-      { rank: 2, label: `${t('tracks.difficulty.2')} (2m)` },
-      { rank: 3, label: `${t('tracks.difficulty.3')} (1c)` },
-      { rank: 4, label: `${t('tracks.difficulty.4')} (2c)` },
-      { rank: 5, label: `${t('tracks.difficulty.5')} (3c)` },
-    ];
 
     watch(
       () => props.activeSufferAlert,
@@ -246,7 +210,6 @@ export default defineComponent({
 
     const visibleMoves = computed(() =>
       SUFFER_MOVES.filter((m) => {
-        if (m.id === 'endureContamination' && !showHazardTrack.value) return false;
         if (m.target === 'vehicle') return props.vehicles.length > 0;
         if (m.target === 'companion') return props.companions.length > 0;
         return true;
@@ -262,7 +225,6 @@ export default defineComponent({
     const currentMeterValue = (id: SufferMoveId): number => {
       if (id === 'endureHarm') return props.tracks.health.value;
       if (id === 'endureStress') return props.tracks.spirit.value;
-      if (id === 'endureContamination') return getContaminationTotalTicks(campaign.data.character.contamination);
       if (id === 'sacrificeResources') return props.tracks.supply.value;
       if (id === 'loseMomentum') return props.tracks.momentum.value;
       if (id === 'withstandDamage') return currentVehicle.value?.value ?? 0;
@@ -272,10 +234,6 @@ export default defineComponent({
     const meterBadge = (id: SufferMoveId): string => {
       if (id === 'endureHarm') return `${props.tracks.health.value}/${props.tracks.health.max}`;
       if (id === 'endureStress') return `${props.tracks.spirit.value}/${props.tracks.spirit.max}`;
-      if (id === 'endureContamination') {
-        const cont = campaign.data.character.contamination;
-        return `${getContaminationTotalTicks(cont)}/40m · ${cont?.blocks ?? 0}/5X`;
-      }
       if (id === 'sacrificeResources') return `${props.tracks.supply.value}/${props.tracks.supply.max}`;
       if (id === 'loseMomentum') {
         const v = props.tracks.momentum.value;
@@ -370,7 +328,6 @@ export default defineComponent({
     return {
       expanded,
       rollToResist,
-      contaminationRanks,
       severities: SEVERITIES,
       visibleMoves,
       vehicleOpts,

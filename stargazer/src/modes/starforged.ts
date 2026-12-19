@@ -43,11 +43,9 @@ export const starforgedMode: IModeDefinition = {
     truths: true,
     reputation: false,
     hazardTrack: false,
-    resourceLedger: false,
+    resourceLedger: true,
     radioTab: false,
     crtEffects: false,
     bootScreen: false,
-    falloutOracles: false,
-    eberronOracles: false,
   },
 };

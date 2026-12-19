@@ -31,7 +31,7 @@
           </q-toolbar>
         </q-header>
 
-        <q-drawer side="left" v-model="showList" bordered :breakpoint="400" persistent :width="260">
+        <q-drawer side="left" v-model="showList" bordered :breakpoint="600" persistent :width="260">
           <div class="q-pa-xs q-gutter-y-xs">
             <q-select
               v-model="selectedCategory"
@@ -66,7 +66,8 @@
 
             <q-item v-for="(a, i) in cards" :key="i" clickable v-ripple @click="selectAsset(i as string)">
               <q-item-section avatar>
-                <pip-icon :name="assetIcon(a)" size="24px" />
+                <pip-icon v-if="isWasteforged" :name="assetIcon(a)" size="24px" />
+                <q-icon v-else :name="neutralIcon(a)" size="22px" color="primary" />
               </q-item-section>
 
               <q-item-section>
@@ -112,7 +113,8 @@
                     showEditor = true;
                   "
                 />
-                <pip-icon :name="assetIcon(ca)" size="26px" class="q-mr-xs" />
+                <pip-icon v-if="isWasteforged" :name="assetIcon(ca)" size="26px" class="q-mr-xs" />
+                <q-icon v-else :name="neutralIcon(ca)" size="24px" color="primary" class="q-mr-xs" />
                 <div class="col-shrink text-h5 sf-header">{{ displayAssetType(ca) }}</div>
                 <div class="col-shrink sf-header text-h4">::{{ ca.title }}</div>
                 <q-badge
@@ -135,7 +137,7 @@
                 class="q-py-sm text-justify row items-center no-wrap"
                 v-for="(a, i) in ca.items"
                 :key="i"
-                style="border-bottom: 1px solid var(--pip-border)"
+                style="border-bottom: 1px solid rgba(128, 128, 128, 0.25)"
               >
                 <hexbox class="col-1" v-model="a.marked" :label="$t('assets.abilityLabel', { n: i + 1 })" />
                 <div class="col-10 q-ml-xs asset-text">
@@ -273,7 +275,18 @@ export default defineComponent({
       return ASSET_CATEGORIES.includes(cat as AssetCategoryKey) ? (cat as AssetCategoryKey) : 'Other';
     });
 
+    const isWasteforged = computed(() => (campaign.data.mode || 'starforged') === 'wasteforged');
     const assetIcon = (asset: ISGAsset): string => resolveAssetIcon(asset);
+    const neutralIcon = (asset: ISGAsset): string => {
+      const cat = getAssetCategory(asset);
+      if (cat === 'Command Vehicle') return 'mdi-rocket-launch';
+      if (cat === 'Module') return 'mdi-puzzle';
+      if (cat === 'Support Vehicle') return 'mdi-ship-wheel';
+      if (cat === 'Path') return 'mdi-compass';
+      if (cat === 'Companion') return 'mdi-paw';
+      if (cat === 'Deed') return 'mdi-medal';
+      return 'mdi-card-text';
+    };
 
     const displayAssetType = (asset: ISGAsset): string => {
       if (asset.customTypeLabel) return asset.customTypeLabel;
@@ -337,6 +350,7 @@ export default defineComponent({
     const selectAsset = (id: string) => {
       showEditor.value = false;
       ca.value = cards.value[id];
+      if ($q.screen.lt.sm) showList.value = false;
     };
 
     const openNewCustom = () => {
@@ -391,7 +405,9 @@ export default defineComponent({
       addAsset,
       ca,
 
+      isWasteforged,
       assetIcon,
+      neutralIcon,
       displayAssetType,
       isSunderedIsles,
       selectedCategory,

@@ -17,7 +17,6 @@ export type CombatMoveId = 'enterTheFray' | 'strike' | 'gainGround' | 'clash' | 
 export type SufferMoveId =
   | 'endureHarm'
   | 'endureStress'
-  | 'endureContamination'
   | 'sacrificeResources'
   | 'loseMomentum'
   | 'withstandDamage'

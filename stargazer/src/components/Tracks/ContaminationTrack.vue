@@ -7,7 +7,7 @@
         <q-badge class="wf-mono" :color="data.blocks >= 4 ? 'negative' : 'secondary'" text-color="white">
           {{ data.blocks }}/5 X
         </q-badge>
-        <q-badge outline color="grey-4" class="wf-mono">{{ totalTicks }}/40m</q-badge>
+        <q-badge outline color="grey-5" class="wf-mono">{{ totalTicks }}/40m</q-badge>
       </div>
 
       <div class="row items-center q-gutter-xs">
@@ -20,7 +20,7 @@
           @click="adjustBlocks(-1)"
           :disable="data.blocks <= 0"
         >
-          <q-tooltip>Remover 1 Bloqueio (X)</q-tooltip>
+          <q-tooltip>{{ $t('contamination.removeBlock') }}</q-tooltip>
         </q-btn>
         <q-btn
           dense
@@ -31,7 +31,7 @@
           @click="adjustBlocks(1)"
           :disable="data.blocks >= 5"
         >
-          <q-tooltip>Adicionar 1 Bloqueio (X)</q-tooltip>
+          <q-tooltip>{{ $t('contamination.addBlock') }}</q-tooltip>
         </q-btn>
       </div>
     </div>
@@ -68,21 +68,21 @@
       <i-input v-model="data.notes" autogrow :label="$t('common.notes')" @update:model-value="updateValue" />
     </div>
 
-    <!-- Modal de Colapso Celular (5 Bloqueios X) -->
+    <!-- Collapse Dialog (5 Blocks X) -->
     <q-dialog v-model="showCollapseDialog">
       <q-card class="card-bg" style="min-width: 340px; max-width: 94vw">
         <q-card-section class="bg-negative text-white row items-center justify-between">
           <div class="text-h6 sf-header">
-            ☣ COLAPSO CELULAR (5/5 Bloqueios X)
+            {{ $t('contamination.collapseTitle') }}
           </div>
           <q-btn flat dense icon="close" @click="showCollapseDialog = false" />
         </q-card-section>
         <q-card-section class="text-body2 q-gutter-y-sm">
           <div>
-            Sua Radiação atingiu o limite máximo com 5 Bloqueios (X). Role <b>+Ferro</b> ou <b>+Coração</b> para resistir ao <b>Colapso Celular</b>!
+            {{ $t('contamination.collapseBody') }}
           </div>
 
-          <div v-if="collapseRollText" class="q-pa-sm rounded-borders bg-dark text-subtitle2 wf-mono">
+          <div v-if="collapseRollText" class="q-pa-sm rounded-borders bg-dark text-white text-subtitle2 wf-mono">
             {{ collapseRollText }}
           </div>
         </q-card-section>
@@ -90,11 +90,16 @@
           <q-btn
             outline
             color="warning"
-            label="Rolar +Ferro"
-            @click="rollCollapse('iron', 'Ferro')"
+            :label="$t('contamination.rollIron')"
+            @click="rollCollapse('iron', $t('stats.iron'))"
           />
-          <q-btn outline color="primary" label="Rolar +Coração" @click="rollCollapse('heart', 'Coração')" />
-          <q-btn flat label="Fechar" @click="showCollapseDialog = false" />
+          <q-btn
+            outline
+            color="primary"
+            :label="$t('contamination.rollHeart')"
+            @click="rollCollapse('heart', $t('stats.heart'))"
+          />
+          <q-btn flat :label="$t('common.close')" @click="showCollapseDialog = false" />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -183,13 +188,8 @@ export default defineComponent({
     const rollCollapse = (statKey: StatKey, statLabel: string) => {
       const char = campaign.data.character;
       const r = moveRoll(char.stats[statKey], 0, char.tracks.momentum.value);
-      const outcome =
-        r.result === 'Strong Hit'
-          ? 'Sucesso Forte'
-          : r.result === 'Weak Hit'
-          ? 'Sucesso Fraco'
-          : 'Falha';
-      const matchTxt = r.challenge.match ? ' (PAR!)' : '';
+      const outcome = t(`roll.outcomes.${r.result}`);
+      const matchTxt = r.challenge.match ? ` (${t('roll.outcomes.withMatch')})` : '';
       collapseRollText.value = `${statLabel} (+${char.stats[statKey]}): ${r.action.score} vs [${r.challenge.die1.roll}, ${r.challenge.die2.roll}] → ${outcome}${matchTxt}`;
     };
 

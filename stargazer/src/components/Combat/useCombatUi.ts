@@ -1,5 +1,5 @@
 import { computed, ref, watch } from 'vue';
-import { Dialog, uid } from 'quasar';
+import { uid } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import {
   ICombatFoe,
@@ -15,12 +15,7 @@ import { NewCombatState } from 'src/lib/campaign';
 import { Difficulty, NewProgressTrack, recalculateMomentumLimits } from 'src/lib/tracks';
 import { d, moveRoll, updateResults } from 'src/lib/roll';
 import * as oracle from 'src/lib/oracles';
-import {
-  CONTAMINATION_TICKS,
-  NewContaminationTrack,
-  addContaminationTicks,
-  getEffectiveMaxHealth,
-} from 'src/lib/wasteforgedHelpers';
+import { getEffectiveMaxHealth } from 'src/lib/wasteforgedHelpers';
 import {
   buildCombatOutcome,
   buildDecisiveOutcome,
@@ -1032,73 +1027,6 @@ export function useCombatUi() {
     writeJournal(`<div class="note oracle"><b>[d100 (${num}): ${res.result}]</b>&nbsp;</div>`);
   };
 
-  const triggerContaminationSuffer = (rank: 1 | 2 | 3 | 4 | 5): void => {
-    const char = campaign.data.character;
-    if (!char.contamination) char.contamination = NewContaminationTrack();
-    char.contamination.difficulty = rank;
-
-    const ticks = CONTAMINATION_TICKS[rank] || 1;
-    const res = addContaminationTicks(char, ticks);
-
-    if (activeSufferAlert.value) {
-      activeSufferAlert.value.resolved = true;
-      activeSufferAlert.value.resolvedBy = { key: 'combat.moveTitles.endureContamination' };
-    }
-
-    const notes: INote[] = [];
-
-    const alerts: ICombatAlert[] = [];
-    if (res.cellularCollapseTriggered) {
-      alerts.push({
-        id: uid(),
-        type: 'warning',
-        message: { key: 'combat.alerts.suffer', params: { n: 5 } },
-        resolved: false,
-      });
-    }
-
-    preOutcomeSnapshot.value = captureSnapshot();
-    pushEntry({
-      id: uid(),
-      kind: 'suffer',
-      moveId: 'endureContamination',
-      createdAt: Date.now(),
-      adds: ticks,
-      targetName: `${t(`tracks.difficulty.${rank}`)} (+${ticks}m${res.overflowCount > 0 ? `, +${res.overflowCount}X` : ''})`,
-      burnt: false,
-      costEffects: [],
-      autoEffects: [],
-      choices: [],
-      alerts,
-      notes,
-    });
-
-    if (res.cellularCollapseTriggered) {
-      const title = '☣ COLAPSO CELULAR (5/5 Bloqueios X)';
-      const message = 'Sua Radiação atingiu 5 Bloqueios (X). Role +Ferro ou +Coração para resistir ao Colapso Celular!';
-      const runCollapseRoll = (statKey: 'iron' | 'heart', statLabel: string) => {
-        const r = moveRoll(char.stats[statKey], 0, char.tracks.momentum.value);
-        writeJournal(
-          `<div class="note roll"><b>[Colapso Celular (+${statLabel}): ${r.result} — ${r.action.score} vs ${r.challenge.die1.roll} | ${r.challenge.die2.roll}]</b>&nbsp;</div>`
-        );
-      };
-      Dialog.create({
-        title,
-        message,
-        ok: { label: 'Rolar +Coração', color: 'primary', flat: true },
-        cancel: { label: 'Rolar +Ferro', color: 'warning', flat: true },
-      })
-        .onOk(() => runCollapseRoll('heart', 'Coração'))
-        .onCancel(() => runCollapseRoll('iron', 'Ferro'));
-    }
-
-    writeJournal(
-      `<div class="note roll"><b>[${t('combat.moveTitles.endureContamination')} (${t(`tracks.difficulty.${rank}`)}): +${ticks} marca(s)${
-        res.overflowCount > 0 ? `, +${res.overflowCount} Bloqueio(s) X` : ''
-      }]</b>&nbsp;</div>`
-    );
-  };
-
   const burnMomentum = (): void => {
     const entry = currentEntry.value;
     if (!entry || !entry.roll || !burnPreview.value) return;
@@ -1201,7 +1129,6 @@ export function useCombatUi() {
     adjustAssetTrack,
     rollCombatMove,
     triggerSufferMove,
-    triggerContaminationSuffer,
     triggerThresholdMove,
     markVehicleCursed,
     takeDecisiveAction,

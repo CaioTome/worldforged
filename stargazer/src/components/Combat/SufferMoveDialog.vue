@@ -41,7 +41,6 @@
           :collapsible="false"
           :highlight-move="initialMove"
           @suffer="onSuffer"
-          @suffer-contamination="onSufferContamination"
           @update:selected-vehicle-idx="(v) => (ui.selectedVehicleIdx.value = v)"
           @update:selected-companion-idx="(v) => (ui.selectedCompanionIdx.value = v)"
         />
@@ -72,14 +71,9 @@ export default defineComponent({
       ui.triggerSufferMove(moveId, severity, assetIdx, { rollToResist });
     };
 
-    const onSufferContamination = (rank: 1 | 2 | 3 | 4 | 5): void => {
-      ui.triggerContaminationSuffer(rank);
-    };
-
     return {
       ui,
       onSuffer,
-      onSufferContamination,
     };
   },
 });

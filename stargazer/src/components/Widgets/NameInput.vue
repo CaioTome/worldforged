@@ -11,10 +11,10 @@
   >
     <template v-slot:append>
       <slot name="append" />
-      <q-btn v-if="!hideRoll" flat dense icon="mdi-dice-6" @click.stop="rollRandom">
+      <q-btn v-if="isStarforged && !hideRoll" flat dense icon="mdi-dice-6" @click.stop="rollRandom">
         <q-tooltip>{{ $t('names.rollTip') }}</q-tooltip>
       </q-btn>
-      <q-btn flat dense icon="mdi-format-list-bulleted" @click.stop="openPicker">
+      <q-btn v-if="isStarforged" flat dense icon="mdi-format-list-bulleted" @click.stop="openPicker">
         <q-tooltip>{{ $t('names.listTip') }}</q-tooltip>
 
         <q-menu v-if="!$q.screen.lt.sm" v-model="menuOpen" anchor="bottom right" self="top right" @before-show="refreshList">
@@ -116,6 +116,7 @@ import {
   rollName,
 } from 'src/lib/names';
 import { EPClass } from 'src/components/models';
+import { useCampaign } from 'src/store/campaign';
 
 export default defineComponent({
   name: 'NameInput',
@@ -156,6 +157,8 @@ export default defineComponent({
   emits: ['update:modelValue'],
   setup(props, { emit }) {
     const $q = useQuasar();
+    const campaign = useCampaign();
+    const isStarforged = computed(() => (campaign.data.mode || 'starforged') === 'starforged');
     const data = ref(props.modelValue || '');
     const search = ref('');
     const menuOpen = ref(false);
@@ -219,6 +222,7 @@ export default defineComponent({
     };
 
     return {
+      isStarforged,
       data,
       search,
       menuOpen,

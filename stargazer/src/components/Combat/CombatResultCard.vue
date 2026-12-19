@@ -349,17 +349,6 @@
                   d100: {{ alert.oracleResult.roll }}
                 </q-badge>
                 <span class="text-body2">{{ alert.oracleResult.text }}</span>
-                <q-btn
-                  v-if="showHazardTrack && alert.oracleResult.table === 'payThePrice' && alert.oracleResult.roll >= 42 && alert.oracleResult.roll <= 44"
-                  outline
-                  dense
-                  no-caps
-                  size="xs"
-                  color="light-green-5"
-                  icon="mdi-radioactive"
-                  :label="$t('combat.result.triggerContamination')"
-                  @click="$emit('trigger-contamination')"
-                />
               </div>
               <q-btn flat dense round size="xs" icon="mdi-refresh" @click="$emit('roll-oracle', alert.id)">
                 <q-tooltip>{{ $t('combat.result.rerollOracle') }}</q-tooltip>
@@ -426,9 +415,6 @@
 import { computed, defineComponent, PropType } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ISGAsset } from 'src/components/models';
-import { useCampaign } from 'src/store/campaign';
-import { useConfig } from 'src/store/config';
-import { getModeDefinition } from 'src/modes';
 import { ICombatLogEntry, IOracleResult, Outcome, ThresholdMoveId, Tone } from './types';
 import { formatEffectChip } from './useCombatUi';
 
@@ -447,7 +433,6 @@ export default defineComponent({
     burn: () => true,
     'select-choice': (groupId: string, optionId: string) => Boolean(groupId && optionId),
     'roll-oracle': (alertId: string) => Boolean(alertId),
-    'trigger-contamination': () => true,
     'focus-suffer': () => true,
     'trigger-threshold': (moveId: ThresholdMoveId, assetIdx?: number, groupId?: string) =>
       Boolean(moveId && (assetIdx === undefined || typeof assetIdx === 'number') && (groupId === undefined || typeof groupId === 'string')),
@@ -456,11 +441,6 @@ export default defineComponent({
   },
   setup(props) {
     const { t } = useI18n();
-    const campaign = useCampaign();
-    const config = useConfig();
-    const showHazardTrack = computed(
-      () => getModeDefinition(campaign.data.mode).features.hazardTrack && Boolean(config.data.radiationTrack)
-    );
 
     const outcomeBorderClass = computed(() => {
       const o = props.entry?.outcome;
@@ -503,7 +483,6 @@ export default defineComponent({
     };
 
     return {
-      showHazardTrack,
       outcomeBorderClass,
       outcomeTextClass,
       baseLabel,

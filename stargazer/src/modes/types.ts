@@ -11,8 +11,6 @@ export interface IModeFeatures {
   radioTab: boolean;        // true APENAS em wasteforged
   crtEffects: boolean;      // true APENAS em wasteforged
   bootScreen: boolean;      // true APENAS em wasteforged
-  falloutOracles: boolean;  // true APENAS em wasteforged
-  eberronOracles: boolean;  // true APENAS em eberron
 }
 
 export interface IModeDefinition {

@@ -1,142 +1,114 @@
 <template>
   <div class="content-start items-start">
-    <q-expansion-item
-      v-if="activeMode.features.eberronOracles"
-      default-opened
-      class="overflow-hidden oracles q-mb-sm"
-      header-class="text-h6"
-      :label="$t('oracles.categories.eberron')"
-    >
-      <o-eberron class="q-pa-xs" />
-    </q-expansion-item>
+    <template v-if="activeMode.id === 'starforged'">
+      <q-expansion-item
+        class="overflow-hidden oracles q-mb-sm"
+        header-class="text-h6"
+        :label="$t('oracles.categories.core')"
+      >
+        <o-core />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="overflow-hidden oracles q-mb-sm"
+        header-class="text-h6"
+        :label="$t('oracles.categories.space')"
+      >
+        <o-space />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="overflow-hidden oracles q-mb-sm"
+        header-class="text-h6"
+        :label="$t('oracles.categories.planet')"
+      >
+        <o-planet />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="shadow-1 overflow-hidden oracles q-mb-sm"
+        style="border-radius: 4px"
+        header-class="text-h6"
+        :label="$t('oracles.categories.settlement')"
+      >
+        <o-settlement />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="shadow-1 overflow-hidden oracles q-mb-sm"
+        style="border-radius: 4px"
+        header-class="text-h6"
+        :label="$t('oracles.categories.starship')"
+      >
+        <o-starship />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="shadow-1 overflow-hidden oracles q-mb-sm"
+        style="border-radius: 4px"
+        header-class="text-h6"
+        :label="$t('oracles.categories.character')"
+      >
+        <o-NPC />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="shadow-1 overflow-hidden oracles q-mb-sm"
+        style="border-radius: 4px"
+        header-class="text-h6"
+        :label="$t('oracles.categories.creature')"
+      >
+        <o-creature />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="shadow-1 overflow-hidden oracles q-mb-sm"
+        style="border-radius: 4px"
+        header-class="text-h6"
+        :label="$t('oracles.categories.derelict')"
+      >
+        <o-derelict />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="shadow-1 overflow-hidden oracles q-mb-sm"
+        style="border-radius: 4px"
+        header-class="text-h6"
+        :label="$t('oracles.categories.vault')"
+      >
+        <o-vault />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="shadow-1 overflow-hidden oracles q-mb-sm"
+        style="border-radius: 4px"
+        header-class="text-h6"
+        :label="$t('oracles.categories.faction')"
+      >
+        <o-faction />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="shadow-1 overflow-hidden oracles q-mb-sm"
+        style="border-radius: 4px"
+        header-class="text-h6"
+        :label="$t('oracles.categories.locationTheme')"
+      >
+        <o-location-theme />
+      </q-expansion-item>
+
+      <q-expansion-item
+        class="shadow-1 overflow-hidden oracles q-mb-sm"
+        style="border-radius: 4px"
+        header-class="text-h6"
+        :label="$t('oracles.categories.misc')"
+      >
+        <o-misc />
+      </q-expansion-item>
+    </template>
 
     <q-expansion-item
-      v-if="activeMode.features.falloutOracles"
-      default-opened
-      class="overflow-hidden oracles q-mb-sm"
-      header-class="text-h6"
-      :label="$t('oracles.categories.fallout4')"
-    >
-      <o-fallout4 class="q-pa-xs" />
-    </q-expansion-item>
-
-    <q-expansion-item
-      v-if="activeMode.features.eberronOracles"
-      default-opened
-      class="overflow-hidden oracles q-mb-sm"
-      header-class="text-h6"
-      :label="$t('oracles.categories.eberron')"
-    >
-      <o-eberron class="q-pa-xs" />
-    </q-expansion-item>
-
-    <q-expansion-item
-      v-if="activeMode.features.falloutOracles"
-      class="overflow-hidden oracles q-mb-sm"
-      header-class="text-h6"
-      :label="$t('oracles.categories.wasteforged')"
-    >
-      <o-wasteforged class="q-pa-xs" />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="overflow-hidden oracles q-mb-sm"
-      header-class="text-h6"
-      :label="$t('oracles.categories.core')"
-    >
-      <o-core />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="overflow-hidden oracles q-mb-sm"
-      header-class="text-h6"
-      :label="$t('oracles.categories.planet')"
-    >
-      <o-planet />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.settlement')"
-    >
-      <o-settlement />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.starship')"
-    >
-      <o-starship />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.character')"
-    >
-      <o-NPC />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.creature')"
-    >
-      <o-creature />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.derelict')"
-    >
-      <o-derelict />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.vault')"
-    >
-      <o-vault />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.faction')"
-    >
-      <o-faction />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.locationTheme')"
-    >
-      <o-location-theme />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.misc')"
-    >
-      <o-misc />
-    </q-expansion-item>
-
-    <q-expansion-item
+      :default-opened="activeMode.id !== 'starforged'"
       class="shadow-1 overflow-hidden oracles q-mb-sm"
       style="border-radius: 4px"
       header-class="text-h6"
@@ -152,7 +124,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineAsyncComponent, defineComponent, ref } from 'vue';
+import { computed, defineComponent, ref } from 'vue';
 
 import { ICustomOracle } from '../models';
 
@@ -164,9 +136,7 @@ import { NewCustomOracle } from 'src/lib/oracles';
 import { translateKey } from 'src/i18n';
 import { deepCopy } from 'src/lib/util';
 
-const OFallout4 = defineAsyncComponent(() => import('./OFallout4.vue'));
-const OWasteforged = defineAsyncComponent(() => import('./OWasteforged.vue'));
-const OEberron = defineAsyncComponent(() => import('./OEberron.vue'));
+import OSpace from './OSpace.vue';
 import OPlanet from './OPlanet.vue';
 import OSettlement from './OSettlement.vue';
 import OStarship from './OStarship.vue';
@@ -184,10 +154,8 @@ import OEditor from './OEditor.vue';
 export default defineComponent({
   name: 'Oracles',
   components: {
-    OFallout4,
-    OWasteforged,
-    OEberron,
     OCore,
+    OSpace,
     OCreature,
     OPlanet,
     OSettlement,
@@ -207,7 +175,9 @@ export default defineComponent({
     const showEditor = ref(false);
     const editorData = ref(<ICustomOracle>{});
     const addOracle = () => {
-      editorData.value = NewCustomOracle(translateKey('oracles.fields.customOracleDefault'));
+      const next = NewCustomOracle(translateKey('oracles.fields.customOracleDefault'));
+      next.mode = activeMode.value.id;
+      editorData.value = next;
       showEditor.value = true;
     };
     const editOracle = (id: string) => {
@@ -230,6 +200,10 @@ export default defineComponent({
 
 <style lang="sass">
 .oracles
+  background: var(--sf-card-bg)
+  border: 1px solid rgba(128, 128, 128, 0.22)
+
+[data-mode='wasteforged'] .oracles
   background: var(--pip-bg-surface)
   border: 1px solid var(--pip-border)
 </style>

@@ -1,4 +1,4 @@
-// Pip-Boy 3000 Mk IV — Global Styles
+// Worldforged — Global Styles (Pip-Boy styling strictly scoped to [data-mode='wasteforged'])
 
 @font-face {
   font-family: ShareTechMono;
@@ -51,10 +51,11 @@
 }
 
 :root {
-  --sf-card-bg: #09170c;
-  --sf-text-color: #c8ffd8;
-  --sf-dark-bg: #040c06;
-  --wf-hazard-color: #b8ff29;
+  --sf-card-bg: #3b4252;
+  --sf-text-color: #eceff4;
+  --sf-dark-bg: #2e3440;
+  --wf-primary-color: #81a1c1;
+  --wf-hazard-color: #ebcb8b;
 
   --pip-bg-deep: #040c06;
   --pip-bg-surface: #09170c;
@@ -79,8 +80,13 @@ body {
   font-family: Encode, OpenSans, sans-serif;
 }
 
-body.body--dark {
+body.body--dark,
+body.body--light {
   color: var(--sf-text-color);
+  background: var(--sf-dark-bg);
+}
+
+[data-mode='wasteforged'] body.body--dark {
   background: var(--pip-bg-deep);
 }
 
@@ -100,16 +106,64 @@ textarea {
   height: 100%;
 }
 
-[data-mode='wasteforged'] .q-tab__label,
-.pip-mono,
-.wf-mono {
-  font-family: ShareTechMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
 .sf-header {
   font-family: Teko, Encode, sans-serif;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+// Clean modern chrome for Starforged & Eberron
+[data-mode='starforged'] .q-card,
+[data-mode='eberron'] .q-card {
+  border-radius: 6px;
+  background-color: var(--sf-card-bg);
+  color: var(--sf-text-color);
+}
+
+[data-mode='starforged'] .q-drawer--dark,
+[data-mode='eberron'] .q-drawer--dark {
+  background: var(--sf-dark-bg);
+}
+
+[data-mode='starforged'] .wf-tactical-card,
+[data-mode='eberron'] .wf-tactical-card {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 6px;
+  background-color: var(--sf-card-bg);
+}
+
+[data-mode='starforged'] .pip-frame,
+[data-mode='eberron'] .pip-frame {
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 6px;
+  background-color: var(--sf-card-bg);
+}
+
+[data-mode='starforged'] .right-drawer-nav,
+[data-mode='eberron'] .right-drawer-nav {
+  background: var(--sf-dark-bg) !important;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+[data-mode='starforged'] .classic-header,
+[data-mode='eberron'] .classic-header {
+  background: var(--sf-dark-bg) !important;
+  color: var(--sf-text-color) !important;
+}
+
+[data-mode='starforged'] .classic-footer,
+[data-mode='eberron'] .classic-footer {
+  background: var(--sf-dark-bg) !important;
+  color: var(--sf-text-color) !important;
+}
+
+// =====================================================================
+// Wasteforged / Pip-Boy 3000 Mk IV Chrome (STRICTLY SCOPED)
+// =====================================================================
+[data-mode='wasteforged'] .q-tab__label,
+[data-mode='wasteforged'] .pip-mono,
+[data-mode='wasteforged'] .wf-mono {
+  font-family: ShareTechMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 [data-mode='wasteforged'] .sf-header {
@@ -125,31 +179,27 @@ textarea {
   filter: url(#pipboy-phosphor) drop-shadow(0 0 3px var(--pip-glow));
 }
 
-// Angular Pip-Boy UI chrome
-.q-card {
+[data-mode='wasteforged'] .q-card {
   border-radius: 2px;
   border: 1px solid var(--pip-border);
   background-color: var(--pip-bg-surface);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 0 18px var(--pip-glow-soft);
 }
 
-.q-btn {
+[data-mode='wasteforged'] .q-btn,
+[data-mode='wasteforged'] .q-chip,
+[data-mode='wasteforged'] .q-badge {
   border-radius: 2px;
 }
 
-.q-chip,
-.q-badge {
-  border-radius: 2px;
-}
-
-.wf-tactical-card {
+[data-mode='wasteforged'] .wf-tactical-card {
   border: 1px solid var(--pip-border);
   border-left: 3px solid var(--pip-phosphor);
   border-radius: 2px;
   background-color: var(--pip-bg-surface);
 }
 
-.pip-frame {
+[data-mode='wasteforged'] .pip-frame {
   position: relative;
   border: 1px solid var(--pip-border);
   border-top: 2px solid var(--pip-phosphor);
@@ -157,54 +207,46 @@ textarea {
   border-radius: 0;
 }
 
-// Unified Pip-Boy input styling (replaces legacy standout="bg-blue-grey text-white")
-.q-field--standout.q-field--dark .q-field__control,
-.q-field--outlined.q-field--dark .q-field__control {
+[data-mode='wasteforged'] .q-field--standout.q-field--dark .q-field__control,
+[data-mode='wasteforged'] .q-field--outlined.q-field--dark .q-field__control {
   border-radius: 2px;
   background: var(--pip-secondary-tint, rgba(12, 46, 22, 0.35));
 }
 
-.q-field--standout.q-field--dark .q-field__control:before,
-.q-field--outlined.q-field--dark .q-field__control:before {
+[data-mode='wasteforged'] .q-field--standout.q-field--dark .q-field__control:before,
+[data-mode='wasteforged'] .q-field--outlined.q-field--dark .q-field__control:before {
   border: 1px solid var(--pip-border);
 }
 
-.q-field--standout.q-field--highlighted .q-field__control,
-.q-field--outlined.q-field--focused .q-field__control {
+[data-mode='wasteforged'] .q-field--standout.q-field--highlighted .q-field__control,
+[data-mode='wasteforged'] .q-field--outlined.q-field--focused .q-field__control {
   background: var(--pip-glow-soft) !important;
   box-shadow: 0 0 8px var(--pip-glow-soft);
 }
 
-.q-field--standout.q-field--highlighted .q-field__native,
-.q-field--standout.q-field--highlighted .q-field__prefix,
-.q-field--standout.q-field--highlighted .q-field__suffix,
-.q-field--standout.q-field--highlighted .q-field__input,
-.q-field--standout.q-field--highlighted .q-field__label,
-.q-field--standout.q-field--highlighted .q-icon {
+[data-mode='wasteforged'] .q-field--standout.q-field--highlighted .q-field__native,
+[data-mode='wasteforged'] .q-field--standout.q-field--highlighted .q-field__prefix,
+[data-mode='wasteforged'] .q-field--standout.q-field--highlighted .q-field__suffix,
+[data-mode='wasteforged'] .q-field--standout.q-field--highlighted .q-field__input,
+[data-mode='wasteforged'] .q-field--standout.q-field--highlighted .q-field__label,
+[data-mode='wasteforged'] .q-field--standout.q-field--highlighted .q-icon {
   color: var(--pip-phosphor) !important;
 }
 
-.q-field--dark .q-field__native,
-.q-field--dark .q-field__prefix,
-.q-field--dark .q-field__suffix,
-.q-field--dark .q-field__input {
-  color: var(--sf-text-color);
-}
-
-.q-field--dark .q-field__label {
+[data-mode='wasteforged'] .q-field--dark .q-field__label {
   color: var(--pip-phosphor-mid);
 }
 
-.q-drawer--dark {
+[data-mode='wasteforged'] .q-drawer--dark {
   background: var(--pip-bg-deep);
   border-color: var(--pip-border);
 }
 
-.q-separator--dark {
+[data-mode='wasteforged'] .q-separator--dark {
   background: var(--pip-border);
 }
 
-.q-menu--dark {
+[data-mode='wasteforged'] .q-menu--dark {
   background: var(--pip-bg-surface);
   border: 1px solid var(--pip-border);
   border-radius: 2px;

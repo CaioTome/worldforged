@@ -7,7 +7,7 @@
     style="border-radius: 4px"
   >
     <q-card class="card-bg">
-      <q-card-section v-html="mdToHtml(move.Text)" />
+      <q-card-section class="move-body" v-html="mdToHtml(move.Text)" />
       <q-card-section v-if="move.Oracles" class="q-gutter-md">
         <q-btn
           v-for="(oracleID, index) in move.Oracles"
@@ -75,7 +75,7 @@ export default defineComponent({
     });
 
     const caption = computed((): string => {
-      return `${props.moveType}: ${props.move.Source.Title} (${t('moves.pageAbbr')} ${
+      return `${props.move.Source.Title} (${t('moves.pageAbbr')} ${
         props.move.Source.Page ? props.move.Source.Page : '?'
       })`;
     });
@@ -100,14 +100,15 @@ export default defineComponent({
 });
 </script>
 
-<style lang="sass">
-ul
-  margin: 0em
-  padding: 1.5em
+<style lang="sass" scoped>
+.move-body
+  :deep(ul)
+    margin: 0em
+    padding: 1.5em
 
-ul li
-  margin: 0
-  padding: 0
+  :deep(ul li)
+    margin: 0
+    padding: 0
 
 .move-header
   text-shadow: 1px 1px 1px #4C566A

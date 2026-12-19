@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { IConfig, isAppLocale } from 'components/models';
-import { defaultRegions, NewConfig } from 'src/lib/config';
+import { NewConfig } from 'src/lib/config';
 import { defaultTheme, THEME_PRESETS } from 'src/lib/theme';
 import { db } from 'src/lib/db';
 import { inferCampaignMode } from 'src/modes';
@@ -32,6 +32,9 @@ export const useConfig = defineStore({
               topoGrid: true,
             };
           }
+          if (this.data.map.starfield === undefined) {
+            this.data.map.starfield = true;
+          }
           if (this.data.map.topoGrid === undefined) {
             this.data.map.topoGrid = true;
           }
@@ -42,7 +45,7 @@ export const useConfig = defineStore({
             this.data.wealthTrack = true;
           }
           if (this.data.radiationTrack === undefined) {
-            this.data.radiationTrack = true;
+            this.data.radiationTrack = false;
           }
           if (this.data.attributeProgression === undefined) {
             this.data.attributeProgression = false;
@@ -58,9 +61,6 @@ export const useConfig = defineStore({
             (this.data.theme.preset !== 'custom' && !THEME_PRESETS[this.data.theme.preset])
           ) {
             this.data.theme = defaultTheme();
-          }
-          if (!this.data.regions || this.data.regions.length === 0) {
-            this.data.regions = defaultRegions();
           }
         } catch (err) {
           console.log(err);

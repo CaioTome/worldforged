@@ -47,6 +47,14 @@ test('Worldforged multi-mode E2E suite (Starforged, Wasteforged, Eberron)', asyn
     await page.waitForSelector('[data-testid="truths-section"]', { state: 'visible' });
     assert.equal(await page.locator('[data-testid="reputation-section"]').count(), 0);
 
+    // Drawer must NOT show custom regions or scenario presets
+    await openDrawer(page);
+    const drawerText = await page.locator('.q-drawer--left').textContent();
+    assert.ok(!drawerText.includes('Adicionar Região Personalizada'), 'Custom region option must be removed');
+    assert.ok(!drawerText.includes('Carregar: A Comunidade'), 'Commonwealth preset must be removed');
+    assert.ok(!drawerText.includes('Carregar Facções de Khorvaire'), 'Khorvaire preset must be removed');
+    await page.keyboard.press('Escape');
+
     // Sector page in Starforged MUST NOT show "Gerar Sistema Estelar"
     await page.goto(`${server.url}#/sector`);
     await page.waitForSelector('body', { state: 'visible' });
@@ -89,11 +97,20 @@ test('Worldforged multi-mode E2E suite (Starforged, Wasteforged, Eberron)', asyn
     await page.mouse.click(imgBox.x + imgBox.width * 0.4, imgBox.y + imgBox.height * 0.5);
 
     await page.waitForSelector('[data-testid="atlas-pin-title-input"]', { state: 'visible' });
+    const initialPinTitle = await page.locator('[data-testid="atlas-pin-title-input"]').inputValue();
+    assert.equal(initialPinTitle, '', 'New Eberron pin title should start empty');
     await page.locator('[data-testid="atlas-pin-title-input"]').fill('Sharn');
     await page.locator('[data-testid="atlas-pin-save-btn"]').click();
 
     const pinsCount = await page.locator('.atlas-pin').count();
     assert.equal(pinsCount, 1, 'One universal pin should be placed on the Eberron atlas map');
+    const pinSvgCount = await page.locator('.atlas-pin svg.atlas-pin__svg').count();
+    assert.equal(pinSvgCount, 1, 'Eberron pin must render as an inline SVG vector');
+    assert.equal(await page.locator('.atlas-pin__label').textContent(), 'Sharn');
+    await page.locator('[data-testid="atlas-show-labels-toggle"]').click();
+    assert.equal(await page.locator('.atlas-pin__label').count(), 0, 'Toggling showLabels off must hide pin label');
+    await page.locator('[data-testid="atlas-show-labels-toggle"]').click();
+    assert.equal(await page.locator('.atlas-pin__label').count(), 1, 'Toggling showLabels on must show pin label');
 
     // Combat page in Eberron
     await page.goto(`${server.url}#/combat`);

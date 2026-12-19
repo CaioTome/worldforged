@@ -42,10 +42,11 @@
 
       <div class="col-auto row items-center q-gutter-xs">
         <q-toggle
-          v-model="showLabels"
+          v-model="config.data.map.showLabels"
           dense
           :label="$t('atlas.showLabels')"
           class="q-mr-xs"
+          data-testid="atlas-show-labels-toggle"
         />
         <q-btn
           :unelevated="placingPin"
@@ -123,7 +124,7 @@
           @click="onMapClick"
         />
 
-        <!-- Universal Pins Overlay (city-icon sized teardrop marker) -->
+        <!-- Universal Vector Pins Overlay (black with thin white border) -->
         <button
           v-for="pin in filteredPins"
           :key="pin.id"
@@ -133,28 +134,32 @@
           :style="{
             left: `${pin.xPct}%`,
             top: `${pin.yPct}%`,
-            '--pin-color': pinColor(pin.category),
           }"
-          :title="pin.title || $t('atlas.untitledPin')"
+          :title="pin.title.trim() || $t('atlas.untitledPin')"
           :data-testid="`atlas-pin-${pin.id}`"
           @click.stop="openPinEditor(pin.id)"
         >
+          <svg class="atlas-pin__svg" viewBox="0 0 24 32" aria-hidden="true">
+            <path
+              d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 7.6 10.5 18.5 10.5 18.5S22.5 19.6 22.5 12C22.5 6.2 17.8 1.5 12 1.5z"
+              fill="#000000"
+              stroke="#ffffff"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <circle cx="12" cy="11.5" r="3" fill="#ffffff" opacity="0.9" />
+          </svg>
           <span
-            class="atlas-pin__marker"
-            :style="{
-              backgroundColor: pinColor(pin.category),
-              WebkitMaskImage: 'url(maps/eberron/pin-marker.png)',
-              maskImage: 'url(maps/eberron/pin-marker.png)',
-            }"
-          />
-          <span v-if="showLabels && pin.title" class="atlas-pin__label">{{ pin.title }}</span>
+            v-if="config.data.map.showLabels !== false && pin.title.trim()"
+            class="atlas-pin__label"
+          >{{ pin.title }}</span>
         </button>
       </div>
     </div>
 
-    <!-- Search & Filter Bar -->
+    <!-- Search Bar -->
     <div class="row q-col-gutter-sm q-mb-sm items-center">
-      <div class="col-12 col-sm-6">
+      <div class="col-12">
         <q-input
           v-model="searchText"
           outlined
@@ -167,20 +172,6 @@
           </template>
         </q-input>
       </div>
-      <div class="col-12 col-sm-6">
-        <q-select
-          v-model="selectedCategories"
-          :options="categoryOptions"
-          map-options
-          emit-value
-          multiple
-          use-chips
-          outlined
-          dense
-          clearable
-          :label="$t('atlas.filterCategory')"
-        />
-      </div>
     </div>
 
     <!-- Pin List -->
@@ -191,27 +182,11 @@
       <q-expansion-item
         v-for="pin in filteredPins"
         :key="`list-${pin.id}`"
-        :icon="pinIcon(pin.category)"
-        :label="pin.title || $t('atlas.untitledPin')"
-        :caption="[$t(`atlas.categories.${pin.category}`), pin.region].filter(Boolean).join(' · ')"
+        icon="mdi-map-marker"
+        :label="pin.title.trim() || $t('atlas.untitledPin')"
       >
         <div class="q-pa-sm q-gutter-sm">
-          <div class="row q-col-gutter-sm">
-            <div class="col-12 col-sm-6">
-              <q-input v-model="pin.title" outlined dense :label="$t('common.title')" />
-            </div>
-            <div class="col-12 col-sm-6">
-              <q-select
-                v-model="pin.category"
-                :options="categoryOptions"
-                map-options
-                emit-value
-                outlined
-                dense
-                :label="$t('atlas.category')"
-              />
-            </div>
-          </div>
+          <q-input v-model="pin.title" outlined dense :label="$t('common.name')" />
           <q-input v-model="pin.notes" outlined dense autogrow :label="$t('common.notes')" />
           <div class="row justify-end q-gutter-xs">
             <q-btn
@@ -284,7 +259,7 @@
             placeholder="https://..."
           />
 
-          <div v-else class="text-caption text-grey-4">
+          <div v-else class="text-caption text-grey-5">
             {{ $t('atlas.presetHint') }}
           </div>
         </q-card-section>
@@ -302,63 +277,25 @@
       </q-card>
     </q-dialog>
 
-    <!-- Pin Editor Dialog -->
+    <!-- Pin Editor Dialog (Simplified: Name optional + Notes) -->
     <q-dialog v-model="showPinEditor" :maximized="$q.screen.lt.sm">
-      <q-card v-if="editingPin" style="width: 560px; max-width: 95vw">
+      <q-card v-if="editingPin" style="width: 520px; max-width: 95vw">
         <q-card-section class="row items-center justify-between bg-secondary text-white">
           <div class="row items-center q-gutter-xs text-h6 sf-header">
-            <q-icon :name="pinIcon(editingPin.category)" />
-            <span>{{ editingPin.title || $t('atlas.untitledPin') }}</span>
+            <q-icon name="mdi-map-marker" />
+            <span>{{ editingPin.title.trim() || $t('atlas.untitledPin') }}</span>
           </div>
           <q-btn flat dense round icon="close" @click="showPinEditor = false" />
         </q-card-section>
 
         <q-card-section class="q-gutter-sm">
-          <div class="row q-col-gutter-sm">
-            <div class="col-12 col-sm-6">
-              <q-input
-                v-model="editingPin.title"
-                outlined
-                dense
-                :label="$t('common.title')"
-                data-testid="atlas-pin-title-input"
-              />
-            </div>
-            <div class="col-12 col-sm-6">
-              <q-select
-                v-model="editingPin.category"
-                :options="categoryOptions"
-                map-options
-                emit-value
-                outlined
-                dense
-                :label="$t('atlas.category')"
-              />
-            </div>
-          </div>
-
-          <div class="row q-col-gutter-sm">
-            <div class="col-12 col-sm-6">
-              <q-input
-                v-model="editingPin.region"
-                outlined
-                dense
-                :label="$t('common.region')"
-              />
-            </div>
-            <div class="col-12 col-sm-6">
-              <q-select
-                v-model="editingPin.factionId"
-                :options="factionOptions"
-                map-options
-                emit-value
-                outlined
-                dense
-                clearable
-                :label="$t('oracles.categories.faction')"
-              />
-            </div>
-          </div>
+          <q-input
+            v-model="editingPin.title"
+            outlined
+            dense
+            :label="$t('common.name')"
+            data-testid="atlas-pin-title-input"
+          />
 
           <q-input
             v-model="editingPin.notes"
@@ -409,23 +346,12 @@ import { useI18n } from 'vue-i18n';
 import { useQuasar } from 'quasar';
 import { v4 as uuid } from 'uuid';
 
-import { AtlasPinCategory, IAtlasMap, IAtlasPin } from 'src/components/models';
+import { IAtlasMap, IAtlasPin } from 'src/components/models';
 import { NewDefaultAtlasMap } from 'src/lib/campaign';
 import { db } from 'src/lib/db';
 import { NewProgressTrack } from 'src/lib/tracks';
 import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
-
-const PIN_META: Record<AtlasPinCategory, { icon: string; color: string }> = {
-  city: { icon: 'mdi-city', color: '#d4af37' },
-  district: { icon: 'mdi-office-building', color: '#60a5fa' },
-  rail: { icon: 'mdi-train', color: '#38bdf8' },
-  airship: { icon: 'mdi-airballoon', color: '#a78bfa' },
-  house: { icon: 'mdi-shield-crown', color: '#f59e0b' },
-  ruin: { icon: 'mdi-skull-crossbones', color: '#ef4444' },
-  quest: { icon: 'mdi-sword-cross', color: '#22c55e' },
-  poi: { icon: 'mdi-map-marker', color: '#e2e8f0' },
-};
 
 export default defineComponent({
   name: 'ImageAtlasMap',
@@ -434,6 +360,10 @@ export default defineComponent({
     const config = useConfig();
     const { t } = useI18n();
     const $q = useQuasar();
+
+    if (config.data.map.showLabels === undefined) {
+      config.data.map.showLabels = true;
+    }
 
     const ensureAtlasMaps = (): IAtlasMap[] => {
       if (!Array.isArray(campaign.data.atlasMaps) || campaign.data.atlasMaps.length === 0) {
@@ -551,7 +481,6 @@ export default defineComponent({
     };
 
     const placingPin = ref(false);
-    const showLabels = ref(true);
     const highlightedPinId = ref('');
 
     const onPointerDown = (ev: PointerEvent) => {
@@ -587,10 +516,7 @@ export default defineComponent({
         id: uuid(),
         xPct,
         yPct,
-        title: t('atlas.untitledPin'),
-        category: 'city',
-        region: '',
-        factionId: '',
+        title: '',
         notes: '',
       };
       activeMap.value.pins.push(newPin);
@@ -622,7 +548,7 @@ export default defineComponent({
 
     const convertPinToVow = (pin: IAtlasPin) => {
       const vow = NewProgressTrack();
-      vow.name = pin.title || t('atlas.untitledPin');
+      vow.name = pin.title.trim() || t('atlas.untitledPin');
       vow.notes = pin.notes || '';
       campaign.data.character.vows.unshift(vow);
       $q.notify({
@@ -640,39 +566,17 @@ export default defineComponent({
       viewportRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
-    const pinIcon = (cat: AtlasPinCategory): string => PIN_META[cat]?.icon || 'mdi-map-marker';
-    const pinColor = (cat: AtlasPinCategory): string => PIN_META[cat]?.color || '#e2e8f0';
-
-    const categoryOptions = computed(() =>
-      (Object.keys(PIN_META) as AtlasPinCategory[]).map((cat) => ({
-        label: t(`atlas.categories.${cat}`),
-        value: cat,
-      }))
-    );
-
-    const factionOptions = computed(() =>
-      (campaign.data.factions || []).map((f) => ({
-        label: f.name || t('common.none'),
-        value: f.id,
-      }))
-    );
-
     const searchText = ref('');
-    const selectedCategories = ref<AtlasPinCategory[]>([]);
 
     const filteredPins = computed<IAtlasPin[]>(() => {
       const pins = activeMap.value?.pins || [];
       const q = (searchText.value || '').trim().toLowerCase();
-      const cats = selectedCategories.value || [];
-      return pins.filter((p) => {
-        if (cats.length > 0 && !cats.includes(p.category)) return false;
-        if (!q) return true;
-        return (
-          p.title.toLowerCase().includes(q) ||
-          (p.region || '').toLowerCase().includes(q) ||
+      if (!q) return pins;
+      return pins.filter(
+        (p) =>
+          (p.title || '').toLowerCase().includes(q) ||
           (p.notes || '').toLowerCase().includes(q)
-        );
-      });
+      );
     });
 
     // Add Map Dialog
@@ -767,7 +671,6 @@ export default defineComponent({
       onPointerMove,
       onPointerUp,
       placingPin,
-      showLabels,
       highlightedPinId,
       onMapClick,
       showPinEditor,
@@ -776,12 +679,7 @@ export default defineComponent({
       deletePin,
       convertPinToVow,
       focusPin,
-      pinIcon,
-      pinColor,
-      categoryOptions,
-      factionOptions,
       searchText,
-      selectedCategories,
       filteredPins,
       showAddMapDialog,
       newMapName,
@@ -804,8 +702,8 @@ export default defineComponent({
   min-height: 360px;
   max-height: 70vh;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: rgba(0, 0, 0, 0.25);
   cursor: grab;
   user-select: none;
 
@@ -828,6 +726,7 @@ export default defineComponent({
   right: 10px;
   z-index: 20;
   background: rgba(15, 15, 15, 0.78);
+  color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 6px;
   padding: 2px 6px;
@@ -849,9 +748,10 @@ export default defineComponent({
 
 .atlas-pin {
   position: absolute;
-  width: 0.9%;
-  min-width: 7px;
-  aspect-ratio: 1 / 1;
+  width: 1.15%;
+  min-width: 10px;
+  max-width: 22px;
+  aspect-ratio: 3 / 4;
   transform: translate(-50%, -100%);
   background: none;
   border: none;
@@ -860,28 +760,22 @@ export default defineComponent({
   z-index: 10;
   overflow: visible;
 
-  // Comfortable invisible hit area so tiny city-scale pins remain easy to click
+  // Comfortable invisible hit area so small city-scale pins remain easy to click
   &::after {
     content: '';
     position: absolute;
     inset: -6px;
   }
 
-  &__marker {
+  &__svg {
     display: block;
     width: 100%;
     height: 100%;
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center bottom;
-    mask-position: center bottom;
-    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.95)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
     transition: transform 0.15s ease, filter 0.15s ease;
   }
 
-  &:hover &__marker {
+  &:hover &__svg {
     transform: scale(1.25);
     transform-origin: center bottom;
   }
@@ -894,21 +788,21 @@ export default defineComponent({
     transform-origin: top center;
     padding: 1px 5px;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
     color: #fff;
-    background: rgba(15, 15, 15, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 3px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     pointer-events: none;
   }
 
-  &--highlighted &__marker {
+  &--highlighted &__svg {
     transform: scale(1.55);
     transform-origin: center bottom;
-    filter: drop-shadow(0 0 3px var(--q-primary)) drop-shadow(0 0 1px #000);
+    filter: drop-shadow(0 0 4px var(--q-primary)) drop-shadow(0 1px 2px #000);
   }
 }
 </style>

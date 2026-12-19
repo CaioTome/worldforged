@@ -63,24 +63,11 @@ export function isAppLocale(value: unknown): value is AppLocale {
 
 export type CampaignMode = 'starforged' | 'wasteforged' | 'eberron';
 
-export type AtlasPinCategory =
-  | 'city'
-  | 'district'
-  | 'rail'
-  | 'airship'
-  | 'house'
-  | 'ruin'
-  | 'quest'
-  | 'poi';
-
 export interface IAtlasPin {
   id: string;
   xPct: number; // 0 a 100 (coordenada horizontal percentual na imagem)
   yPct: number; // 0 a 100 (coordenada vertical percentual na imagem)
   title: string;
-  category: AtlasPinCategory;
-  region?: string;
-  factionId?: string;
   notes: string;
 }
 
@@ -108,15 +95,6 @@ export interface IThemeConfig {
   hazard?: string;
 }
 
-export interface IRegionConfig {
-  id: string;
-  name: string;
-  baseRegion: ERegion;
-  locked?: boolean;
-}
-
-export type WeirdnessMode = 'desligado' | 'sombrio' | 'padrao' | 'wild-wasteland' | 'anomalo';
-
 export interface IConfig {
   id: number;
   current: string;
@@ -130,11 +108,9 @@ export interface IConfig {
   radiationTrack?: boolean;
   attributeProgression?: boolean;
   crtMode?: boolean;
-  weirdnessMode?: WeirdnessMode;
   locale?: AppLocale;
   theme?: IThemeConfig;
   themesByMode?: Partial<Record<CampaignMode, IThemeConfig>>;
-  regions?: IRegionConfig[];
   map: {
     height: number;
     width: number;
@@ -148,6 +124,7 @@ export interface IConfig {
 }
 
 export interface ICustomOracle extends IOracle {
+  mode?: CampaignMode;
   Dice?: string;
 }
 
@@ -546,7 +523,6 @@ export interface ICampaign {
   factions: IFaction[];
   relationships?: IRelationship[];
   combat?: ICombatState;
-  weirdnessMode?: WeirdnessMode;
   nightTime?: boolean;
 }
 

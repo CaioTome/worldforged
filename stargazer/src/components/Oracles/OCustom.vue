@@ -21,6 +21,7 @@
 <script lang="ts">
 import { defineComponent, ref, computed } from 'vue';
 
+import { useCampaign } from 'src/store/campaign';
 import { useOracles } from 'src/store/oracles';
 
 import { rollCustom } from 'src/lib/oracles';
@@ -32,6 +33,7 @@ export default defineComponent({
   name: 'OCustom',
   emits: ['edit', 'new'],
   setup() {
+    const campaign = useCampaign();
     const oracles = useOracles();
     const results = ref<Record<string, string>>({});
     const roll = (id: string) => {
@@ -41,7 +43,10 @@ export default defineComponent({
       results.value = {};
     };
     const sortedOracleData = computed(() => {
-      return [...oracles.data].sort((a, b) => a.Name.localeCompare(b.Name));
+      const activeMode = campaign.data.mode || 'starforged';
+      return oracles.data
+        .filter((o) => (o.mode || 'starforged') === activeMode)
+        .sort((a, b) => a.Name.localeCompare(b.Name));
     });
 
     return {

@@ -1,42 +1,42 @@
-// Quasar SCSS (& Sass) Variables — Pip-Boy 3000 Mk IV (Fallout 4 Edition)
+// Quasar SCSS (& Sass) Variables — Worldforged (Neutral Nord Base)
 // --------------------------------------------------
 
-$primary: #18ff62;
-$secondary: #0c2e16;
-$accent: #b8ff29;
+$primary: #81a1c1;
+$secondary: #4c566a;
+$accent: #88c0d0;
 
-$dark: #040c06;
-$dark-page: #040c06;
-$bg-card: #09170c;
-$field: #0b2111;
+$dark: #2e3440;
+$dark-page: #242933;
+$bg-card: #3b4252;
+$field: #434c5e;
 
-$positive: #18ff62;
-$negative: #ff4d36;
-$info: #2effd5;
-$warning: #b8ff29;
+$positive: #a3be8c;
+$negative: #bf616a;
+$info: #88c0d0;
+$warning: #ebcb8b;
 
-// Move & challenge category tints (Pip-Boy phosphor monochrome spectrum)
-$session: #18ff6240;
-$legacy: #12b84759;
-$adventure: #18ff624d;
-$fate: #0c4d2080;
-$combat: #18ff6266;
-$suffer: #ff4d3666;
-$contamination: #b8ff2959;
-$exploration: #12b8474d;
-$connection: #18ff6240;
-$threshold: #0c4d2066;
-$quest: #18ff6259;
-$recover: #12b84759;
-$scene: #0c4d2080;
+// Move & challenge category tints (canonical multi-color Starforged / Sundered Isles)
+$session: #5e81ac66;
+$legacy: #a3be8c59;
+$adventure: #88c0d059;
+$fate: #b48ead59;
+$combat: #bf616a66;
+$suffer: #d0877066;
+$contamination: #a3be8c59;
+$exploration: #5e81ac59;
+$connection: #81a1c159;
+$threshold: #a3be8c59;
+$quest: #ebcb8b59;
+$recover: #a3be8c66;
+$scene: #b48ead66;
 
-// Map object accents (monochrome phosphor hierarchy)
-$star: #18ff62ff;
-$planet: #12b847ff;
-$settlement: #18ff62ff;
-$ship: #18ff62ff;
-$person: #12b847ff;
-$creature: #b8ff29ff;
-$derelict: #12b847ff;
-$vault: #18ff62ff;
-$sighting: #18ff62cc;
+// Map object accents (canonical multi-color palette matching src/lib/colours.ts)
+$star: #6d72a4ff;
+$planet: #7368b0ff;
+$settlement: #9d5a9fff;
+$ship: #ad6398ff;
+$person: #9e708fff;
+$creature: #3c8ab5ff;
+$derelict: #427a99ff;
+$vault: #427074ff;
+$sighting: #25827eff;

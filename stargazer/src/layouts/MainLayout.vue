@@ -18,6 +18,7 @@
 
         <q-btn v-if="isSaving" icon="save" flat dense disable :color="isPipboyLayout ? 'primary' : 'white'" />
         <q-btn-toggle
+          v-if="$q.screen.gt.xs"
           v-model="currentLocale"
           :options="localeOptions"
           dense
@@ -103,6 +104,21 @@
           <q-item v-if="config.data.journalTab" clickable v-ripple to="/journal" @click="leftDrawerOpen = false">
             <q-item-section avatar><q-icon name="mdi-notebook" /></q-item-section>
             <q-item-section>{{ $t('nav.journal') }}</q-item-section>
+          </q-item>
+          <q-item>
+            <q-item-section avatar><q-icon name="translate" /></q-item-section>
+            <q-item-section>
+              <q-btn-toggle
+                v-model="currentLocale"
+                :options="localeOptions"
+                dense
+                spread
+                unelevated
+                no-caps
+                toggle-color="primary"
+                data-testid="locale-switcher-mobile"
+              />
+            </q-item-section>
           </q-item>
           <q-item>
             <q-item-section avatar><q-icon name="delete" /></q-item-section>
@@ -289,83 +305,6 @@
           </div>
         </q-expansion-item>
 
-        <q-expansion-item icon="mdi-map-marker-radius" :label="$t('nav.regions')">
-          <div class="q-pa-sm q-gutter-sm">
-            <div v-for="(reg, idx) in config.data.regions || []" :key="reg.id" class="row items-center q-gutter-xs no-wrap">
-              <q-input
-                dense
-                outlined
-                class="col"
-                v-model="reg.name"
-                :hint="$t(`enums.region.${reg.baseRegion}`)"
-              />
-              <q-btn
-                v-if="!reg.locked"
-                flat
-                dense
-                icon="delete"
-                color="negative"
-                @click="removeRegion(idx)"
-              />
-            </div>
-
-            <q-separator />
-
-            <div class="text-caption text-grey-4">{{ $t('nav.addRegion') }}</div>
-            <q-input dense outlined v-model="newRegionName" :label="$t('common.name')" />
-            <q-select
-              dense
-              outlined
-              v-model="newRegionBase"
-              :options="baseRegionOptions"
-              :label="$t('nav.baseOracleTable')"
-              map-options
-              emit-value
-            />
-            <q-btn
-              flat
-              dense
-              icon="add"
-              :label="$t('common.add')"
-              class="full-width"
-              :disable="!newRegionName.trim()"
-              @click="addRegion"
-            />
-          </div>
-        </q-expansion-item>
-
-        <q-expansion-item v-if="activeMode.id === 'wasteforged'" icon="mdi-earth" :label="$t('nav.scenario')">
-          <div class="q-pa-sm q-gutter-sm">
-            <div class="text-caption text-grey-4">{{ $t('nav.commonwealthDesc') }}</div>
-            <q-btn
-              outline
-              dense
-              no-caps
-              color="primary"
-              icon="mdi-flag-variant"
-              :label="commonwealthArmed ? $t('nav.confirmCommonwealth') : $t('nav.loadCommonwealth')"
-              class="full-width"
-              @click="handleCommonwealthClick"
-            />
-          </div>
-        </q-expansion-item>
-
-        <q-expansion-item v-if="activeMode.id === 'eberron'" icon="mdi-compass-rose" :label="$t('eberron.scenarioTitle')">
-          <div class="q-pa-sm q-gutter-sm">
-            <div class="text-caption text-grey-4">{{ $t('eberron.scenarioDesc') }}</div>
-            <q-btn
-              outline
-              dense
-              no-caps
-              color="primary"
-              icon="mdi-shield-crown"
-              :label="$t('eberron.loadFactionsBtn')"
-              class="full-width"
-              @click="loadKhorvaireFactions"
-            />
-          </div>
-        </q-expansion-item>
-
         <q-separator size="lg" />
 
         <q-item>
@@ -374,7 +313,7 @@
           </q-item-section>
         </q-item>
 
-        <q-item>
+        <q-item v-if="activeMode.features.bootScreen">
           <q-item-section avatar>
             <q-toggle v-model="config.data.skipBoot" :label="$t('nav.skipBoot')" />
           </q-item-section>
@@ -583,12 +522,12 @@
           {{ $t(tab.labelKey) }}
         </router-link>
       </div>
-      <q-tabs v-else-if="$q.screen.lt.sm" dense active-color="primary" indicator-color="primary" align="justify">
-        <q-route-tab to="/" icon="mdi-account" />
-        <q-route-tab to="/assets" icon="mdi-cards" />
-        <q-route-tab to="/challenges" icon="mdi-sword-cross" />
-        <q-route-tab to="/combat" icon="mdi-shield-sword" />
-        <q-route-tab to="/sector" icon="mdi-map" />
+      <q-tabs v-else-if="$q.screen.lt.sm" dense no-caps active-color="primary" indicator-color="primary" align="justify" class="classic-mobile-tabs">
+        <q-route-tab to="/" icon="mdi-account" :label="$t('nav.mobileCharacter')" />
+        <q-route-tab to="/assets" icon="mdi-cards" :label="$t('assets.title')" />
+        <q-route-tab to="/challenges" icon="mdi-sword-cross" :label="$t('nav.challenges')" />
+        <q-route-tab to="/combat" icon="mdi-shield-sword" :label="$t('nav.combat')" />
+        <q-route-tab to="/sector" icon="mdi-map" :label="$t('nav.sector')" />
       </q-tabs>
     </q-footer>
 
@@ -679,7 +618,7 @@
 
         <q-card-section class="about-text text-justify">
           <div class="q-my-sm">
-            <b>Pip-Boy 3000 Mk IV</b> — Fallout 4 Companion App (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+            <b>Worldforged</b> — Multi-Setting RPG Companion App (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
           </div>
 
           <div class="q-my-sm">
@@ -767,11 +706,9 @@ import { ref, defineComponent, computed, nextTick, onMounted, onUnmounted, watch
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
-import { AppLocale, CampaignMode, ERegion, IThemeConfig, isAppLocale } from 'src/components/models';
+import { AppLocale, CampaignMode, IThemeConfig, isAppLocale } from 'src/components/models';
 import { defaultTheme, getModeThemePresets } from 'src/lib/theme';
 import { getModeDefinition } from 'src/modes';
-import { defaultRegions } from 'src/lib/config';
-import { NewFaction } from 'src/lib/campaign';
 import { getAbstractWealthValue, getEffectiveContaminationBlocks } from 'src/lib/wasteforgedHelpers';
 import {
   activeRightSection,
@@ -782,7 +719,6 @@ import {
   RightDrawerSection,
   showRoller,
 } from 'src/lib/ui';
-import { enumOptions } from 'src/i18n';
 import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 import { useAssets } from 'src/store/assets';
@@ -1104,158 +1040,6 @@ export default defineComponent({
       saveModeTheme(defaultTheme(activeMode.value.id));
     };
 
-    const newRegionName = ref('');
-    const newRegionBase = ref<ERegion>(ERegion.Terminus);
-    const baseRegionOptions = computed(() => enumOptions(Object.values(ERegion), 'enums.region'));
-
-    const addRegion = () => {
-      const name = newRegionName.value.trim();
-      if (!name) return;
-      if (!config.data.regions) config.data.regions = [];
-      config.data.regions.push({
-        id: `custom-${Date.now()}`,
-        name,
-        baseRegion: newRegionBase.value,
-        locked: false,
-      });
-      newRegionName.value = '';
-    };
-
-    const removeRegion = (index: number) => {
-      if (!config.data.regions) return;
-      const target = config.data.regions[index];
-      if (!target || target.locked) return;
-      config.data.regions.splice(index, 1);
-    };
-
-    const commonwealthArmed = ref(false);
-    let commonwealthTimer: ReturnType<typeof setTimeout> | null = null;
-
-    const applyCommonwealthPreset = () => {
-      if (!config.data.regions || config.data.regions.length === 0) {
-        config.data.regions = defaultRegions();
-      }
-      const regionNames: Record<ERegion, string> = {
-        [ERegion.Terminus]: t('nav.commonwealthRegions.terminus'),
-        [ERegion.Outlands]: t('nav.commonwealthRegions.outlands'),
-        [ERegion.Expanse]: t('nav.commonwealthRegions.expanse'),
-      };
-      for (const reg of config.data.regions) {
-        if (regionNames[reg.baseRegion]) {
-          reg.name = regionNames[reg.baseRegion];
-        }
-      }
-
-      const presetFactions: Array<{ name: string; projects: string; colour: string }> = [
-        {
-          name: t('nav.commonwealthFactions.bos.name'),
-          projects: t('nav.commonwealthFactions.bos.project'),
-          colour: 'amber',
-        },
-        {
-          name: t('nav.commonwealthFactions.railroad.name'),
-          projects: t('nav.commonwealthFactions.railroad.project'),
-          colour: 'red',
-        },
-        {
-          name: t('nav.commonwealthFactions.institute.name'),
-          projects: t('nav.commonwealthFactions.institute.project'),
-          colour: 'blue',
-        },
-        {
-          name: t('nav.commonwealthFactions.minutemen.name'),
-          projects: t('nav.commonwealthFactions.minutemen.project'),
-          colour: 'light-blue',
-        },
-        {
-          name: t('nav.commonwealthFactions.raiders.name'),
-          projects: t('nav.commonwealthFactions.raiders.project'),
-          colour: 'deep-orange',
-        },
-      ];
-
-      if (
-        campaign.data.factions.length === 1 &&
-        !campaign.data.factions[0].name.trim() &&
-        !campaign.data.factions[0].projects.trim()
-      ) {
-        campaign.data.factions = [];
-      }
-
-      for (const pf of presetFactions) {
-        const existing = campaign.data.factions.find(
-          (f) => f.name.trim().toLowerCase() === pf.name.trim().toLowerCase()
-        );
-        if (existing) {
-          existing.projects = pf.projects;
-        } else {
-          const nf = NewFaction();
-          nf.name = pf.name;
-          nf.projects = pf.projects;
-          nf.colour = pf.colour;
-          campaign.data.factions.push(nf);
-        }
-      }
-
-      $q.notify({
-        message: t('nav.commonwealthLoaded'),
-        color: 'primary',
-        position: 'top',
-        timeout: 3000,
-      });
-    };
-
-    const loadKhorvaireFactions = async () => {
-      const { EBERRON_PRESET_FACTIONS } = await import('src/lib/eberronOracles');
-      if (
-        campaign.data.factions.length === 1 &&
-        !campaign.data.factions[0].name.trim() &&
-        !campaign.data.factions[0].projects.trim()
-      ) {
-        campaign.data.factions = [];
-      }
-      for (const pf of EBERRON_PRESET_FACTIONS) {
-        const existing = campaign.data.factions.find(
-          (f) => f.name.trim().toLowerCase() === pf.name.trim().toLowerCase()
-        );
-        if (!existing) {
-          const nf = NewFaction();
-          nf.name = pf.name;
-          nf.projects = pf.projects;
-          nf.colour = pf.colour;
-          campaign.data.factions.push(nf);
-        }
-      }
-      $q.notify({
-        message: t('eberron.factionsLoaded'),
-        color: 'primary',
-        position: 'top',
-        timeout: 2500,
-      });
-    };
-
-    const handleCommonwealthClick = () => {
-      if (!commonwealthArmed.value) {
-        commonwealthArmed.value = true;
-        if (commonwealthTimer) clearTimeout(commonwealthTimer);
-        commonwealthTimer = setTimeout(() => {
-          commonwealthArmed.value = false;
-        }, 5000);
-        return;
-      }
-      commonwealthArmed.value = false;
-      if (commonwealthTimer) clearTimeout(commonwealthTimer);
-
-      $q.dialog({
-        title: t('nav.loadCommonwealth'),
-        message: t('nav.commonwealthDialogMsg'),
-        cancel: true,
-        persistent: true,
-      }).onOk(() => {
-        applyCommonwealthPreset();
-      });
-    };
-
     return {
       leftDrawerOpen,
       toggleLeftDrawer() {
@@ -1330,14 +1114,6 @@ export default defineComponent({
       selectThemePreset,
       updateThemeColor,
       restoreDefaultTheme,
-      newRegionName,
-      newRegionBase,
-      baseRegionOptions,
-      addRegion,
-      removeRegion,
-      commonwealthArmed,
-      handleCommonwealthClick,
-      loadKhorvaireFactions,
     };
   },
 });

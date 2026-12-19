@@ -10,7 +10,7 @@
         <q-badge v-if="data.type" outline color="primary" :label="data.type" />
       </div>
       <div class="row items-center q-gutter-xs col-shrink">
-        <q-btn flat dense icon="mdi-dice-6" color="primary" @click.stop="rerollAll">
+        <q-btn v-if="isStarforged" flat dense icon="mdi-dice-6" color="primary" @click.stop="rerollAll">
           <q-tooltip>{{ $t('faction.rerollAll') }}</q-tooltip>
         </q-btn>
         <q-btn v-if="config.data.edit" flat dense icon="delete" @click.stop="$emit('delete')" />
@@ -25,7 +25,7 @@
         </div>
         <div class="col-12 col-md-6">
           <i-input :label="$t('common.type')" v-model="data.type">
-            <template v-slot:append>
+            <template v-if="isStarforged" v-slot:append>
               <q-btn flat dense icon="mdi-dice-6" @click="reroll('type')">
                 <q-tooltip>{{ $t('oracles.fields.rollOracleTip') }}</q-tooltip>
               </q-btn>
@@ -37,7 +37,7 @@
       <div class="row q-col-gutter-sm">
         <div class="col-12 col-md" v-if="isDominion">
           <i-input :label="$t('faction.leadership')" v-model="data.leadership">
-            <template v-slot:append>
+            <template v-if="isStarforged" v-slot:append>
               <q-btn flat dense icon="mdi-dice-6" @click="reroll('leadership')">
                 <q-tooltip>{{ $t('oracles.fields.rollOracleTip') }}</q-tooltip>
               </q-btn>
@@ -46,7 +46,7 @@
         </div>
         <div class="col-12 col-md">
           <i-input :label="$t('faction.influence')" v-model="data.influence">
-            <template v-slot:append>
+            <template v-if="isStarforged" v-slot:append>
               <q-btn flat dense icon="mdi-dice-6" @click="reroll('influence')">
                 <q-tooltip>{{ $t('oracles.fields.rollOracleTip') }}</q-tooltip>
               </q-btn>
@@ -55,7 +55,7 @@
         </div>
         <div class="col-12 col-md">
           <i-input :label="$t('faction.sphere')" v-model="data.sphere">
-            <template v-slot:append>
+            <template v-if="isStarforged" v-slot:append>
               <q-btn flat dense icon="mdi-dice-6" @click="reroll('sphere')">
                 <q-tooltip>{{ $t('oracles.fields.rollOracleTip') }}</q-tooltip>
               </q-btn>
@@ -68,7 +68,7 @@
       </div>
 
       <i-input :label="$t('faction.projects')" v-model="data.projects">
-        <template v-slot:append>
+        <template v-if="isStarforged" v-slot:append>
           <q-btn flat dense icon="mdi-dice-6" @click="reroll('projects')">
             <q-tooltip>{{ $t('oracles.fields.rollOracleTip') }}</q-tooltip>
           </q-btn>
@@ -79,7 +79,7 @@
       </i-input>
 
       <i-input :label="$t('faction.relationships')" v-model="data.relationships">
-        <template v-slot:append>
+        <template v-if="isStarforged" v-slot:append>
           <q-btn flat dense icon="mdi-dice-6" @click="reroll('relationships')">
             <q-tooltip>{{ $t('oracles.fields.rollOracleTip') }}</q-tooltip>
           </q-btn>
@@ -90,7 +90,7 @@
       </i-input>
 
       <i-input :label="$t('faction.quirks')" v-model="data.quirks">
-        <template v-slot:append>
+        <template v-if="isStarforged" v-slot:append>
           <q-btn flat dense icon="mdi-dice-6" @click="reroll('quirks')">
             <q-tooltip>{{ $t('oracles.fields.rollOracleTip') }}</q-tooltip>
           </q-btn>
@@ -101,7 +101,7 @@
       </i-input>
 
       <i-input :label="$t('faction.rumors')" v-model="data.rumors">
-        <template v-slot:append>
+        <template v-if="isStarforged" v-slot:append>
           <q-btn flat dense icon="mdi-dice-6" @click="reroll('rumors')">
             <q-tooltip>{{ $t('oracles.fields.rollOracleTip') }}</q-tooltip>
           </q-btn>
@@ -122,6 +122,7 @@ import { defineComponent, ref, watch, PropType, computed } from 'vue';
 
 import { IFaction } from './models';
 
+import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 import {
   FactionFieldKey,
@@ -180,9 +181,12 @@ export default defineComponent({
       data.value.rumors = generated.rumors;
     };
 
+    const campaign = useCampaign();
+    const isStarforged = computed(() => (campaign.data.mode || 'starforged') === 'starforged');
     const config = useConfig();
 
     return {
+      isStarforged,
       expanded,
       data,
       isDominion,
