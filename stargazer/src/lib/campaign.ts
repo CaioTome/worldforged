@@ -13,6 +13,7 @@ import {
 import { v4 as uuid } from 'uuid';
 import * as oracle from 'src/lib/oracles';
 import { translateKey } from 'src/i18n';
+import { setActiveMode } from 'src/modes';
 import { NewSector } from './sector';
 import { NewLegacyTrack, NewProgressTrack } from './tracks';
 import { NewContaminationTrack, NewFactionReputation, NewScrapLedger } from './wasteforgedHelpers';
@@ -175,6 +176,7 @@ export const NewDefaultAtlasMap = (): IAtlasMap => {
 };
 
 export const NewCampaign = (mode: CampaignMode = 'starforged', name?: string): ICampaign => {
+  setActiveMode(mode);
   const character = NewCharacter();
   const defaultName = `${translateKey('campaign.defaults.newCampaignPrefix')} - ${character.name}`;
   const trimmedName = name?.trim();

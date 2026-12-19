@@ -19,7 +19,7 @@ import {
 import { NewCampaign, NewCombatState, NewDefaultAtlasMap, NewJournal, NewWealthTrack } from 'src/lib/campaign';
 import { NewAnnotation } from 'src/lib/sector';
 import { NewContaminationTrack, NewScrapLedger, normalizeFactionReputation } from 'src/lib/wasteforgedHelpers';
-import { inferCampaignMode } from 'src/modes';
+import { inferCampaignMode, setActiveMode } from 'src/modes';
 import { translateKey } from 'src/i18n';
 import { useConfig } from './config';
 import { exportFile } from 'quasar';
@@ -333,6 +333,7 @@ export const useCampaign = defineStore({
 
           // Load campaign data
           campaign.mode = inferCampaignMode(campaign);
+          setActiveMode(campaign.mode);
           if (campaign.mode === 'eberron') {
             if (!Array.isArray(campaign.atlasMaps) || campaign.atlasMaps.length === 0) {
               const initialMap = NewDefaultAtlasMap();

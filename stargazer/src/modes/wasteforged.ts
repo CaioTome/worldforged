@@ -80,9 +80,83 @@ export const wasteforgedMode: IModeDefinition = {
   },
   i18nOverrides: {
     'pt-BR': {
+      app: {
+        boot: {
+          booting: '*** PIP-OS(R) V7.1.0.8 ***',
+          assessing: 'COPYRIGHT 2075 ROBCO(R) — LOADER V1.1 EXEC 41.10',
+          loading: 'INICIALIZANDO SENSORES GEIGER & HOLOTAPES...',
+          welcome: 'SINAL ESTÁVEL. BEM-VINDO, {name}.',
+        },
+      },
       nav: {
         appTitle: 'PIP-BOY 3000 MK IV',
         sector: 'Mapa',
+        combat: 'V.A.T.S.',
+        regions: 'Zonas do Ermo',
+        wealthTrack: 'Exibir Sucata & Manutenção',
+        radiationTrack: 'Exibir Radiação',
+      },
+      character: {
+        wealth: 'Sucata & Manutenção',
+      },
+      challenges: {
+        vows: 'Missões',
+      },
+      oracles: {
+        categories: {
+          space: 'Estradas & Ermo',
+          planet: 'Locais & Terreno',
+          settlement: 'Assentamentos & Comunidades',
+          starship: 'Caravanas, Patrulhas & Veículos',
+          creature: 'Inimigos, Criaturas & Robôs',
+          derelict: 'Ruínas & Complexos',
+          vault: 'Refúgios Vault-Tec & Bunkers',
+        },
+        fields: {
+          observedFromSpace: 'Vista no Horizonte',
+          planetsideFeature: 'Característica do Local',
+          planetsideFeatures: 'Características do Local',
+          planetsidePeril: 'Perigo Local',
+          planetsideOpportunity: 'Oportunidade Local',
+          authority: 'Liderança / Autoridade',
+          trouble: 'Problema Atual',
+          sighting: 'Evento dos Ermos',
+          sectorName: 'Nome do Mapa / Região',
+          stellarObject: 'Clima / Radiação',
+          class: 'Tipo / Veículo',
+          fleet: 'Facção / Escolta',
+        },
+      },
+      sector: {
+        sectorName: 'Nome da Região',
+        sectorHeader: 'Região: {name}',
+        sectorNotes: 'Notas da Região',
+        cellHeader: 'Hexágono: {label}',
+        cell: 'Hexágono',
+        cellName: 'Nome do Hexágono',
+        setCellStatus: 'Definir status do hexágono',
+        setCellStatusHint:
+          "Defina como 'local' para exibir marcador FO4, salvar anotações e habilitar a busca neste hexágono",
+        defaults: {
+          newCreature: 'Novo Inimigo / Criatura',
+          newVault: 'Refúgio Vault-Tec',
+        },
+      },
+      enums: {
+        region: {
+          Terminus: 'Zona Urbana / Ruínas Densas',
+          Outlands: 'Terras Baldias / Fronteira',
+          Expanse: 'Zona Irradiada / Desolação',
+        },
+        location: {
+          Planetside: 'Superfície / Murado',
+          Orbital: 'Elevado / Viaduto',
+          'Deep Space': 'Subterrâneo / Profundo',
+        },
+        derelictType: {
+          Starship: 'Veículo / Destroço',
+          Settlement: 'Complexo / Ruína',
+        },
       },
       settings: {
         radiationTrack: 'Trilha de Radiação / Contaminação',
@@ -90,9 +164,82 @@ export const wasteforgedMode: IModeDefinition = {
       },
     },
     'en-US': {
+      app: {
+        boot: {
+          booting: '*** PIP-OS(R) V7.1.0.8 ***',
+          assessing: 'COPYRIGHT 2075 ROBCO(R) — LOADER V1.1 EXEC 41.10',
+          loading: 'INITIALIZING GEIGER SENSORS & HOLOTAPES...',
+          welcome: 'SIGNAL LOCKED. WELCOME, {name}.',
+        },
+      },
       nav: {
         appTitle: 'PIP-BOY 3000 MK IV',
         sector: 'Map',
+        combat: 'V.A.T.S.',
+        regions: 'Wasteland Zones',
+        wealthTrack: 'Show Scrap & Upkeep',
+        radiationTrack: 'Show Radiation',
+      },
+      character: {
+        wealth: 'Scrap & Upkeep',
+      },
+      challenges: {
+        vows: 'Quests',
+      },
+      oracles: {
+        categories: {
+          space: 'Roads & Wasteland',
+          planet: 'Locations & Terrain',
+          settlement: 'Settlements & Communities',
+          starship: 'Caravans, Patrols & Vehicles',
+          creature: 'Enemies, Creatures & Robots',
+          derelict: 'Ruins & Complexes',
+          vault: 'Vault-Tec Vaults & Bunkers',
+        },
+        fields: {
+          observedFromSpace: 'Horizon View',
+          planetsideFeature: 'Location Feature',
+          planetsideFeatures: 'Location Features',
+          planetsidePeril: 'Local Peril',
+          planetsideOpportunity: 'Local Opportunity',
+          authority: 'Leadership / Authority',
+          trouble: 'Current Trouble',
+          sighting: 'Wasteland Event',
+          sectorName: 'Map / Region Name',
+          stellarObject: 'Weather / Radiation',
+          class: 'Type / Vehicle',
+          fleet: 'Faction / Escort',
+        },
+      },
+      sector: {
+        sectorName: 'Region name',
+        sectorHeader: 'Region: {name}',
+        sectorNotes: 'Region Notes',
+        cellHeader: 'Hex: {label}',
+        cell: 'Hex',
+        cellName: 'Hex Name',
+        setCellStatus: 'Set cell status',
+        setCellStatusHint: "Set to 'location' to display FO4 marker, save annotations and enable search for this cell",
+        defaults: {
+          newCreature: 'New Enemy / Creature',
+          newVault: 'Vault-Tec Vault',
+        },
+      },
+      enums: {
+        region: {
+          Terminus: 'Urban Ruins / Core',
+          Outlands: 'Wasteland / Frontier',
+          Expanse: 'Irradiated Expanse / Glowing Sea',
+        },
+        location: {
+          Planetside: 'Surface / Walled',
+          Orbital: 'Elevated / Overpass',
+          'Deep Space': 'Underground / Deep',
+        },
+        derelictType: {
+          Starship: 'Vehicle / Wreck',
+          Settlement: 'Complex / Ruin',
+        },
       },
       settings: {
         radiationTrack: 'Radiation / Contamination Track',

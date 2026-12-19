@@ -22,6 +22,16 @@ export function isCampaignMode(value: unknown): value is CampaignMode {
   return value === 'starforged' || value === 'wasteforged' || value === 'eberron';
 }
 
+let currentActiveMode: CampaignMode = 'starforged';
+
+export function getActiveMode(): CampaignMode {
+  return currentActiveMode;
+}
+
+export function setActiveMode(mode?: CampaignMode): void {
+  currentActiveMode = mode && isCampaignMode(mode) ? mode : 'starforged';
+}
+
 export function getModeDefinition(mode?: CampaignMode): IModeDefinition {
   if (mode && isCampaignMode(mode)) {
     return MODES[mode];

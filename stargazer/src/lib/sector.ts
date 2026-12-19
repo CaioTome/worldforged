@@ -6,6 +6,8 @@ import {
   EEnv,
   EPClass,
   ERegion,
+  ESectorOpts,
+  ESettPop,
   ESLocation,
   ICellAnnotation,
   ICreature,
@@ -23,13 +25,15 @@ import {
 
 import { translateKey } from 'src/i18n';
 import { getFo4MarkerUrl } from 'src/lib/fo4Icons';
+import * as oracle from 'src/lib/oracles';
+import { getActiveMode } from 'src/modes';
 import { rollSectorName } from './names';
 import { NewProgressTrack } from './tracks';
 
 export const NewStar = (): IStar => {
   return {
-    name: translateKey('sector.defaults.newStar'),
-    description: '',
+    name: oracle.star(),
+    description: oracle.roll('Starforged/Oracles/Space/Stellar_Object'),
   };
 };
 
@@ -79,6 +83,18 @@ export const NewCell = (id: string, name?: string): ISectorCell => {
     markerId: '',
     markerDiscovered: true,
     powerArmor: false,
+    factions: [],
+    notes: '',
+    stars: [],
+    planets: [],
+    settlements: [],
+    derelicts: [],
+    ships: [],
+    npcs: [],
+    creatures: [],
+    vaults: [],
+    sightings: [],
+    hooks: [],
   };
 };
 
@@ -109,6 +125,72 @@ export const hasCellContent = (c: ISectorCell): boolean => {
 };
 
 export const CellLabel = (c: ISectorCell, id: string): { label: string; type: string } => {
+  if (getActiveMode() !== 'wasteforged') {
+    let label = c.name ? c.name : '';
+    let type = '';
+    const v: { [index: string]: number } = {
+      [ESettPop.Few]: 1,
+      [ESettPop.Dozens]: 2,
+      [ESettPop.Hundreds]: 3,
+      [ESettPop.Thousands]: 4,
+      [ESettPop.TensOfThou]: 5,
+    };
+    Object.values(ESettPop).forEach((popKey) => {
+      const translated = translateKey(`enums.settPop.${popKey}`);
+      if (translated && v[popKey] !== undefined) {
+        v[translated] = v[popKey];
+        v[translated.toLowerCase()] = v[popKey];
+      }
+    });
+
+    if (c.sightings?.length) {
+      label = c.sightings[0].name;
+      type = ESectorOpts.Sightings;
+    }
+    if (c.npcs?.length) {
+      label = c.npcs[0].name;
+      type = ESectorOpts.NPCs;
+    }
+    if (c.creatures?.length) {
+      label = c.creatures[0].name;
+      type = ESectorOpts.Creatures;
+    }
+    if (c.vaults?.length) {
+      label = c.vaults[0].name;
+      type = ESectorOpts.Vaults;
+    }
+    if (c.derelicts?.length) {
+      label = c.derelicts[0].name;
+      type = ESectorOpts.Derelicts;
+    }
+    if (c.ships?.length) {
+      label = c.ships[0].name;
+      type = ESectorOpts.Ships;
+    }
+    if (c.planets?.length) {
+      label = c.planets[0].name;
+      type = ESectorOpts.Planets;
+    }
+    if (c.stars?.length) {
+      label = c.stars[0].name;
+      type = ESectorOpts.Stars;
+    }
+    if (c.settlements?.length) {
+      let largest = -1;
+      c.settlements.forEach((s) => {
+        const pop = (s.population || '').trim();
+        const weight = v[pop] ?? v[pop.toLowerCase()] ?? (pop ? 6 : 0);
+        if (weight > largest) {
+          largest = weight;
+          label = s.name;
+        }
+      });
+      type = ESectorOpts.Settlements;
+    }
+    if (c.name && c.name !== id) label = c.name;
+    return { label: label || id, type };
+  }
+
   const customName = c.name?.trim();
   if (customName && customName !== id) {
     return { label: customName, type: '' };

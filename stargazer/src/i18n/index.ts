@@ -4,7 +4,7 @@ import langEnUS from 'quasar/lang/en-US';
 import langPtBR from 'quasar/lang/pt-BR';
 import { AppLocale, CampaignMode } from 'src/components/models';
 import { getActiveLocale, setDataforgedLocale } from 'src/lib/dataforged';
-import { getModeDefinition } from 'src/modes';
+import { getModeDefinition, setActiveMode } from 'src/modes';
 import enUS, { MessageSchema } from './en-US';
 import ptBR from './pt-BR';
 
@@ -51,6 +51,7 @@ export const i18n = createI18n<[MessageSchema], AppLocale, false>({
 
 export function applyModeI18n(locale: AppLocale, mode: CampaignMode): void {
   activeMode = mode;
+  setActiveMode(mode);
   const base = JSON.parse(JSON.stringify(baseMessages[locale])) as Record<string, unknown>;
   const overrides = getModeDefinition(mode).i18nOverrides?.[locale];
   const merged = overrides ? deepMerge(base, overrides) : base;

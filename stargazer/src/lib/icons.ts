@@ -1,5 +1,46 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 import { FO4_UI_ICONS, getFo4MarkerUrl } from 'src/lib/fo4Icons';
+import { getActiveMode } from 'src/modes';
+
+const VALID_PLANET_TYPES = new Set([
+  'Desert',
+  'Furnace',
+  'Grave',
+  'Ice',
+  'Jovian',
+  'Jungle',
+  'Ocean',
+  'Rocky',
+  'Shattered',
+  'Tainted',
+  'Vital',
+]);
+
+const SF_SIGHTING_PATTERNS: ReadonlyArray<[RegExp, string]> = [
+  [/(debris|detrito|destro[cs]o)/, 'debris'],
+  [/(asteroid|asteroide)/, 'asteroid'],
+  [/(comet|cometa)/, 'comet'],
+  [/(meteor|meteoro)/, 'meteor'],
+  [/(nebula|nebulosa)/, 'nebula'],
+  [/(wave|onda)/, 'wave'],
+  [/(storm|tempestade)/, 'storm'],
+];
+
+const SF_STAR_PATTERNS: ReadonlyArray<[RegExp, string]> = [
+  [/(red|vermelh)/, 'red'],
+  [/(orange|laranja)/, 'orange'],
+  [/(yellow|amarel)/, 'yellow'],
+  [/(blue|azul)/, 'blue'],
+  [/(young|jovem)/, 'young'],
+  [/(white|branc)/, 'white'],
+  [/(corrupted|corrompid)/, 'corrupted'],
+  [/(neutron)/, 'neutron'],
+  [/(two|binary|duas|binari)/, 'two'],
+  [/(black|negr)/, 'black'],
+  [/(artificial)/, 'artificial'],
+  [/(unstable|instavel)/, 'unstable'],
+  [/(hypergiant|hipergigante)/, 'hypergiant'],
+];
 
 const normalizeForMatch = (value: string): string => {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -233,6 +274,9 @@ export const icon = {
   },
 
   player: (): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      return require('../assets/space/player-ship.svg') as string;
+    }
     return FO4_UI_ICONS['marker/player'];
   },
 
@@ -245,48 +289,86 @@ export const icon = {
   },
 
   sighting: (name: string): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      const key = matchFirst(name || '', SF_SIGHTING_PATTERNS);
+      return key
+        ? (require(`../assets/space/${key}.svg`) as string)
+        : (require('../assets/space/star.svg') as string);
+    }
     const key = matchFirst(name || '', SIGHTING_MARKER_PATTERNS) || 'radio-signal';
     return getFo4MarkerUrl(key, true) || FO4_UI_ICONS['marker/radio-signal'];
   },
 
   star: (type: string): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      const key = matchFirst(type || '', SF_STAR_PATTERNS);
+      return key
+        ? (require(`../assets/stars/${key}.png`) as string)
+        : (require('../assets/space/star-sattelites.svg') as string);
+    }
     const key = /(radio|tempestad|acida|rad|epicentro)/i.test(type || '') ? 'radiation' : 'monument';
     return getFo4MarkerUrl(key, true) || FO4_UI_ICONS['marker/radiation'];
   },
 
   stars: (): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      return require('../assets/space/stars.svg') as string;
+    }
     return FO4_UI_ICONS['marker/radiation'];
   },
 
   planet: (typeOrName: string): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      const safeType = VALID_PLANET_TYPES.has(typeOrName) ? typeOrName : 'Rocky';
+      return require(`../assets/planets/${safeType}-01.webp`) as string;
+    }
     const key = matchFirst(typeOrName || '', PLANET_MARKER_PATTERNS) || 'city-ruins';
     return getFo4MarkerUrl(key, true) || FO4_UI_ICONS['marker/settlement'];
   },
 
   settlement: (): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      return require('../assets/space/settlement.svg') as string;
+    }
     return FO4_UI_ICONS['marker/settlement'];
   },
 
   starship: (): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      return require('../assets/space/spaceship.svg') as string;
+    }
     return getFo4MarkerUrl('vehicle', true) || FO4_UI_ICONS['marker/bos'];
   },
 
   derelict: (): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      return require('../assets/space/derelict.svg') as string;
+    }
     return getFo4MarkerUrl('factory', true) || FO4_UI_ICONS['marker/bunker'];
   },
 
   vault: (): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      return require('../assets/space/vault.svg') as string;
+    }
     return FO4_UI_ICONS['marker/vault'];
   },
 
   creature: (form: string): string => {
     const key = matchFirst(form || '', CREATURE_PATTERNS);
-    return key
-      ? (require(`../assets/life/${key}.svg`) as string)
-      : (getFo4MarkerUrl('cave', true) || FO4_UI_ICONS['marker/radiation']);
+    if (key) {
+      return require(`../assets/life/${key}.svg`) as string;
+    }
+    if (getActiveMode() !== 'wasteforged') {
+      return require('../assets/life/floating-tentacles.svg') as string;
+    }
+    return getFo4MarkerUrl('cave', true) || FO4_UI_ICONS['marker/radiation'];
   },
 
   npc: (): string => {
+    if (getActiveMode() !== 'wasteforged') {
+      return require('../assets/life/character.svg') as string;
+    }
     return getFo4MarkerUrl('cabin', true) || FO4_UI_ICONS['marker/settlement'];
   },
 
