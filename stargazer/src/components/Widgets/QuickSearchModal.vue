@@ -108,6 +108,7 @@
 
 <script lang="ts">
 import { computed, defineComponent, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { AppLocale, isAppLocale } from 'src/components/models';
 import { getReferenceSections } from 'src/data/reference';
 import { currentStarforged } from 'src/lib/dataforged';
@@ -131,6 +132,7 @@ export default defineComponent({
     const config = useConfig();
     const campaign = useCampaign();
     const customOracles = useOracles();
+    const { t } = useI18n();
     const query = ref('');
     const rolledResults = ref<Record<string, string>>({});
 
@@ -184,7 +186,7 @@ export default defineComponent({
         if ((co.mode || 'starforged') !== activeMode) continue;
         if (out.length >= 20) break;
         if (co.Name.toLowerCase().includes(q)) {
-          out.push({ id: co.$id, name: co.Name, category: 'Personalizado', custom: true });
+          out.push({ id: co.$id, name: co.Name, category: t('oracles.categories.custom'), custom: true });
         }
       }
 

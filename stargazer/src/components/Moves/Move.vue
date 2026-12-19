@@ -110,42 +110,42 @@ export default defineComponent({
     margin: 0
     padding: 0
 
-.move-header
+:deep(.move-header)
   text-shadow: 1px 1px 1px #4C566A
 
-.session
+:deep(.session)
   background-color: $session
 
-.legacy
+:deep(.legacy)
   background-color: $legacy
 
-.adventure
+:deep(.adventure)
   background-color: $adventure
 
-.combat
+:deep(.combat)
   background-color: $combat
 
-.fate
+:deep(.fate)
   background-color: $fate
 
-.quest
+:deep(.quest)
   background-color: $quest
 
-.connection
+:deep(.connection)
   background-color: $connection
 
-.suffer
+:deep(.suffer)
   background-color: $suffer
 
-.exploration
+:deep(.exploration)
   background-color: $exploration
 
-.threshold
- background-color: $threshold
+:deep(.threshold)
+  background-color: $threshold
 
-.recover
- background-color: $recover
+:deep(.recover)
+  background-color: $recover
 
-.scene
+:deep(.scene)
   background-color: $scene
 </style>

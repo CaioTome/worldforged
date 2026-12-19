@@ -992,7 +992,7 @@ const enUS = {
     },
     wasteforged: {
       label: 'Wasteforged',
-      description: 'Post-apocalyptic Pip-Boy 3000 Mk IV interface with radiation, scrap, radio, and FO4 oracles.',
+      description: 'Post-apocalyptic Pip-Boy 3000 Mk IV interface with radio, tactical map, and Treasury Ledger.',
     },
     },
   atlas: {

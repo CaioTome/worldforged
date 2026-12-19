@@ -995,7 +995,7 @@ const ptBR: MessageSchema = {
     },
     wasteforged: {
       label: 'Wasteforged',
-      description: 'Interface pós-apocalíptica Pip-Boy 3000 Mk IV com radiação, sucata, rádio e oráculos FO4.',
+      description: 'Interface pós-apocalíptica Pip-Boy 3000 Mk IV com rádio, mapa tático e Livro-Razão do Tesouro.',
     },
     },
   atlas: {
