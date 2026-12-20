@@ -17,19 +17,6 @@
         </q-toolbar-title>
 
         <q-btn v-if="isSaving" icon="save" flat dense disable :color="isPipboyLayout ? 'primary' : 'white'" />
-        <q-btn-toggle
-          v-if="$q.screen.gt.xs"
-          v-model="currentLocale"
-          :options="localeOptions"
-          dense
-          flat
-          unelevated
-          no-caps
-          toggle-color="primary"
-          :color="isPipboyLayout ? 'primary' : 'grey-5'"
-          class="q-mr-xs"
-          data-testid="locale-switcher"
-        />
         <q-btn icon="search" flat dense :color="isPipboyLayout ? 'primary' : 'white'" @click="showQuickSearch = true">
           <q-tooltip>{{ $t('quickSearch.tooltip') }}</q-tooltip>
         </q-btn>
@@ -104,21 +91,6 @@
           <q-item v-if="config.data.journalTab" clickable v-ripple to="/journal" @click="leftDrawerOpen = false">
             <q-item-section avatar><q-icon name="mdi-notebook" /></q-item-section>
             <q-item-section>{{ $t('nav.journal') }}</q-item-section>
-          </q-item>
-          <q-item>
-            <q-item-section avatar><q-icon name="translate" /></q-item-section>
-            <q-item-section>
-              <q-btn-toggle
-                v-model="currentLocale"
-                :options="localeOptions"
-                dense
-                spread
-                unelevated
-                no-caps
-                toggle-color="primary"
-                data-testid="locale-switcher-mobile"
-              />
-            </q-item-section>
           </q-item>
           <q-item>
             <q-item-section avatar><q-icon name="delete" /></q-item-section>
@@ -306,6 +278,24 @@
         </q-expansion-item>
 
         <q-separator size="lg" />
+
+        <q-item>
+          <q-item-section avatar>
+            <q-icon name="translate" />
+          </q-item-section>
+          <q-item-section>
+            <q-btn-toggle
+              v-model="currentLocale"
+              :options="localeOptions"
+              dense
+              spread
+              unelevated
+              no-caps
+              toggle-color="primary"
+              data-testid="locale-switcher"
+            />
+          </q-item-section>
+        </q-item>
 
         <q-item>
           <q-item-section avatar>

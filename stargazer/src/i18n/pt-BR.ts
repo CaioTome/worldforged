@@ -997,7 +997,11 @@ const ptBR: MessageSchema = {
       label: 'Wasteforged',
       description: 'Interface pós-apocalíptica Pip-Boy 3000 Mk IV com rádio, mapa tático e Livro-Razão do Tesouro.',
     },
+    eberron: {
+      label: 'Eberron',
+      description: 'Fantasia pulp em Khorvaire com atlas interativo, marcadores universais e reputação de facções.',
     },
+  },
   atlas: {
     selectMap: 'Mapa Ativo',
     addMap: 'Adicionar Mapa',

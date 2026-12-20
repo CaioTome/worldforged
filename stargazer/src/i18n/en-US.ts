@@ -994,7 +994,11 @@ const enUS = {
       label: 'Wasteforged',
       description: 'Post-apocalyptic Pip-Boy 3000 Mk IV interface with radio, tactical map, and Treasury Ledger.',
     },
+    eberron: {
+      label: 'Eberron',
+      description: 'Pulp fantasy across Khorvaire with an interactive atlas map, universal pins, and faction reputation.',
     },
+  },
   atlas: {
     selectMap: 'Active Map',
     addMap: 'Add Map',
