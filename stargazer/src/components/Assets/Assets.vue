@@ -42,15 +42,14 @@
               outlined
               :label="$t('common.type')"
             />
-            <q-btn-toggle
+            <q-select
               v-model="selectedSource"
               :options="sourceOptions"
+              map-options
+              emit-value
               dense
-              spread
-              no-caps
-              size="sm"
-              toggle-color="primary"
-              toggle-text-color="dark"
+              outlined
+              :label="$t('assets.filters.sourceLabel')"
             />
           </div>
 
@@ -75,10 +74,22 @@
                 <q-item-label caption class="row items-center q-gutter-xs">
                   <span>{{ displayAssetType(a) }}</span>
                   <q-badge
-                    v-if="isSunderedIsles(a)"
+                    v-if="sourceOf(a) === 'si'"
                     outline
                     color="warning"
                     label="SI"
+                  />
+                  <q-badge
+                    v-else-if="sourceOf(a) === 'li'"
+                    outline
+                    color="accent"
+                    :label="$t('assets.filters.legacyIronShort')"
+                  />
+                  <q-badge
+                    v-else-if="sourceOf(a) === 'gatito'"
+                    outline
+                    color="positive"
+                    :label="$t('assets.filters.gatitoShort')"
                   />
                   <q-badge
                     v-else-if="a.dfId"
@@ -118,10 +129,22 @@
                 <div class="col-shrink text-h5 sf-header">{{ displayAssetType(ca) }}</div>
                 <div class="col-shrink sf-header text-h4">::{{ ca.title }}</div>
                 <q-badge
-                  v-if="isSunderedIsles(ca)"
+                  v-if="sourceOf(ca) === 'si'"
                   outline
                   color="warning"
                   :label="$t('assets.sunderedIslesTag')"
+                />
+                <q-badge
+                  v-else-if="sourceOf(ca) === 'li'"
+                  outline
+                  color="accent"
+                  :label="$t('assets.filters.legacyIron')"
+                />
+                <q-badge
+                  v-else-if="sourceOf(ca) === 'gatito'"
+                  outline
+                  color="positive"
+                  :label="$t('assets.filters.gatito')"
                 />
                 <q-badge
                   v-else-if="ca.dfId"
@@ -195,6 +218,7 @@ import {
   resolveAssetIcon,
 } from 'src/lib/assets';
 import { currentStarforged } from 'src/lib/dataforged';
+import { EXTRA_ASSETS } from 'src/data/extraAssets';
 import { translateKey } from 'src/i18n';
 
 import AssetEditor from './AssetEditor.vue';
@@ -265,9 +289,11 @@ export default defineComponent({
 
     const sourceOptions = computed(() => [
       { label: translateKey('assets.filters.all'), value: 'all' },
-      { label: 'SF', value: 'sf' },
-      { label: 'SI', value: 'si' },
-      { label: translateKey('assets.filters.customShort'), value: 'custom' },
+      { label: translateKey('assets.filters.starforged'), value: 'sf' },
+      { label: translateKey('assets.filters.sunderedIsles'), value: 'si' },
+      { label: translateKey('assets.filters.legacyIron'), value: 'li' },
+      { label: translateKey('assets.filters.gatito'), value: 'gatito' },
+      { label: translateKey('assets.filters.custom'), value: 'custom' },
     ]);
 
     const editorDefaultCategory = computed((): AssetCategoryKey => {
@@ -299,7 +325,7 @@ export default defineComponent({
       return translated === key ? asset.type : translated;
     };
 
-    const isSunderedIsles = (asset: ISGAsset): boolean => getAssetSource(asset) === 'si';
+    const sourceOf = (asset: ISGAsset) => getAssetSource(asset);
 
     const filter = ref('');
     const show = (asset: ISGAsset): boolean => {
@@ -335,6 +361,10 @@ export default defineComponent({
 
       customAssets.data.forEach((a) => {
         if (show(a)) out[a.id || a.title] = a;
+      });
+
+      EXTRA_ASSETS.forEach((a) => {
+        if (show(a)) out[a.dfId || a.title] = a;
       });
 
       currentStarforged.value['Asset Types'].forEach((t) => {
@@ -409,7 +439,7 @@ export default defineComponent({
       assetIcon,
       neutralIcon,
       displayAssetType,
-      isSunderedIsles,
+      sourceOf,
       selectedCategory,
       selectedSource,
       categoryOptions,

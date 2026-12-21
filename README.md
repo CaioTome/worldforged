@@ -1,10 +1,10 @@
 # Worldforged
 
-Aplicação web offline-first (**PWA**) multi-cenário para campanhas solo e cooperativas baseadas em ***Ironsworn: Starforged*** e ***Sundered Isles*** (Shawn Tomkin, CC BY 4.0).
+Aplicação web offline-first (**PWA**) multi-cenário para campanhas solo e cooperativas baseadas nos **56 movimentos universais de *Sundered Isles*** (*Ironsworn: Starforged* & *Sundered Isles*, Shawn Tomkin, CC BY 4.0).
 
-Em vez de manter um repositório separado para cada adaptação, o **Worldforged** unifica todos os cenários em **um único aplicativo**: ao criar uma campanha, você escolhe o **modo**; ao retomá-la, a interface, o tema visual, os oráculos, os ativos (*assets*) e os módulos de regras se adaptam automaticamente àquele cenário.
+Em vez de manter um repositório separado para cada adaptação, o **Worldforged** unifica todos os cenários em **um único aplicativo**: ao criar uma campanha, você escolhe o **modo**; ao retomá-la, a interface, o tema visual, os recursos e as trilhas se adaptam automaticamente àquele cenário.
 
-**URL prevista (GitHub Pages):** `https://caiotome.github.io/worldforged/`
+**URL (GitHub Pages):** `https://caiotome.github.io/worldforged/`
 
 ---
 
@@ -12,37 +12,40 @@ Em vez de manter um repositório separado para cada adaptação, o **Worldforged
 
 | Modo | Cenário / Base | Destaques |
 | :--- | :--- | :--- |
-| **Starforged** | *Ironsworn: Starforged* & *Sundered Isles* | Ficção científica / exploração espacial (e náutica), Verdades de Campanha, combate modernizado, mapa de setor com cards legíveis, suporte `pt-BR` e `en-US`. |
-| **Wasteforged (Pip-Boy)** | Pós-apocalíptico (*Fallout 4* sobre *Starforged/Sundered Isles*) | Interface Pip-Boy (5 abas + presets de facções), trilha de Contaminação/Radiação, Livro-Razão de Sucata, Reputação de Facções, mapa de anotações, oráculos de Fallout 4 e Rádio. |
-| **Eberron** | Fantasia noir / *magitech* (*Khorvaire* sobre *Starforged/Sundered Isles*) | Visual art-déco/noir, mapas ilustrados de RPG (Khorvaire e cidades) com marcador universal, Casas Marcadas e Reputação, Galifars & Dragonshards, oráculos de Sharn/Khorvaire/Xen'drik e ativos temáticos. |
+| **Starforged** | *Ironsworn: Starforged* & *Sundered Isles* | Ficção científica / exploração espacial (e náutica), 14 Verdades de Campanha, oráculos oficiais de Starforged, mapa de setor hexagonal, combate modernizado, suporte `pt-BR` e `en-US`. |
+| **Wasteforged** | Pós-apocalíptico (interface Pip-Boy) | Visual terminal Pip-Boy 3000 Mk IV estritamente isolado ao modo, mapa tático hexagonal, reputação de facções, trilha de radiação opcional (desligada por padrão), Livro-Razão do Tesouro e Rádio. |
+| **Eberron** | Fantasia noir / *magitech* | Atlas interativo de Khorvaire com marcadores SVG universais, reputação de facções, trilha de exposição ao Luto opcional (desligada por padrão) e Livro-Razão do Tesouro. |
 
 ---
 
-## Como funciona a arquitetura multi-modo
+## Ativos (*Assets*) Universais
 
-Cada campanha salva no IndexedDB (Dexie) carrega um campo `mode` (`'starforged' | 'wasteforged' | 'eberron'`). Ao abrir ou alternar de campanha, a engine aplica a definição do modo correspondente (`IModeDefinition`):
+O catálogo de ativos é compartilhado entre os 3 modos e pode ser filtrado por **Tipo** e **Coleção / Origem**:
 
-- **Tema & Tipografia:** paleta de cores (claro/escuro), fonte e efeitos visuais específicos do cenário.
-- **Vocabulário (i18n):** sobrescrita pontual de termos da UI (ex.: *Setor* vs. *Ermo* vs. *Região/Distrito*; *Nave* vs. *Assentamento* vs. *Aeronave Elemental*).
-- **Dados & Oráculos (lazy-loaded):** JSONs pesados e pacotes de ícones são carregados sob demanda (`import()`) para manter o carregamento inicial leve.
-- **Módulos opcionais:** abas e trilhas extras (como Verdades, Reputação de Facções, Contaminação/Luto, Livro-Razão de Recursos, Rádio/Ambiente) são habilitadas por feature flags do modo.
+- **Starforged (`SF`)** e **Sundered Isles (`SI`)**: 148 ativos oficiais via `dataforged`.
+- **Legacy Iron (`LI`)**: 37 ativos adicionais (10 Companheiros, 26 Caminhos, 1 Feito).
+- **Ativos do Gatito (`Gatito`)**: 3 ativos homebrew (`Químico`, `Armadura Motorizada`, `Dançarino da Lâmina`).
+- **Personalizados (`Pers.`)**: ativos criados localmente pelo jogador.
 
-### Estrutura planejada do repositório
+---
+
+## Estrutura do Repositório
 
 ```text
 worldforged/
-├── dataforged/                 # Base de regras, 148 assets (Starforged + Sundered Isles) e traduções pt-BR
-├── app/                        # Aplicação Quasar v2 + Vue 3 + TypeScript + Pinia + Dexie
+├── dataforged/          # Base de regras (Starforged + Sundered Isles) e traduções pt-BR
+├── stargazer/           # Aplicação Quasar v2 + Vue 3 + TypeScript + Pinia + Dexie
+│   ├── public/          # Favicons, ícones PWA e mapa de Khorvaire
 │   └── src/
-│       ├── core/               # Engine compartilhada (rolador, diário, trilhas, combate, hexmap, export/import)
-│       └── modes/
-│           ├── index.ts        # Registro de modos e contrato IModeDefinition
-│           ├── starforged/     # Tema, componentes espaciais de setor, Truths e i18n
-│           ├── wasteforged/    # Tema Pip-Boy, FO4Icons, oráculos/estruturas Fallout, Rádio
-│           └── eberron/        # Tema art-déco/noir, oráculos/estruturas Eberron, assets e ícones
-├── e2e/                        # Testes end-to-end (Playwright)
-├── backlog.md                  # Comparativo técnico e decisões de design por modo
-├── PLANO_IMPLEMENTACAO.md      # Guia passo a passo (Etapas 0 a 7) para execução da implementação
+│       ├── components/  # Ficha, Movimentos, Oráculos, Combate, Setor/Atlas e Ativos
+│       ├── data/        # Referência do Playkit e ativos extras (Legacy Iron / Gatito)
+│       ├── i18n/        # Traduções sincronizadas (pt-BR e en-US)
+│       ├── lib/         # Engine compartilhada (rolador, setores, temas, oráculos)
+│       ├── modes/       # Definições de modo (starforged, wasteforged, eberron)
+│       └── store/       # Pinia + persistência offline no IndexedDB (Dexie)
+├── e2e/                 # Testes end-to-end (Playwright)
+├── verify-pr.sh         # Validação de paridade, tradução, lint e TypeScript
+├── CONTRIBUTING.md      # Guia de contribuição
 └── README.md
 ```
 
@@ -59,12 +62,18 @@ worldforged/
 
 ---
 
-## Status do Projeto
+## Verificação Local
 
-Repositório em fase inicial de planejamento e unificação. Consulte o [backlog.md](./backlog.md) para ver:
-- o comparativo detalhado entre `pip-boy` e `stargazer-ptbr`;
-- o que será mantido, resgatado e generalizado na engine;
-- o plano de construção do modo **Eberron**.
+```bash
+./verify-pr.sh
+```
+
+Para gerar o build PWA em `stargazer/dist/pwa`:
+
+```bash
+cd stargazer
+npm run build:pwa
+```
 
 ---
 

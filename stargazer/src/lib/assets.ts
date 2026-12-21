@@ -3,6 +3,7 @@ import { IAsset } from 'dataforged';
 import { v4 as uuid } from 'uuid';
 import { translateKey } from 'src/i18n';
 import { getCurrentStarforged } from './dataforged';
+import { EXTRA_ASSETS } from 'src/data/extraAssets';
 import { icon } from './icons';
 import { mdToHtml } from './util';
 
@@ -15,7 +16,7 @@ export type AssetCategoryKey =
   | 'Deed'
   | 'Other';
 
-export type AssetSourceKey = 'all' | 'sf' | 'si' | 'custom';
+export type AssetSourceKey = 'all' | 'sf' | 'si' | 'li' | 'gatito' | 'custom';
 
 export const ASSET_CATEGORIES: readonly AssetCategoryKey[] = [
   'Command Vehicle',
@@ -58,6 +59,8 @@ export const getAssetCategory = (asset: ISGAsset): AssetCategoryKey => {
 export const getAssetSource = (asset: ISGAsset): Exclude<AssetSourceKey, 'all'> => {
   const src = (asset.sourceTitle || '').toLowerCase();
   if (src.includes('sundered isles')) return 'si';
+  if (src.includes('legacy iron')) return 'li';
+  if (src.includes('gatito')) return 'gatito';
   if (asset.dfId) return 'sf';
   return 'custom';
 };
@@ -208,6 +211,8 @@ export const convertDFAsset = (asset: IAsset): ISGAsset => {
 
 export const findOriginalDFAsset = (dfId?: string): ISGAsset | null => {
   if (!dfId) return null;
+  const extra = EXTRA_ASSETS.find((a) => a.dfId === dfId);
+  if (extra) return JSON.parse(JSON.stringify(extra)) as ISGAsset;
   const sf = getCurrentStarforged();
   for (const cat of sf['Asset Types']) {
     const found = cat.Assets.find((a) => a.$id === dfId);
