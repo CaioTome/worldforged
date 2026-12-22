@@ -13,9 +13,11 @@ import {
 import { getCurrentStarforged, starforgedEN } from 'src/lib/dataforged';
 import { translateKey } from 'src/i18n';
 import { mdToText } from './util';
-import { ICustomOracle } from 'src/components/models';
+import { ICustomOracle, CampaignMode } from 'src/components/models';
 import { uid } from 'quasar';
 import { useOracles } from 'src/store/oracles';
+import { useCampaign } from 'src/store/campaign';
+import { getModeOracleBundle, IExtraOracleRow } from 'src/data/modeOracles';
 
 export interface IRollDetailed {
   result: string;
@@ -100,13 +102,65 @@ const findEn = (id: string): ICustomOracle | IOracleBase | string[] | false => {
   return findInDataset(starforgedEN, id);
 };
 
-const tableIn = (ds: Starforged, id: string): IRow[] | string[] | false => {
+const patchedTableCache = new Map<string, IExtraOracleRow[]>();
+
+const getActiveModeSafe = (explicit?: CampaignMode): CampaignMode => {
+  if (explicit) return explicit;
+  try {
+    return useCampaign().data.mode || 'starforged';
+  } catch {
+    return 'starforged';
+  }
+};
+
+const tableIn = (ds: Starforged, id: string, mode?: CampaignMode): IRow[] | string[] | false => {
+  const activeMode = getActiveModeSafe(mode);
+  const bundle = getModeOracleBundle(activeMode);
+
+  if (bundle) {
+    const extra = bundle.extraTables[id];
+    if (extra) return extra.Table;
+
+    const replaced = bundle.replaceTables[id];
+    if (replaced) return replaced;
+  }
+
   const o = findInDataset(ds, id);
   if (!o) return false;
 
   if (Array.isArray(o)) return o;
 
-  return o.Table ? o.Table : false;
+  if (!o.Table) return false;
+
+  if (bundle) {
+    const patches = bundle.rowPatches[id];
+    if (patches && patches.length > 0) {
+      const cacheKey = `${activeMode}:${ds === starforgedEN ? 'en' : 'active'}:${id}`;
+      const cached = patchedTableCache.get(cacheKey);
+      if (cached) return cached;
+
+      const patched: IExtraOracleRow[] = o.Table.map((r) => ({ ...r }));
+      for (const p of patches) {
+        let idx = -1;
+        if (p.index !== undefined && p.index >= 0 && p.index < patched.length) {
+          idx = p.index;
+        } else if (p.floor !== undefined) {
+          idx = patched.findIndex((r) => r.Floor === p.floor && (p.ceiling === undefined || r.Ceiling === p.ceiling));
+        }
+        if (idx !== -1) {
+          patched[idx] = {
+            ...patched[idx],
+            Result: p.result,
+            ...(p.canonicalResult ? { CanonicalResult: p.canonicalResult } : {}),
+          };
+        }
+      }
+      patchedTableCache.set(cacheKey, patched);
+      return patched;
+    }
+  }
+
+  return o.Table;
 };
 
 const extractLinkTarget = (raw: string): string => {
@@ -146,12 +200,12 @@ export const rollDetailed = (id: string, num?: number): IRollDetailed => {
     };
   }
 
-  const activeRows = activeTable as IRow[];
-  const enRows = (enTable && Array.isArray(enTable) ? enTable : activeTable) as IRow[];
+  const activeRows = activeTable as IExtraOracleRow[];
+  const enRows = (enTable && Array.isArray(enTable) ? enTable : activeTable) as IExtraOracleRow[];
 
   const n = num !== undefined ? num : d(100);
-  const activeRow = matchRowByRoll(activeRows, n);
-  const enRow = matchRowByRoll(enRows, n) ?? activeRow;
+  const activeRow = matchRowByRoll(activeRows, n) as IExtraOracleRow | undefined;
+  const enRow = (matchRowByRoll(enRows, n) as IExtraOracleRow | undefined) ?? activeRow;
 
   if (!activeRow) {
     return {
@@ -164,13 +218,17 @@ export const rollDetailed = (id: string, num?: number): IRollDetailed => {
   }
 
   const rawResult = activeRow.Result;
-  const rawCanonical = enRow ? enRow.Result : activeRow.Result;
+  const rawCanonical = activeRow.CanonicalResult || (enRow ? enRow.Result : activeRow.Result);
   const linkTarget = extractLinkTarget(rawCanonical) || extractLinkTarget(rawResult);
 
   const out = mdToText(rawResult);
   const canonOut = mdToText(rawCanonical);
 
-  if (/Action \+ Theme/i.test(canonOut) || linkTarget === 'Starforged/Oracles/Core/Action') {
+  if (
+    /Action \+ Theme/i.test(canonOut) ||
+    /Ação \+ Tema/i.test(out) ||
+    linkTarget === 'Starforged/Oracles/Core/Action'
+  ) {
     const a = rollDetailed('Starforged/Oracles/Core/Action');
     const th = rollDetailed('Starforged/Oracles/Core/Theme');
     return {
@@ -182,7 +240,11 @@ export const rollDetailed = (id: string, num?: number): IRollDetailed => {
     };
   }
 
-  if (/Descriptor \+ Focus/i.test(canonOut) || linkTarget === 'Starforged/Oracles/Core/Descriptor') {
+  if (
+    /Descriptor \+ Focus/i.test(canonOut) ||
+    /Descritor \+ Foco/i.test(out) ||
+    linkTarget === 'Starforged/Oracles/Core/Descriptor'
+  ) {
     const desc = rollDetailed('Starforged/Oracles/Core/Descriptor');
     const foc = rollDetailed('Starforged/Oracles/Core/Focus');
     return {
@@ -194,7 +256,7 @@ export const rollDetailed = (id: string, num?: number): IRollDetailed => {
     };
   }
 
-  if (/roll twice/i.test(canonOut)) {
+  if (/roll twice/i.test(canonOut) || /role duas vezes/i.test(out)) {
     const r1 = rollDetailed(id);
     const r2 = rollDetailed(id);
     return {
@@ -206,7 +268,7 @@ export const rollDetailed = (id: string, num?: number): IRollDetailed => {
     };
   }
 
-  if (/roll three/i.test(canonOut)) {
+  if (/roll three/i.test(canonOut) || /role três vezes/i.test(out)) {
     const r1 = rollDetailed(id);
     const r2 = rollDetailed(id);
     const r3 = rollDetailed(id);
@@ -246,6 +308,11 @@ export const rollLinkTail = (id: string, num?: number): string => {
 };
 
 export const name = (id: string): string => {
+  const bundle = getModeOracleBundle(getActiveModeSafe());
+  const extraName = bundle?.extraTables[id]?.Name;
+  if (extraName) {
+    return extraName;
+  }
   const o = find(id);
   if (o && !Array.isArray(o) && 'Name' in o && o.Name) {
     return o.Name;

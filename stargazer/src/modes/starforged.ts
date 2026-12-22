@@ -8,6 +8,20 @@ export const starforgedMode: IModeDefinition = {
   icon: 'mdi-rocket-launch',
   navLayout: 'classic',
   mapType: 'starforged-hex',
+  oraclePanels: [
+    'core',
+    'space',
+    'planet',
+    'settlement',
+    'starship',
+    'character',
+    'creature',
+    'derelict',
+    'vault',
+    'faction',
+    'locationTheme',
+    'misc',
+  ],
   defaultThemePreset: 'nord',
   themePresets: {
     nord: {

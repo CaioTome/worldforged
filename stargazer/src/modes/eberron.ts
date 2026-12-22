@@ -8,6 +8,23 @@ export const eberronMode: IModeDefinition = {
   icon: 'mdi-compass-rose',
   navLayout: 'classic',
   mapType: 'image-atlas',
+  oraclePanels: [
+    'core',
+    'eberronWorld',
+    'eberronIntrigue',
+    'space',
+    'eberronBiome',
+    'eberronPlane',
+    'settlement',
+    'starship',
+    'character',
+    'creature',
+    'derelict',
+    'vault',
+    'faction',
+    'locationTheme',
+    'misc',
+  ],
   defaultThemePreset: 'sharnBrass',
   themePresets: {
     sharnBrass: {
@@ -55,15 +72,38 @@ export const eberronMode: IModeDefinition = {
   i18nOverrides: {
     'pt-BR': {
       nav: {
-        appTitle: 'WORLDFORGED | EBERRON',
+        appTitle: 'A CRÔNICA DE KORRANBERG',
         sector: 'Atlas',
+        journal: 'Jornal',
+        exportJournal: 'Exportar Jornal',
+        exportJournalTip: 'Exportar Jornal como HTML',
+        useJournalTab: 'Usar Aba de Jornal',
+        scrollToJournal: 'Rolar para Jornal',
+        subTabs: {
+          journal: 'JORNAL',
+        },
+      },
+      campaign: {
+        defaults: {
+          newJournal: 'Nova edição do Jornal',
+        },
+      },
+      journal: {
+        header: 'A CRÔNICA DE KORRANBERG',
+        searchPlaceholder: 'Buscar por manchete ou matéria',
+        addEntryTip: 'Publicar nova matéria / edição',
+        sortConfirmMsg: 'Isso reordenará as matérias do seu jornal e não poderá ser desfeito. Tem certeza?',
+        deleteEntryTip: 'Excluir esta matéria',
+      },
+      combat: {
+        logToJournal: 'Registrar no Jornal',
       },
       settings: {
-        radiationTrack: 'Trilha de Exposição ao Luto',
+        radiationTrack: 'Trilha de Exposição a Velória',
         wealthTrack: 'Livro-Razão (Galifars & Dragonshards)',
       },
       contamination: {
-        title: 'Exposição ao Luto (Mournland)',
+        title: 'Exposição a Velória',
         subtitle: 'Névoa arcana e corrupção aberrante',
       },
       scrap: {
@@ -71,24 +111,107 @@ export const eberronMode: IModeDefinition = {
         unit: 'Galifars',
         empty: 'Nenhum recurso registrado (Galifars, Eberron, Khyber ou Siberys).',
       },
+      oracles: {
+        categories: {
+          space: 'Viagens em Khorvaire & Céus',
+          starship: 'Embarcações & Transportes',
+          derelict: 'Ruínas da Última Guerra',
+          vault: 'Ruínas Antigas & Santuários',
+        },
+        fields: {
+          sectorName: 'Nome da Região / Distrito',
+          stellarObject: 'Marco Geográfico / Planar',
+          class: 'Tipo de Embarcação / Transporte',
+          fleet: 'Formação / Frota',
+        },
+      },
+      enums: {
+        region: {
+          Terminus: 'Cinco Nações (Núcleo)',
+          Outlands: 'Fronteiras & Nações Jovens',
+          Expanse: 'Velória & Xen\'drik',
+        },
+        location: {
+          Planetside: 'Cidade / Superfície',
+          Orbital: 'Estação / Porto Aéreo / Torre',
+          'Deep Space': 'Fronteira / Velória / Khyber',
+        },
+        derelictType: {
+          Starship: 'Navio Aéreo / Trem-Relâmpago',
+          Settlement: 'Fortaleza / Forno / Torre',
+        },
+      },
     },
     'en-US': {
       nav: {
-        appTitle: 'WORLDFORGED | EBERRON',
+        appTitle: 'THE KORRANBERG CHRONICLE',
         sector: 'Atlas',
+        journal: 'Chronicle',
+        exportJournal: 'Export Chronicle',
+        exportJournalTip: 'Export Chronicle as HTML',
+        useJournalTab: 'Use Chronicle Tab',
+        scrollToJournal: 'Scroll to Chronicle',
+        subTabs: {
+          journal: 'CHRONICLE',
+        },
+      },
+      campaign: {
+        defaults: {
+          newJournal: 'New Chronicle Edition',
+        },
+      },
+      journal: {
+        header: 'THE KORRANBERG CHRONICLE',
+        searchPlaceholder: 'Search headlines or dispatches',
+        addEntryTip: 'Publish new dispatch / edition',
+        sortConfirmMsg: 'This will re-order your chronicle dispatches and cannot be undone. Are you sure?',
+        deleteEntryTip: 'Delete this dispatch',
+      },
+      combat: {
+        logToJournal: 'Log to Chronicle',
       },
       settings: {
-        radiationTrack: 'Mournland Exposure Track',
+        radiationTrack: 'Velória Exposure Track',
         wealthTrack: 'Ledger (Galifars & Dragonshards)',
       },
       contamination: {
-        title: 'Mournland Exposure',
+        title: 'Velória Exposure',
         subtitle: 'Arcane mist and aberrant corruption',
       },
       scrap: {
         title: 'Galifars & Dragonshards',
         unit: 'Galifars',
         empty: 'No resources recorded (Galifars, Eberron, Khyber, or Siberys).',
+      },
+      oracles: {
+        categories: {
+          space: 'Khorvaire & Sky Travel',
+          starship: 'Vessels & Elemental Transport',
+          derelict: 'Last War Ruins',
+          vault: 'Ancient Ruins & Sanctums',
+        },
+        fields: {
+          sectorName: 'Region / District Name',
+          stellarObject: 'Landmark / Planar Feature',
+          class: 'Vessel / Transport Type',
+          fleet: 'Formation / Fleet',
+        },
+      },
+      enums: {
+        region: {
+          Terminus: 'Five Nations (Core)',
+          Outlands: 'Frontier & Young Nations',
+          Expanse: 'Velória & Xen\'drik',
+        },
+        location: {
+          Planetside: 'City / Surface',
+          Orbital: 'Station / Airship Port / Tower',
+          'Deep Space': 'Frontier / Velória / Khyber',
+        },
+        derelictType: {
+          Starship: 'Airship / Lightning Rail',
+          Settlement: 'Fortress / Forge / Tower',
+        },
       },
     },
   },

@@ -1,5 +1,6 @@
 <template>
   <div class="card-bg q-pa-xs">
+    <o-input v-if="isEberron" :label="$t('oracles.fields.creatureType')" v-model="creatureType" @roll="roll.CreatureType" />
     <div class="row items-center">
       <q-select
         class="col-grow"
@@ -18,6 +19,7 @@
     <o-input :label="$t('oracles.fields.firstLook')" v-model="data.firstLook" @roll="roll.First" reroll />
     <o-input :label="$t('oracles.fields.encounteredBehaviour')" v-model="data.behaviour" @roll="roll.Behave" />
     <o-input :label="$t('oracles.fields.revealedAspect')" v-model="data.aspect" @roll="roll.Aspect" reroll />
+    <o-input v-if="isEberron" :label="$t('oracles.fields.veloriaMutation')" v-model="mutation" @roll="roll.Mutation" reroll />
 
     <o-btns save @save="btns.Save" clear @clear="btns.Clear" initial @initial="btns.Initial" />
   </div>
@@ -41,10 +43,21 @@ export default defineComponent({
   components: { OInput, OBtns },
   name: 'OCreature',
   setup() {
+    const campaign = useCampaign();
+    const isEberron = computed(() => campaign.data.mode === 'eberron');
     const data = ref(NewCreature());
+    const creatureType = ref('');
+    const mutation = ref('');
     const envOpts = computed(() => enumOptions(Object.values(EEnv), 'enums.env'));
 
     const roll = {
+      CreatureType: () => {
+        creatureType.value = oracle.roll('Eberron/Oracles/Creatures/Creature_Type');
+      },
+      Mutation: () => {
+        const m = oracle.roll('Eberron/Oracles/Veloria/Mutations');
+        mutation.value ? (mutation.value += ', ' + m) : (mutation.value = m);
+      },
       Env: () => {
         data.value.environment = oracle.rollEn('Starforged/Oracles/Creatures/Environment') as EEnv;
       },
@@ -79,9 +92,12 @@ export default defineComponent({
       Clear: () => {
         const env = data.value.environment;
         data.value = NewCreature(env);
+        creatureType.value = '';
+        mutation.value = '';
       },
       Initial: () => {
         btns.Clear();
+        if (isEberron.value) roll.CreatureType();
         roll.Scale();
         roll.Form();
         roll.First();
@@ -89,7 +105,12 @@ export default defineComponent({
         roll.Aspect();
       },
       Save: (args: { sector: number; cell: string | number }) => {
-        const storeCopy = JSON.parse(JSON.stringify(data.value)) as ICreature;
+        const storeCopy = JSON.parse(JSON.stringify(data.value)) as ICreature & {
+          creatureType?: string;
+          mutation?: string;
+        };
+        if (isEberron.value && creatureType.value) storeCopy.creatureType = creatureType.value;
+        if (isEberron.value && mutation.value) storeCopy.mutation = mutation.value;
         const c = useCampaign();
         c.addAnnotation(
           args.sector,
@@ -100,6 +121,9 @@ export default defineComponent({
     };
     return {
       data,
+      creatureType,
+      mutation,
+      isEberron,
       EEnv,
       envOpts,
 

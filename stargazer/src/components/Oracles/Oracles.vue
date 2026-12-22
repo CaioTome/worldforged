@@ -1,114 +1,17 @@
 <template>
   <div class="content-start items-start">
-    <template v-if="activeMode.id === 'starforged'">
-      <q-expansion-item
-        class="overflow-hidden oracles q-mb-sm"
-        header-class="text-h6"
-        :label="$t('oracles.categories.core')"
-      >
-        <o-core />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="overflow-hidden oracles q-mb-sm"
-        header-class="text-h6"
-        :label="$t('oracles.categories.space')"
-      >
-        <o-space />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="overflow-hidden oracles q-mb-sm"
-        header-class="text-h6"
-        :label="$t('oracles.categories.planet')"
-      >
-        <o-planet />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="shadow-1 overflow-hidden oracles q-mb-sm"
-        style="border-radius: 4px"
-        header-class="text-h6"
-        :label="$t('oracles.categories.settlement')"
-      >
-        <o-settlement />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="shadow-1 overflow-hidden oracles q-mb-sm"
-        style="border-radius: 4px"
-        header-class="text-h6"
-        :label="$t('oracles.categories.starship')"
-      >
-        <o-starship />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="shadow-1 overflow-hidden oracles q-mb-sm"
-        style="border-radius: 4px"
-        header-class="text-h6"
-        :label="$t('oracles.categories.character')"
-      >
-        <o-NPC />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="shadow-1 overflow-hidden oracles q-mb-sm"
-        style="border-radius: 4px"
-        header-class="text-h6"
-        :label="$t('oracles.categories.creature')"
-      >
-        <o-creature />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="shadow-1 overflow-hidden oracles q-mb-sm"
-        style="border-radius: 4px"
-        header-class="text-h6"
-        :label="$t('oracles.categories.derelict')"
-      >
-        <o-derelict />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="shadow-1 overflow-hidden oracles q-mb-sm"
-        style="border-radius: 4px"
-        header-class="text-h6"
-        :label="$t('oracles.categories.vault')"
-      >
-        <o-vault />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="shadow-1 overflow-hidden oracles q-mb-sm"
-        style="border-radius: 4px"
-        header-class="text-h6"
-        :label="$t('oracles.categories.faction')"
-      >
-        <o-faction />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="shadow-1 overflow-hidden oracles q-mb-sm"
-        style="border-radius: 4px"
-        header-class="text-h6"
-        :label="$t('oracles.categories.locationTheme')"
-      >
-        <o-location-theme />
-      </q-expansion-item>
-
-      <q-expansion-item
-        class="shadow-1 overflow-hidden oracles q-mb-sm"
-        style="border-radius: 4px"
-        header-class="text-h6"
-        :label="$t('oracles.categories.misc')"
-      >
-        <o-misc />
-      </q-expansion-item>
-    </template>
+    <q-expansion-item
+      v-for="panel in activeMode.oraclePanels"
+      :key="panel"
+      class="shadow-1 overflow-hidden oracles q-mb-sm"
+      style="border-radius: 4px"
+      header-class="text-h6"
+      :label="$t(`oracles.categories.${panel}`)"
+    >
+      <component :is="panelComponents[panel]" />
+    </q-expansion-item>
 
     <q-expansion-item
-      :default-opened="activeMode.id !== 'starforged'"
       class="shadow-1 overflow-hidden oracles q-mb-sm"
       style="border-radius: 4px"
       header-class="text-h6"
@@ -124,13 +27,14 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref } from 'vue';
+import { Component, computed, defineComponent, ref } from 'vue';
 
 import { ICustomOracle } from '../models';
 
 import { useCampaign } from 'src/store/campaign';
 import { useOracles } from 'src/store/oracles';
 import { getModeDefinition } from 'src/modes';
+import { OraclePanelKey } from 'src/modes/types';
 
 import { NewCustomOracle } from 'src/lib/oracles';
 import { translateKey } from 'src/i18n';
@@ -138,6 +42,11 @@ import { deepCopy } from 'src/lib/util';
 
 import OSpace from './OSpace.vue';
 import OPlanet from './OPlanet.vue';
+import OWastelandBiome from './OWastelandBiome.vue';
+import OEberronWorld from './OEberronWorld.vue';
+import OEberronIntrigue from './OEberronIntrigue.vue';
+import OEberronBiome from './OEberronBiome.vue';
+import OEberronPlane from './OEberronPlane.vue';
 import OSettlement from './OSettlement.vue';
 import OStarship from './OStarship.vue';
 import ODerelict from './ODerelict.vue';
@@ -151,6 +60,26 @@ import OMisc from './OMisc.vue';
 import OCustom from './OCustom.vue';
 import OEditor from './OEditor.vue';
 
+const PANEL_COMPONENTS: Record<OraclePanelKey, Component> = {
+  core: OCore,
+  space: OSpace,
+  planet: OPlanet,
+  wastelandBiome: OWastelandBiome,
+  eberronWorld: OEberronWorld,
+  eberronIntrigue: OEberronIntrigue,
+  eberronBiome: OEberronBiome,
+  eberronPlane: OEberronPlane,
+  settlement: OSettlement,
+  starship: OStarship,
+  character: ONPC,
+  creature: OCreature,
+  derelict: ODerelict,
+  vault: OVault,
+  faction: OFaction,
+  locationTheme: OLocationTheme,
+  misc: OMisc,
+};
+
 export default defineComponent({
   name: 'Oracles',
   components: {
@@ -158,6 +87,11 @@ export default defineComponent({
     OSpace,
     OCreature,
     OPlanet,
+    OWastelandBiome,
+    OEberronWorld,
+    OEberronIntrigue,
+    OEberronBiome,
+    OEberronPlane,
     OSettlement,
     OStarship,
     ODerelict,
@@ -189,6 +123,7 @@ export default defineComponent({
 
     return {
       activeMode,
+      panelComponents: PANEL_COMPONENTS,
       showEditor,
       editorData,
       addOracle,
@@ -197,13 +132,3 @@ export default defineComponent({
   },
 });
 </script>
-
-<style lang="sass">
-.oracles
-  background: var(--sf-card-bg)
-  border: 1px solid rgba(128, 128, 128, 0.22)
-
-[data-mode='wasteforged'] .oracles
-  background: var(--pip-bg-surface)
-  border: 1px solid var(--pip-border)
-</style>

@@ -1,6 +1,16 @@
 <template>
+  <!-- Broadsheet Newspaper Masthead (Eberron mode only) -->
+  <div v-if="isEberron" class="eb-masthead q-mx-md q-mt-sm q-mb-xs">
+    <div class="eb-masthead__title">{{ $t('journal.header') }}</div>
+    <div class="eb-masthead__dateline">
+      <span>SHARN • KHORVAIRE</span>
+      <span>✦ 998 YK ✦</span>
+      <span>{{ $t('journal.eberronEdition') }}</span>
+    </div>
+  </div>
+
   <div class="row full-width items-center q-pl-md q-pr-sm q-mt-sm">
-    <span class="col-shrink text-h4 q-pr-sm sf-header">{{ $t('journal.header') }}</span>
+    <span v-if="!isEberron" class="col-shrink text-h4 q-pr-sm sf-header">{{ $t('journal.header') }}</span>
     <q-input
       v-model="filter"
       class="col-grow q-mb-sm"
@@ -138,6 +148,7 @@ export default defineComponent({
     const { t } = useI18n();
     const campaign = useCampaign();
     const config = useConfig();
+    const isEberron = computed(() => campaign.data.mode === 'eberron');
 
     const addJournal = () => campaign.data.journal.unshift(NewJournal());
     const removeJournal = (index: number) => {
@@ -224,6 +235,7 @@ export default defineComponent({
       pinnedOnly,
       config,
       campaign,
+      isEberron,
     };
   },
 });

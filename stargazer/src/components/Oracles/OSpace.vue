@@ -19,6 +19,8 @@
 
     <o-input :label="$t('oracles.fields.opportunity')" v-model="data.opportunity" @roll="roll.Opp" />
 
+    <o-input v-if="isEberron" :label="$t('oracles.fields.mysteriousPassenger')" v-model="data.passenger" @roll="roll.Passenger" />
+
     <o-btns clear @clear="btns.Clear" />
   </div>
 </template>
@@ -28,6 +30,7 @@ import { computed, defineComponent, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import { ERegion } from '../models';
+import { useCampaign } from 'src/store/campaign';
 
 import * as oracle from 'src/lib/oracles';
 import { rollSectorName } from 'src/lib/names';
@@ -40,12 +43,15 @@ export default defineComponent({
   components: { OInput, OBtns },
   name: 'OSpace',
   setup() {
+    const campaign = useCampaign();
+    const isEberron = computed(() => campaign.data.mode === 'eberron');
     const data = ref({
       sighting: '',
       obj: '',
       sectorName: '',
       peril: '',
       opportunity: '',
+      passenger: '',
     });
 
     const regionSelect = ref<string>(ERegion.Terminus);
@@ -68,6 +74,9 @@ export default defineComponent({
       Opp: () => {
         data.value.opportunity = oracle.roll('Starforged/Oracles/Space/Opportunity');
       },
+      Passenger: () => {
+        data.value.passenger = oracle.roll('Eberron/Oracles/Travel/Mysterious_Passengers');
+      },
     };
 
     const btns = {
@@ -78,12 +87,14 @@ export default defineComponent({
           sectorName: '',
           peril: '',
           opportunity: '',
+          passenger: '',
         };
       },
     };
 
     return {
       data,
+      isEberron,
       regionSelect,
       regionOpts,
       ERegion,

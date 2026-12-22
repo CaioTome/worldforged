@@ -13,7 +13,7 @@ Em vez de manter um repositório separado para cada adaptação, o **Worldforged
 | Modo | Cenário / Base | Destaques |
 | :--- | :--- | :--- |
 | **Starforged** | *Ironsworn: Starforged* & *Sundered Isles* | Ficção científica / exploração espacial (e náutica), 14 Verdades de Campanha, oráculos oficiais de Starforged, mapa de setor hexagonal, combate modernizado, suporte `pt-BR` e `en-US`. |
-| **Wasteforged** | Pós-apocalíptico (interface Pip-Boy) | Visual terminal Pip-Boy 3000 Mk IV estritamente isolado ao modo, mapa tático hexagonal, reputação de facções, trilha de radiação opcional (desligada por padrão), Livro-Razão do Tesouro e Rádio. |
+| **Fallout** | Pós-apocalíptico (interface Pip-Boy, id interno `wasteforged`) | Visual terminal Pip-Boy 3000 Mk IV estritamente isolado ao modo, mapa tático hexagonal, reputação de facções, trilha de radiação opcional (desligada por padrão), Livro-Razão do Tesouro e Rádio. |
 | **Eberron** | Fantasia noir / *magitech* | Atlas interativo de Khorvaire com marcadores SVG universais, reputação de facções, trilha de exposição ao Luto opcional (desligada por padrão) e Livro-Razão do Tesouro. |
 
 ---

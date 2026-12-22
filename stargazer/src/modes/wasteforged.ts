@@ -8,6 +8,19 @@ export const wasteforgedMode: IModeDefinition = {
   icon: 'mdi-radioactive',
   navLayout: 'pipboy',
   mapType: 'annotation-hex',
+  oraclePanels: [
+    'core',
+    'space',
+    'wastelandBiome',
+    'settlement',
+    'starship',
+    'character',
+    'creature',
+    'derelict',
+    'faction',
+    'locationTheme',
+    'misc',
+  ],
   defaultThemePreset: 'pipBoyGreen',
   themePresets: {
     pipBoyGreen: {
@@ -135,6 +148,20 @@ export const wasteforgedMode: IModeDefinition = {
         radiationTrack: 'Trilha de Radiação / Contaminação',
         wealthTrack: 'Livro-Razão de Sucata',
       },
+      oracles: {
+        categories: {
+          space: 'Viagens no Ermo',
+          wastelandBiome: 'Zonas & Biomas do Ermo',
+          starship: 'Caravanas, Veículos & Embarcações',
+          derelict: 'Ruínas & Bunkers',
+        },
+        fields: {
+          sectorName: 'Nome da Região',
+          stellarObject: 'Marco / Fenômeno do Ermo',
+          class: 'Tipo de Veículo / Caravana',
+          fleet: 'Formação / Comboio',
+        },
+      },
     },
     'en-US': {
       app: {
@@ -192,6 +219,20 @@ export const wasteforgedMode: IModeDefinition = {
       settings: {
         radiationTrack: 'Radiation / Contamination Track',
         wealthTrack: 'Scrap Ledger',
+      },
+      oracles: {
+        categories: {
+          space: 'Wasteland Travel',
+          wastelandBiome: 'Wasteland Zones & Biomes',
+          starship: 'Caravans, Vehicles & Vessels',
+          derelict: 'Ruins & Bunkers',
+        },
+        fields: {
+          sectorName: 'Region Name',
+          stellarObject: 'Wasteland Landmark',
+          class: 'Vehicle / Caravan Type',
+          fleet: 'Formation / Convoy',
+        },
       },
     },
   },

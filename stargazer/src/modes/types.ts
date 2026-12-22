@@ -3,14 +3,33 @@ import { CampaignMode, IThemeConfig } from 'src/components/models';
 export type ModeNavLayout = 'classic' | 'pipboy';
 export type ModeMapType = 'starforged-hex' | 'annotation-hex' | 'image-atlas';
 
+export type OraclePanelKey =
+  | 'core'
+  | 'space'
+  | 'planet'
+  | 'wastelandBiome'
+  | 'eberronWorld'
+  | 'eberronIntrigue'
+  | 'eberronBiome'
+  | 'eberronPlane'
+  | 'settlement'
+  | 'starship'
+  | 'character'
+  | 'creature'
+  | 'derelict'
+  | 'vault'
+  | 'faction'
+  | 'locationTheme'
+  | 'misc';
+
 export interface IModeFeatures {
   truths: boolean;          // true APENAS em starforged
-  reputation: boolean;      // true em wasteforged e eberron
-  hazardTrack: boolean;     // true em wasteforged (Radiação) e opcional em eberron (Luto)
+  reputation: boolean;      // true em wasteforged (Fallout) e eberron
+  hazardTrack: boolean;     // true em wasteforged (Radiação) e opcional em eberron (Velória)
   resourceLedger: boolean;  // true em wasteforged (Sucata) e eberron (Galifars/Dragonshards)
-  radioTab: boolean;        // true APENAS em wasteforged
-  crtEffects: boolean;      // true APENAS em wasteforged
-  bootScreen: boolean;      // true APENAS em wasteforged
+  radioTab: boolean;        // true APENAS em wasteforged (Fallout)
+  crtEffects: boolean;      // true APENAS em wasteforged (Fallout)
+  bootScreen: boolean;      // true APENAS em wasteforged (Fallout)
 }
 
 export interface IModeDefinition {
@@ -21,6 +40,7 @@ export interface IModeDefinition {
   icon: string;
   navLayout: ModeNavLayout;
   mapType: ModeMapType;
+  oraclePanels: OraclePanelKey[];
   defaultThemePreset: string;
   themePresets: Record<string, Omit<IThemeConfig, 'preset'>>;
   features: IModeFeatures;

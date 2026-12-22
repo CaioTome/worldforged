@@ -1,6 +1,7 @@
 <template>
   <div class="card-bg q-pa-xs">
     <div>
+      <o-input v-if="isEberron" :label="$t('oracles.fields.precursorCivilization')" v-model="precursor" @roll="roll.Precursor" />
       <div class="row items-center">
         <q-select
           class="col-grow"
@@ -56,10 +57,16 @@ export default defineComponent({
   name: 'OVault',
   components: { OInput, OBtns },
   setup() {
+    const campaign = useCampaign();
+    const isEberron = computed(() => campaign.data.mode === 'eberron');
     const data = ref(NewVault());
+    const precursor = ref('');
     const locOpts = computed(() => enumOptions(Object.values(ESLocation), 'enums.location'));
 
     const roll = {
+      Precursor: () => {
+        precursor.value = oracle.roll('Eberron/Oracles/Precursors/Civilization');
+      },
       Loc: () => {
         data.value.location = oracle.rollEn('Starforged/Oracles/Vaults/Location') as ESLocation;
       },
@@ -114,9 +121,11 @@ export default defineComponent({
       Clear: () => {
         const loc = data.value.location;
         data.value = NewVault(loc);
+        precursor.value = '';
       },
       Initial: () => {
         btns.Clear();
+        if (isEberron.value) roll.Precursor();
         roll.Scale();
         roll.Form();
         roll.Shape();
@@ -132,7 +141,8 @@ export default defineComponent({
         roll.Purpose();
       },
       Save: (args: { sector: number; cell: string | number }) => {
-        const storeCopy = JSON.parse(JSON.stringify(data.value)) as IVault;
+        const storeCopy = JSON.parse(JSON.stringify(data.value)) as IVault & { precursor?: string };
+        if (isEberron.value && precursor.value) storeCopy.precursor = precursor.value;
         const c = useCampaign();
         c.addAnnotation(
           args.sector,
@@ -144,6 +154,8 @@ export default defineComponent({
 
     return {
       data,
+      precursor,
+      isEberron,
       locOpts,
       ESLocation,
 

@@ -69,23 +69,45 @@ test('Worldforged multi-mode E2E suite (Starforged, Wasteforged, Eberron)', asyn
     const sfCombatText = await page.textContent('body');
     assert.ok(!sfCombatText.includes('Contaminação'), 'Contamination move should be hidden in Starforged');
 
-    // --- TEST 2: Wasteforged (Pip-Boy) mode ---
-    await createCampaignWithMode(page, 'wasteforged', 'Campanha Wasteforged');
+    // --- TEST 2: Fallout (internal id: wasteforged, Pip-Boy) mode ---
+    await createCampaignWithMode(page, 'wasteforged', 'Campanha Fallout');
     const pipTabsCount = await page.locator('.pip-main-tab').count();
-    assert.equal(pipTabsCount, 5, 'Wasteforged must display the 5 canonical Pip-Boy tabs');
+    assert.equal(pipTabsCount, 5, 'Fallout (wasteforged) must display the 5 canonical Pip-Boy tabs');
 
     await page.goto(`${server.url}#/campaign`);
     await page.waitForSelector('[data-testid="reputation-section"]', { state: 'visible' });
-    assert.equal(await page.locator('[data-testid="truths-section"]').count(), 0, 'Truths MUST NOT appear in Wasteforged');
+    assert.equal(await page.locator('[data-testid="truths-section"]').count(), 0, 'Truths MUST NOT appear in Fallout');
+
+    // Verify Fallout oracles panel (Wasteland Zones & Biomes + Wasteland Travel)
+    const falloutRightText = await page.locator('.q-drawer--right').textContent();
+    assert.ok(
+      falloutRightText.includes('Zonas & Biomas do Ermo') || falloutRightText.includes('Wasteland Zones & Biomes'),
+      'Fallout must show Wasteland Zones & Biomes oracle panel'
+    );
+    assert.ok(
+      falloutRightText.includes('Viagens no Ermo') || falloutRightText.includes('Wasteland Travel'),
+      'Fallout must show Wasteland Travel oracle panel'
+    );
 
     await page.goto(`${server.url}#/combat`);
     await page.waitForTimeout(400);
 
-    // --- TEST 3: Eberron mode + ImageAtlasMap universal pin ---
+    // --- TEST 3: Eberron mode + ImageAtlasMap universal pin + Jornal + Oracles ---
     await createCampaignWithMode(page, 'eberron', 'Campanha Eberron');
     await page.goto(`${server.url}#/campaign`);
     await page.waitForSelector('[data-testid="reputation-section"]', { state: 'visible' });
     assert.equal(await page.locator('[data-testid="truths-section"]').count(), 0, 'Truths MUST NOT appear in Eberron');
+
+    // Verify Eberron newspaper masthead and new oracle panels
+    const eberronRightText = await page.locator('.q-drawer--right').textContent();
+    assert.ok(
+      eberronRightText.includes('Khorvaire') &&
+        (eberronRightText.includes('Planos de Existência') || eberronRightText.includes('Planes of Existence')) &&
+        (eberronRightText.includes('Biomas de Eberron') || eberronRightText.includes('Eberron Biomes')) &&
+        (eberronRightText.includes('Antagonistas') || eberronRightText.includes('Villains')),
+      'Eberron must display World, Intrigue, Biomes, and Planes oracle panels'
+    );
+    assert.equal(await page.locator('.eb-masthead').count(), 1, 'Eberron must render the newspaper masthead');
 
     await page.goto(`${server.url}#/sector`);
     await page.waitForSelector('[data-testid="atlas-viewport"]', { state: 'visible' });

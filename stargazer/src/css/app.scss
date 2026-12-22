@@ -112,49 +112,165 @@ textarea {
   text-transform: uppercase;
 }
 
-// Clean modern chrome for Starforged & Eberron
-[data-mode='starforged'] .q-card,
-[data-mode='eberron'] .q-card {
+// Clean modern chrome for Starforged
+[data-mode='starforged'] .q-card {
   border-radius: 6px;
   background-color: var(--sf-card-bg);
   color: var(--sf-text-color);
 }
 
-[data-mode='starforged'] .q-drawer--dark,
-[data-mode='eberron'] .q-drawer--dark {
+[data-mode='starforged'] .q-drawer--dark {
   background: var(--sf-dark-bg);
 }
 
-[data-mode='starforged'] .wf-tactical-card,
-[data-mode='eberron'] .wf-tactical-card {
+[data-mode='starforged'] .wf-tactical-card {
   border: 1px solid rgba(128, 128, 128, 0.25);
   border-radius: 6px;
   background-color: var(--sf-card-bg);
 }
 
-[data-mode='starforged'] .pip-frame,
-[data-mode='eberron'] .pip-frame {
+[data-mode='starforged'] .pip-frame {
   border: 1px solid rgba(128, 128, 128, 0.25);
   border-radius: 6px;
   background-color: var(--sf-card-bg);
 }
 
-[data-mode='starforged'] .right-drawer-nav,
-[data-mode='eberron'] .right-drawer-nav {
+[data-mode='starforged'] .right-drawer-nav {
   background: var(--sf-dark-bg) !important;
   border-bottom: 1px solid rgba(128, 128, 128, 0.25);
 }
 
-[data-mode='starforged'] .classic-header,
-[data-mode='eberron'] .classic-header {
+[data-mode='starforged'] .classic-header {
   background: var(--sf-dark-bg) !important;
   color: var(--sf-text-color) !important;
 }
 
-[data-mode='starforged'] .classic-footer,
+[data-mode='starforged'] .classic-footer {
+  background: var(--sf-dark-bg) !important;
+  color: var(--sf-text-color) !important;
+}
+
+// =====================================================================
+// Eberron / Cold War Fantasy Broadsheet Newspaper Chrome (STRICTLY SCOPED)
+// =====================================================================
+[data-mode='eberron'] body.body--dark,
+[data-mode='eberron'] body.body--light {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  background-color: var(--sf-dark-bg);
+  background-image:
+    radial-gradient(ellipse at top, rgba(212, 175, 55, 0.06), transparent 65%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 3px,
+      rgba(128, 112, 84, 0.035) 3px,
+      rgba(128, 112, 84, 0.035) 4px
+    );
+}
+
+[data-mode='eberron'] .sf-header,
+[data-mode='eberron'] .text-h4,
+[data-mode='eberron'] .text-h5,
+[data-mode='eberron'] .text-h6,
+[data-mode='eberron'] .q-toolbar__title {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+[data-mode='eberron'] .q-tab__label,
+[data-mode='eberron'] .q-badge,
+[data-mode='eberron'] .q-chip,
+[data-mode='eberron'] .eb-masthead__dateline {
+  font-family: ShareTechMono, 'Courier New', Courier, monospace;
+  letter-spacing: 0.06em;
+}
+
+[data-mode='eberron'] .classic-header {
+  background: var(--sf-dark-bg) !important;
+  color: var(--sf-text-color) !important;
+  border-bottom: 3px double var(--wf-primary-color);
+}
+
 [data-mode='eberron'] .classic-footer {
   background: var(--sf-dark-bg) !important;
   color: var(--sf-text-color) !important;
+  border-top: 2px solid rgba(212, 175, 55, 0.35);
+}
+
+[data-mode='eberron'] .right-drawer-nav {
+  background: var(--sf-dark-bg) !important;
+  border-bottom: 3px double rgba(212, 175, 55, 0.45);
+}
+
+[data-mode='eberron'] .q-drawer--dark {
+  background: var(--sf-dark-bg);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+[data-mode='eberron'] .q-card,
+[data-mode='eberron'] .wf-tactical-card,
+[data-mode='eberron'] .pip-frame {
+  border-radius: 2px;
+  border: 1px solid rgba(168, 144, 104, 0.38);
+  border-top: 3px double var(--wf-primary-color);
+  background-color: var(--sf-card-bg);
+  color: var(--sf-text-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+[data-mode='eberron'] .q-btn,
+[data-mode='eberron'] .q-chip,
+[data-mode='eberron'] .q-badge {
+  border-radius: 2px;
+}
+
+[data-mode='eberron'] .eb-masthead {
+  text-align: center;
+  padding: 8px 10px 6px;
+  border-top: 4px double var(--wf-primary-color);
+  border-bottom: 4px double var(--wf-primary-color);
+  background: linear-gradient(
+    to bottom,
+    rgba(212, 175, 55, 0.08),
+    rgba(212, 175, 55, 0.02)
+  );
+}
+
+[data-mode='eberron'] .eb-masthead__title {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--sf-text-color);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+[data-mode='eberron'] .eb-masthead__dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(168, 144, 104, 0.45);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+[data-mode='eberron'] .q-editor {
+  border-radius: 2px;
+  border: 1px solid rgba(168, 144, 104, 0.42);
+  background-color: var(--sf-card-bg);
+}
+
+[data-mode='eberron'] .q-editor__content {
+  font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+  line-height: 1.6;
 }
 
 // =====================================================================
