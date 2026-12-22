@@ -157,15 +157,7 @@ textarea {
 [data-mode='eberron'] body.body--light {
   font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
   background-color: var(--sf-dark-bg);
-  background-image:
-    radial-gradient(ellipse at top, rgba(212, 175, 55, 0.06), transparent 65%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0) 0px,
-      rgba(0, 0, 0, 0) 3px,
-      rgba(128, 112, 84, 0.035) 3px,
-      rgba(128, 112, 84, 0.035) 4px
-    );
+  background-image: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.06), transparent 65%);
 }
 
 [data-mode='eberron'] .sf-header,
@@ -368,8 +360,9 @@ textarea {
   border-radius: 2px;
 }
 
-// Subtle flicker-free CRT scanline overlay (scoped to Wasteforged mode)
-[data-mode='wasteforged'] .crt::before {
+// Subtle flicker-free CRT scanline overlay (optional in Fallout & Starforged; never in Eberron)
+[data-mode='wasteforged'] .crt::before,
+[data-mode='starforged'] .crt::before {
   content: ' ';
   display: block;
   position: fixed;
@@ -389,7 +382,8 @@ textarea {
   pointer-events: none;
 }
 
-[data-mode='wasteforged'] .crt::after {
+[data-mode='wasteforged'] .crt::after,
+[data-mode='starforged'] .crt::after {
   content: ' ';
   display: block;
   position: fixed;

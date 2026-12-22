@@ -143,6 +143,9 @@ export const wasteforgedMode: IModeDefinition = {
           Starship: 'Veículo / Destroço',
           Settlement: 'Complexo / Ruína',
         },
+        env: {
+          Space: 'Subterrâneo / Bunker',
+        },
       },
       settings: {
         radiationTrack: 'Trilha de Radiação / Contaminação',
@@ -214,6 +217,9 @@ export const wasteforgedMode: IModeDefinition = {
         derelictType: {
           Starship: 'Vehicle / Wreck',
           Settlement: 'Complex / Ruin',
+        },
+        env: {
+          Space: 'Underground / Bunker',
         },
       },
       settings: {

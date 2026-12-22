@@ -14,6 +14,7 @@ export function NewConfig(): IConfig {
     attributeProgression: false,
     attributeProgressionCap: true,
     crtMode: true,
+    starforgedCrtMode: false,
     locale: 'pt-BR',
     theme: defaultTheme(),
     map: {

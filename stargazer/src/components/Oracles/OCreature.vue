@@ -73,7 +73,11 @@ export default defineComponent({
         }
       },
       Form: () => {
-        data.value.form = oracle.roll(`Starforged/Oracles/Creatures/Basic_Form/${data.value.environment}`);
+        const env =
+          campaign.data.mode !== 'starforged' && data.value.environment === EEnv.Space
+            ? EEnv.Interior
+            : data.value.environment;
+        data.value.form = oracle.roll(`Starforged/Oracles/Creatures/Basic_Form/${env}`);
       },
       First: () => {
         const f = oracle.roll('Starforged/Oracles/Creatures/First_Look');

@@ -1,7 +1,7 @@
 <template>
-  <!-- Global Scaleform-style multiplicative phosphor SVG filter (Wasteforged / Pip-Boy only) -->
+  <!-- Global Scaleform-style multiplicative phosphor SVG filter (Fallout / Pip-Boy only) -->
   <svg
-    v-if="activeMode.features.crtEffects"
+    v-if="activeMode.id === 'wasteforged'"
     aria-hidden="true"
     focusable="false"
     style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none"

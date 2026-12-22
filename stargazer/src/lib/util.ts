@@ -17,8 +17,17 @@ const clean = (text: string, stripAll?: boolean): string => {
   });
 };
 
+const decodeHtmlEntities = (text: string): string => {
+  return text
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'");
+};
+
 export const mdToHtml = (md: string): string => clean(converter.makeHtml(md));
-export const mdToText = (md: string): string => clean(converter.makeHtml(md), true);
+export const mdToText = (md: string): string => decodeHtmlEntities(clean(converter.makeHtml(md), true));
 
 export const sleep = (ms: number): Promise<void> => {
   return new Promise((resolve) => setTimeout(resolve, ms));

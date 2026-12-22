@@ -41,6 +41,8 @@ test('Worldforged multi-mode E2E suite (Starforged, Wasteforged, Eberron)', asyn
     // --- TEST 1: Starforged mode (default) ---
     const initialMode = await page.evaluate(() => document.documentElement.dataset.mode);
     assert.equal(initialMode, 'starforged', 'Default campaign should start in starforged mode');
+    const sfHasCrt = await page.locator('.q-layout.crt').count();
+    assert.equal(sfHasCrt, 0, 'Starforged must start with scanlines disabled by default');
 
     // Campaign page in Starforged MUST show Truths and NOT Reputation
     await page.goto(`${server.url}#/campaign`);
@@ -108,6 +110,8 @@ test('Worldforged multi-mode E2E suite (Starforged, Wasteforged, Eberron)', asyn
       'Eberron must display World, Intrigue, Biomes, and Planes oracle panels'
     );
     assert.equal(await page.locator('.eb-masthead').count(), 1, 'Eberron must render the newspaper masthead');
+    assert.equal(await page.locator('.q-layout.crt').count(), 0, 'Eberron must never enable CRT scanlines');
+    assert.ok(!eberronRightText.includes('&amp;'), 'Oracles must not contain raw &amp; HTML entities');
 
     await page.goto(`${server.url}#/sector`);
     await page.waitForSelector('[data-testid="atlas-viewport"]', { state: 'visible' });

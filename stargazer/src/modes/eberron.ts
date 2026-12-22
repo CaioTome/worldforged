@@ -140,6 +140,9 @@ export const eberronMode: IModeDefinition = {
           Starship: 'Navio Aéreo / Trem-Relâmpago',
           Settlement: 'Fortaleza / Forno / Torre',
         },
+        env: {
+          Space: 'Khyber / Subterrâneo',
+        },
       },
     },
     'en-US': {
@@ -211,6 +214,9 @@ export const eberronMode: IModeDefinition = {
         derelictType: {
           Starship: 'Airship / Lightning Rail',
           Settlement: 'Fortress / Forge / Tower',
+        },
+        env: {
+          Space: 'Khyber / Underground',
         },
       },
     },

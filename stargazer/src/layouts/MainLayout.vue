@@ -263,7 +263,7 @@
               </div>
             </div>
 
-            <q-toggle v-if="activeMode.features.crtEffects" v-model="config.data.crtMode" :label="$t('nav.crtMode')" dense />
+            <q-toggle v-if="activeMode.features.crtEffects" v-model="crtToggle" :label="$t('nav.crtMode')" dense />
 
             <q-btn
               flat
@@ -939,8 +939,21 @@ export default defineComponent({
     onUnmounted(() => {
       window.removeEventListener('keydown', onKeyDown);
     });
+    const crtToggle = computed({
+      get: (): boolean =>
+        activeMode.value.id === 'starforged'
+          ? Boolean(config.data.starforgedCrtMode)
+          : Boolean(config.data.crtMode),
+      set: (val: boolean) => {
+        if (activeMode.value.id === 'starforged') {
+          config.data.starforgedCrtMode = val;
+        } else {
+          config.data.crtMode = val;
+        }
+      },
+    });
     const crt = computed((): boolean => {
-      return activeMode.value.features.crtEffects && Boolean(config.data.crtMode);
+      return activeMode.value.features.crtEffects && crtToggle.value;
     });
 
     const sortedCampaignIndex = computed(() =>
@@ -1102,6 +1115,7 @@ export default defineComponent({
       showAbout,
       btnSize,
       crt,
+      crtToggle,
       sortedCampaignIndex,
       scrollTo,
       formatCampaignIndexName,

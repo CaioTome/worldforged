@@ -67,6 +67,18 @@ export const eberronOracles: IModeOracleBundle = {
       { floor: 73, result: 'Forja de Navios Aéreos e Construtos' },
       { floor: 87, result: 'Contenção ou estudo da Névoa de Velória' },
     ],
+    'Starforged/Oracles/Settlements/Name': [
+      { floor: 13, result: 'Torre Burnell' },
+      { floor: 40, result: 'Estação Orien Koshiba' },
+      { floor: 54, result: 'Porto Nerio' },
+      { floor: 99, result: 'Forte Weyland' },
+    ],
+    'Starforged/Oracles/Location_Themes/Chaotic/Feature': [
+      { floor: 49, result: 'Distorções arcanas ou de Zona de Manifesto' },
+    ],
+    'Starforged/Oracles/Location_Themes/Ruined/Peril': [
+      { floor: 19, result: 'Névoa ou aura arcana perigosa' },
+    ],
     'Starforged/Oracles/Derelicts/Inner_First_Look': [
       { floor: 1, result: 'Zona de Manifesto instável (Syrania / Xoriat / Dolurrh)' },
       { floor: 4, result: 'Forjados Bélicos ou homúnculos ainda ativos' },

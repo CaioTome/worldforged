@@ -56,6 +56,9 @@ export const useConfig = defineStore({
           if (this.data.crtMode === undefined) {
             this.data.crtMode = true;
           }
+          if (this.data.starforgedCrtMode === undefined) {
+            this.data.starforgedCrtMode = false;
+          }
           if (!isAppLocale(this.data.locale)) {
             this.data.locale = 'pt-BR';
           }

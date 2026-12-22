@@ -59,7 +59,7 @@ export const starforgedMode: IModeDefinition = {
     hazardTrack: false,
     resourceLedger: true,
     radioTab: false,
-    crtEffects: false,
+    crtEffects: true,
     bootScreen: false,
   },
 };

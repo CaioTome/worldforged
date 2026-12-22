@@ -69,6 +69,18 @@ export const wasteforgedOracles: IModeOracleBundle = {
       { floor: 73, result: 'Manutenção de veículos, embarcações e Power Armor' },
       { floor: 87, result: 'Purificação de água / Recuperação do solo (G.E.C.K.)' },
     ],
+    'Starforged/Oracles/Settlements/Name': [
+      { floor: 13, result: 'Forte Burnell' },
+      { floor: 40, result: 'Posto Koshiba' },
+      { floor: 54, result: 'Refúgio Nerio' },
+      { floor: 99, result: 'Porto Weyland' },
+    ],
+    'Starforged/Oracles/Location_Themes/Chaotic/Feature': [
+      { floor: 49, result: 'Distorções de radiação ou anomalias pré-guerra' },
+    ],
+    'Starforged/Oracles/Location_Themes/Ruined/Peril': [
+      { floor: 19, result: 'Radiação ou toxinas perigosas no ar' },
+    ],
     'Starforged/Oracles/Derelicts/Inner_First_Look': [
       { floor: 1, result: 'Radiação intensa (contador Geiger disparando)' },
       { floor: 4, result: 'Robôs ou torretas de segurança ainda ativos' },

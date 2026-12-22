@@ -109,6 +109,7 @@ export interface IConfig {
   attributeProgression?: boolean;
   attributeProgressionCap?: boolean;
   crtMode?: boolean;
+  starforgedCrtMode?: boolean;
   locale?: AppLocale;
   theme?: IThemeConfig;
   themesByMode?: Partial<Record<CampaignMode, IThemeConfig>>;
