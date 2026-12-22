@@ -50,6 +50,9 @@ export const useConfig = defineStore({
           if (this.data.attributeProgression === undefined) {
             this.data.attributeProgression = false;
           }
+          if (this.data.attributeProgressionCap === undefined) {
+            this.data.attributeProgressionCap = true;
+          }
           if (this.data.crtMode === undefined) {
             this.data.crtMode = true;
           }

@@ -12,6 +12,7 @@ export function NewConfig(): IConfig {
     wealthTrack: true,
     radiationTrack: false,
     attributeProgression: false,
+    attributeProgressionCap: true,
     crtMode: true,
     locale: 'pt-BR',
     theme: defaultTheme(),

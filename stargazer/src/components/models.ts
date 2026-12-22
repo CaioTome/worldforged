@@ -107,6 +107,7 @@ export interface IConfig {
   wealthTrack?: boolean;
   radiationTrack?: boolean;
   attributeProgression?: boolean;
+  attributeProgressionCap?: boolean;
   crtMode?: boolean;
   locale?: AppLocale;
   theme?: IThemeConfig;
@@ -132,7 +133,8 @@ export interface ICustomOracle extends IOracle {
 export type StatKey = 'edge' | 'heart' | 'iron' | 'shadow' | 'wits';
 
 export interface IStatProgress {
-  units: number;
+  units?: number;
+  points?: number;
   marked: boolean;
 }
 

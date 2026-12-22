@@ -15,28 +15,29 @@
       :class="{ 'stat-input--progression': progressionMode }"
       type="number"
       :min="0"
-      :max="progressionMode ? undefined : 4"
+      :max="progressionMode ? (capEnabled ? 5 : undefined) : 4"
       v-model.number="data"
       :label="label"
       @update:modelValue="updateValue"
       outlined
       :input-style="{ color: 'var(--q-primary)', fontSize: $q.screen.lt.sm ? '1.4em' : '2em' }"
-    >
-      <template v-if="progressionMode" #append>
-        <input
-          class="stat-unit-sub pip-mono"
-          type="number"
-          inputmode="numeric"
-          :min="0"
-          :max="9"
-          :value="units"
-          :title="`${label} — ${$t('stats.units')} (0–9)`"
-          :aria-label="`${label} ${$t('stats.units')}`"
-          @input="onUnitInput"
-          @click.stop
-        />
-      </template>
-    </q-input>
+    />
+    <div v-if="progressionMode" class="stat-points-row pip-mono">
+      <input
+        class="stat-points-input pip-mono"
+        type="number"
+        inputmode="numeric"
+        :min="0"
+        :max="capEnabled ? 100 : undefined"
+        :value="points"
+        :title="`${label} — ${$t('stats.points')}${capEnabled ? ' (0–100)' : ''}`"
+        :aria-label="`${label} ${$t('stats.points')}`"
+        @change="onPointsChange"
+        @keyup.enter="onPointsChange"
+        @click.stop
+      />
+      <span class="stat-points-suffix">{{ capEnabled ? '/100' : 'pts' }}</span>
+    </div>
   </div>
 </template>
 
@@ -57,7 +58,11 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
-    units: {
+    capEnabled: {
+      type: Boolean,
+      default: true,
+    },
+    points: {
       type: Number,
       default: 0,
     },
@@ -66,7 +71,7 @@ export default defineComponent({
       default: false,
     },
   },
-  emits: ['update:modelValue', 'update:units', 'update:marked'],
+  emits: ['update:modelValue', 'update:points', 'update:marked'],
   setup(props, ctx) {
     const data = ref(+props.modelValue);
     watch(
@@ -75,18 +80,17 @@ export default defineComponent({
     );
 
     const updateValue = () => ctx.emit('update:modelValue', Number(data.value) || 0);
-    const onUnitInput = (ev: Event) => {
+    const onPointsChange = (ev: Event) => {
       const target = ev.target as HTMLInputElement;
-      const raw = target.value.trim();
-      const lastDigit = raw.length > 0 ? Number(raw[raw.length - 1]) : 0;
-      const n = Math.max(0, Math.min(9, Number.isNaN(lastDigit) ? 0 : lastDigit));
-      target.value = String(n);
-      ctx.emit('update:units', n);
+      const parsed = Math.max(0, Math.floor(Number(target.value) || 0));
+      const clamped = props.capEnabled ? Math.min(100, parsed) : parsed;
+      target.value = String(clamped);
+      ctx.emit('update:points', clamped);
     };
 
     return {
       updateValue,
-      onUnitInput,
+      onPointsChange,
       data,
     };
   },
@@ -127,23 +131,28 @@ export default defineComponent({
     -moz-appearance: textfield;
     appearance: textfield;
   }
-
-  :deep(.q-field__append) {
-    align-items: flex-end;
-    padding-left: 2px;
-    padding-bottom: 6px;
-  }
 }
 
-.stat-unit-sub {
-  width: 1.35em;
-  padding: 0 1px;
+.stat-points-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  line-height: 1.1;
+  color: var(--q-primary);
+  opacity: 0.8;
+}
+
+.stat-points-input {
+  width: 2.8em;
+  padding: 1px 2px;
   border: none;
-  border-bottom: 1px dotted transparent;
+  border-bottom: 1px dotted rgba(128, 128, 128, 0.45);
   background: transparent;
   color: var(--q-primary);
-  opacity: 0.72;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   line-height: 1.1;
   text-align: center;
   outline: none;
@@ -158,14 +167,15 @@ export default defineComponent({
   -moz-appearance: textfield;
   appearance: textfield;
 
-  &:hover {
-    opacity: 1;
-    border-bottom-color: rgba(128, 128, 128, 0.45);
-  }
-
+  &:hover,
   &:focus {
     opacity: 1;
     border-bottom-color: var(--q-primary);
   }
+}
+
+.stat-points-suffix {
+  font-size: 0.65rem;
+  opacity: 0.65;
 }
 </style>

@@ -120,6 +120,10 @@ export default defineComponent({
         Roll.Inf();
         Roll.Sphere();
         if (isDominion.value) Roll.Lead();
+        Roll.Proj();
+        Roll.Rel();
+        Roll.Quirks();
+        Roll.Rumours();
       },
       Save: () => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IFaction;

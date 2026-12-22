@@ -327,6 +327,12 @@
           </q-item-section>
         </q-item>
 
+        <q-item v-if="config.data.attributeProgression" class="q-pl-lg">
+          <q-item-section avatar>
+            <q-toggle v-model="config.data.attributeProgressionCap" :label="$t('nav.attributeProgressionCap')" />
+          </q-item-section>
+        </q-item>
+
         <q-separator size="lg" />
 
         <q-item clickable v-ripple @click="showAbout = true">

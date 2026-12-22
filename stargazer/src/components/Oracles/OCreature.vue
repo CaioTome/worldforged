@@ -85,6 +85,8 @@ export default defineComponent({
         roll.Scale();
         roll.Form();
         roll.First();
+        roll.Behave();
+        roll.Aspect();
       },
       Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as ICreature;

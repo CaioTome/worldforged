@@ -19,7 +19,7 @@
 
     <o-input :label="$t('oracles.fields.opportunity')" v-model="data.opportunity" @roll="roll.Opp" />
 
-    <o-btns clear @click="btns.Clear" />
+    <o-btns clear @clear="btns.Clear" />
   </div>
 </template>
 

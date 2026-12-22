@@ -70,7 +70,10 @@ export default defineComponent({
       },
       Class: () => {
         const typeRes = oracle.rollDetailed('Starforged/Oracles/Starships/Type');
-        if (typeRes.linkTarget === 'Starforged/Oracles/Starships/Fleet' || /Fleet/i.test(typeRes.canonical)) {
+        if (
+          !/roll twice/i.test(typeRes.rawCanonical) &&
+          (typeRes.linkTarget === 'Starforged/Oracles/Starships/Fleet' || /^Fleet\b/i.test(typeRes.canonical))
+        ) {
           const fleetName = oracle.name('Starforged/Oracles/Starships/Fleet');
           data.value.class = `${fleetName}: ${rollFleetValue()}`;
         } else {
@@ -101,7 +104,10 @@ export default defineComponent({
         btns.Clear();
         roll.Name();
         roll.Class();
+        roll.Fleet();
+        roll.Cont();
         roll.First();
+        roll.Mission();
       },
       Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IStarship;

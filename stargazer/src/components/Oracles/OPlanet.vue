@@ -78,12 +78,7 @@ export default defineComponent({
 
     const regionSelect = ref<string>(ERegion.Terminus);
     const regionOpts = computed(() => enumOptions(Object.values(ERegion), 'enums.region'));
-    const planetClassOpts = computed(() =>
-      enumOptions(
-        Object.values(EPClass).filter((cls) => cls !== EPClass.Jovian && cls !== EPClass.Shattered),
-        'enums.planetClass'
-      )
-    );
+    const planetClassOpts = computed(() => enumOptions(Object.values(EPClass), 'enums.planetClass'));
 
     const poppers = ref({
       peril: '',
@@ -175,14 +170,27 @@ export default defineComponent({
         roll.Atmos();
         roll.Sett();
         roll.Obs();
+        roll.Feat();
+        roll.Life();
+        if (data.value.type == EPClass.Vital) {
+          roll.Diversity();
+          roll.BiomesAuto();
+        }
+        roll.Peril();
+        roll.Opp();
       },
       Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IPlanet;
+        const payload = {
+          ...(storeCopy as unknown as Record<string, unknown>),
+          ...(poppers.value.peril ? { peril: poppers.value.peril } : {}),
+          ...(poppers.value.opportunity ? { opportunity: poppers.value.opportunity } : {}),
+        };
         const c = useCampaign();
         c.addAnnotation(
           args.sector,
           String(args.cell),
-          formatOracleAsAnnotation(storeCopy.name, storeCopy as unknown as Record<string, unknown>, 'city-ruins')
+          formatOracleAsAnnotation(storeCopy.name, payload, 'city-ruins')
         );
       },
       DescText: () => {

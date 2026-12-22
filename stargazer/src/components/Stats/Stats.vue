@@ -18,12 +18,14 @@
     <div class="row justify-evenly q-col-gutter-xs">
       <div v-for="key in statKeys" :key="key" class="col" style="min-width: 56px">
         <stat
-          v-model.number="data[key]"
+          :model-value="data[key]"
           :label="$t(`stats.${key}`)"
           :progression-mode="progressionMode"
-          :units="getProg(key).units"
+          :cap-enabled="capEnabled"
+          :points="getPoints(key)"
           :marked="getProg(key).marked"
-          @update:units="(u: number) => setProg(key, { units: u })"
+          @update:model-value="(v: number) => setStatValue(key, v)"
+          @update:points="(p: number) => setPoints(key, p)"
           @update:marked="(m: boolean) => setProg(key, { marked: m })"
         />
       </div>
@@ -40,6 +42,9 @@ import { useConfig } from 'src/store/config';
 import { IStatProgress, IStats, StatKey } from '../models';
 
 const STAT_KEYS: StatKey[] = ['edge', 'heart', 'iron', 'shadow', 'wits'];
+const STAT_STEP = 20;
+const MAX_POINTS_CAPPED = 100;
+const MAX_MOD_CAPPED = 5;
 
 export default defineComponent({
   name: 'Stats',
@@ -68,9 +73,19 @@ export default defineComponent({
     );
 
     const progressionMode = computed(() => Boolean(config.data.attributeProgression));
+    const capEnabled = computed(() => config.data.attributeProgressionCap !== false);
 
     const getProg = (key: StatKey): IStatProgress => {
-      return props.progression?.[key] ?? { units: 0, marked: false };
+      return props.progression?.[key] ?? { marked: false };
+    };
+
+    const getPoints = (key: StatKey): number => {
+      const stored = props.progression?.[key]?.points;
+      if (typeof stored === 'number' && Number.isFinite(stored)) {
+        return Math.max(0, Math.floor(stored));
+      }
+      const mod = Math.max(0, Math.floor(Number(data.value[key]) || 0));
+      return mod * STAT_STEP;
     };
 
     const markedCount = computed(() => STAT_KEYS.filter((k) => getProg(k).marked).length);
@@ -84,10 +99,45 @@ export default defineComponent({
       const next: Partial<Record<StatKey, IStatProgress>> = { ...(props.progression || {}) };
       const prev = getProg(key);
       next[key] = {
-        units: patch.units ?? prev.units,
+        ...prev,
+        points: patch.points ?? getPoints(key),
         marked: patch.marked ?? prev.marked,
       };
       ctx.emit('update:progression', next);
+    };
+
+    const setStatValue = (key: StatKey, rawMod: number) => {
+      const parsed = Math.max(0, Math.floor(Number(rawMod) || 0));
+      const maxMod = progressionMode.value ? (capEnabled.value ? MAX_MOD_CAPPED : Infinity) : 4;
+      const mod = Math.min(maxMod, parsed);
+      data.value[key] = mod;
+      ctx.emit('update:modelValue', data.value);
+      if (progressionMode.value) {
+        const next: Partial<Record<StatKey, IStatProgress>> = { ...(props.progression || {}) };
+        const prev = getProg(key);
+        next[key] = {
+          ...prev,
+          points: mod * STAT_STEP,
+          marked: prev.marked,
+        };
+        ctx.emit('update:progression', next);
+      }
+    };
+
+    const setPoints = (key: StatKey, rawPoints: number) => {
+      const parsed = Math.max(0, Math.floor(Number(rawPoints) || 0));
+      const points = capEnabled.value ? Math.min(MAX_POINTS_CAPPED, parsed) : parsed;
+      const newMod = Math.floor(points / STAT_STEP);
+      const next: Partial<Record<StatKey, IStatProgress>> = { ...(props.progression || {}) };
+      const prev = getProg(key);
+      next[key] = {
+        ...prev,
+        points,
+        marked: prev.marked,
+      };
+      data.value[key] = newMod;
+      ctx.emit('update:progression', next);
+      ctx.emit('update:modelValue', data.value);
     };
 
     const improveAttributes = () => {
@@ -105,24 +155,21 @@ export default defineComponent({
       const nextProg: Partial<Record<StatKey, IStatProgress>> = { ...(props.progression || {}) };
       const lines: string[] = [];
       for (const key of markedKeys) {
-        const tens = Math.max(0, Math.floor(Number(data.value[key]) || 0));
-        const prog = getProg(key);
-        const units = Math.max(0, Math.min(9, Math.floor(Number(prog.units) || 0)));
-        const target = tens * 10 + units;
+        const target = getPoints(key);
         const d100 = Math.floor(Math.random() * 100) + 1;
         const label = t(`stats.${key}`);
 
         if (d100 > target) {
           const d10 = Math.floor(Math.random() * 10) + 1;
-          const total = target + d10;
-          const newTens = Math.floor(total / 10);
-          const newUnits = total % 10;
-          data.value[key] = newTens;
-          nextProg[key] = { units: newUnits, marked: false };
-          lines.push(`${label}: d100=${d100} > ${target} → +${d10} (${newTens}${newUnits})`);
+          const rawTotal = target + d10;
+          const total = capEnabled.value ? Math.min(MAX_POINTS_CAPPED, rawTotal) : rawTotal;
+          const newMod = Math.floor(total / STAT_STEP);
+          data.value[key] = newMod;
+          nextProg[key] = { points: total, marked: false };
+          lines.push(`${label}: d100=${d100} > ${target} → +${d10} (${total} pts, mod ${newMod})`);
         } else {
-          nextProg[key] = { units: prog.units, marked: false };
-          lines.push(`${label}: d100=${d100} ≤ ${target}`);
+          nextProg[key] = { points: target, marked: false };
+          lines.push(`${label}: d100=${d100} ≤ ${target} (${target} pts)`);
         }
       }
 
@@ -140,10 +187,14 @@ export default defineComponent({
     return {
       statKeys: STAT_KEYS,
       progressionMode,
+      capEnabled,
       markedCount,
       improveLabel,
       getProg,
+      getPoints,
       setProg,
+      setStatValue,
+      setPoints,
       improveAttributes,
       data,
     };

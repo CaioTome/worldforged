@@ -122,6 +122,14 @@ export default defineComponent({
         roll.Shape();
         roll.Material();
         roll.OuterFirst();
+        roll.InnerFirst();
+        roll.Int.Feat();
+        roll.Int.Peril();
+        roll.Int.Opp();
+        roll.Sanct.Feat();
+        roll.Sanct.Peril();
+        roll.Sanct.Opp();
+        roll.Purpose();
       },
       Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IVault;

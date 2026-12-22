@@ -142,6 +142,11 @@ export default defineComponent({
         roll.Name();
         roll.Cond();
         roll.OuterFirst();
+        roll.InnerFirst();
+        roll.Explore.Area();
+        roll.Explore.Feat();
+        roll.Explore.Peril();
+        roll.Explore.Opp();
       },
       Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IDerelict;

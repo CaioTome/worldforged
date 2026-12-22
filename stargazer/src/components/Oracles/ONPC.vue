@@ -69,6 +69,9 @@ export default defineComponent({
         roll.Call();
         roll.First();
         roll.Disp();
+        roll.Role();
+        roll.Goal();
+        roll.Aspect();
       },
       Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as INPC;
