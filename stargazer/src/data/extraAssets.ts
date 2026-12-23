@@ -1023,18 +1023,15 @@ const EXTRA_ASSET_SEEDS: IExtraAssetSeed[] = [
     "items": [
       {
         "marked": true,
-        "rawText": "Quando fizer **Verificar seu Equipamento** para improvisar um efeito mágico, poção ou pergaminho útil, receba **+1 de momentum** adicional em um acerto. Em um **sucesso fraco**, se escolher a opção de complicação ou atraso, faça **Perder Momentum (-1)** em vez de **(-2)**.",
-        "name": "Conjuração de Campo"
+        "rawText": "Quando fizer **Verificar seu Equipamento** para improvisar um efeito mágico, poção ou pergaminho útil, receba **+1 de momentum** adicional em um **sucesso**. Você também pode fazer **Garantir uma Vantagem** rolando **+suprimentos** para preparar ou usar esses efeitos antes de agir."
       },
       {
         "marked": false,
-        "rawText": "Quando fizer **Atacar**, **Revidar**, **Reagir Sob Fogo** ou **Ganhar Terreno** usando um efeito mágico, você pode rolar **+suprimentos** no lugar do atributo do movimento *(não se aplica a movimentos de progresso)*. Quando o desfecho desse movimento exigir **Pagar o Preço** ou um movimento de sofrimento, você pode arcar com o custo através de **Sacrificar Recursos**.",
-        "name": "Conjuração de Combate"
+        "rawText": "Quando fizer **Atacar**, **Revidar**, **Reagir Sob Fogo** ou **Ganhar Terreno** usando um efeito mágico, você pode rolar **+suprimentos** no lugar do atributo do movimento *(não se aplica a movimentos de progresso)*. Quando o desfecho desse movimento exigir **Pagar o Preço** ou um movimento de sofrimento, você pode arcar com o custo através de **Sacrificar Recursos**."
       },
       {
         "marked": false,
-        "rawText": "Ao usar *Conjuração de Campo* ou *Conjuração de Combate*, você pode forçar o resultado **após rolar** para somar **+X** à sua pontuação de ação (até o máximo de **10**), pagando o custo de **(-X)** com **Perder Momentum**, **Suportar Estresse** ou **Suportar Dano** (você pode dividir o valor entre eles). Este efeito não cria nem remove resultados duplos.",
-        "name": "Canalização Superior"
+        "rawText": "Ao usar o nível 1 ou 2 deste ativo, você pode forçar o resultado **após rolar** para somar **+X** à sua pontuação de ação (até o máximo de **10**), pagando o custo de **(-X)** com **Suportar Estresse** ou **Suportar Dano** (você pode dividir o valor entre eles). Este efeito não cria nem remove resultados duplos."
       }
     ]
   }
