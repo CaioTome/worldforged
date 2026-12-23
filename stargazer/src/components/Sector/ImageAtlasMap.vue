@@ -259,8 +259,19 @@
             placeholder="https://..."
           />
 
-          <div v-else class="text-caption text-grey-5">
-            {{ $t('atlas.presetHint') }}
+          <div v-else class="q-gutter-sm">
+            <q-select
+              v-model="newMapPresetRef"
+              :options="presetMapOptions"
+              emit-value
+              map-options
+              outlined
+              dense
+              :label="$t('atlas.selectPreset')"
+            />
+            <div class="text-caption text-grey-5">
+              {{ $t('atlas.presetHint') }}
+            </div>
           </div>
         </q-card-section>
 
@@ -347,7 +358,7 @@ import { useQuasar } from 'quasar';
 import { v4 as uuid } from 'uuid';
 
 import { IAtlasMap, IAtlasPin } from 'src/components/models';
-import { NewDefaultAtlasMap } from 'src/lib/campaign';
+import { EBERRON_ATLAS_PRESETS, NewDefaultAtlasMaps } from 'src/lib/campaign';
 import { db } from 'src/lib/db';
 import { NewProgressTrack } from 'src/lib/tracks';
 import { useCampaign } from 'src/store/campaign';
@@ -367,9 +378,9 @@ export default defineComponent({
 
     const ensureAtlasMaps = (): IAtlasMap[] => {
       if (!Array.isArray(campaign.data.atlasMaps) || campaign.data.atlasMaps.length === 0) {
-        const initial = NewDefaultAtlasMap();
-        campaign.data.atlasMaps = [initial];
-        campaign.data.activeAtlasMapId = initial.id;
+        const initialMaps = NewDefaultAtlasMaps();
+        campaign.data.atlasMaps = initialMaps;
+        campaign.data.activeAtlasMapId = initialMaps[0].id;
       }
       return campaign.data.atlasMaps;
     };
@@ -585,12 +596,29 @@ export default defineComponent({
     const newMapSource = ref<'db' | 'url' | 'preset'>('db');
     const newMapFile = ref<File | null>(null);
     const newMapUrl = ref('');
+    const newMapPresetRef = ref(EBERRON_ATLAS_PRESETS[0].imageRef);
+
+    const presetMapOptions = EBERRON_ATLAS_PRESETS.map((preset) => ({
+      label: preset.name,
+      value: preset.imageRef,
+    }));
+
+    const presetNameSet = new Set(EBERRON_ATLAS_PRESETS.map((p) => p.name));
+
+    watch([newMapSource, newMapPresetRef], ([src, presetRef]) => {
+      if (src !== 'preset') return;
+      const preset = EBERRON_ATLAS_PRESETS.find((p) => p.imageRef === presetRef);
+      if (preset && (!newMapName.value.trim() || presetNameSet.has(newMapName.value.trim()))) {
+        newMapName.value = preset.name;
+      }
+    });
 
     const openAddMapDialog = () => {
       newMapName.value = '';
       newMapSource.value = 'db';
       newMapFile.value = null;
       newMapUrl.value = '';
+      newMapPresetRef.value = EBERRON_ATLAS_PRESETS[0].imageRef;
       showAddMapDialog.value = true;
     };
 
@@ -598,7 +626,7 @@ export default defineComponent({
       if (!newMapName.value.trim()) return false;
       if (newMapSource.value === 'db') return Boolean(newMapFile.value);
       if (newMapSource.value === 'url') return Boolean(newMapUrl.value.trim());
-      return true;
+      return Boolean(newMapPresetRef.value);
     });
 
     const readFileAsDataUrl = (file: File): Promise<string> =>
@@ -611,7 +639,7 @@ export default defineComponent({
 
     const createMap = async () => {
       const maps = ensureAtlasMaps();
-      let imageRef = DEFAULT_KHORVAIRE_MAP;
+      let imageRef = newMapPresetRef.value || DEFAULT_KHORVAIRE_MAP;
 
       if (newMapSource.value === 'db' && newMapFile.value) {
         const dataUrl = await readFileAsDataUrl(newMapFile.value);
@@ -686,6 +714,8 @@ export default defineComponent({
       newMapSource,
       newMapFile,
       newMapUrl,
+      newMapPresetRef,
+      presetMapOptions,
       canCreateMap,
       openAddMapDialog,
       createMap,

@@ -16,7 +16,15 @@ import {
   IStarship,
   IVault,
 } from 'components/models';
-import { NewCampaign, NewCombatState, NewDefaultAtlasMap, NewJournal, NewWealthTrack } from 'src/lib/campaign';
+import {
+  EBERRON_ATLAS_PRESETS,
+  NewCampaign,
+  NewCombatState,
+  NewDefaultAtlasMap,
+  NewDefaultAtlasMaps,
+  NewJournal,
+  NewWealthTrack,
+} from 'src/lib/campaign';
 import { NewAnnotation } from 'src/lib/sector';
 import { NewContaminationTrack, NewScrapLedger, normalizeFactionReputation } from 'src/lib/wasteforgedHelpers';
 import { inferCampaignMode, setActiveMode } from 'src/modes';
@@ -347,15 +355,26 @@ export const useCampaign = defineStore({
           setActiveMode(campaign.mode);
           if (campaign.mode === 'eberron') {
             if (!Array.isArray(campaign.atlasMaps) || campaign.atlasMaps.length === 0) {
-              const initialMap = NewDefaultAtlasMap();
-              campaign.atlasMaps = [initialMap];
-              campaign.activeAtlasMapId = initialMap.id;
+              const initialMaps = NewDefaultAtlasMaps();
+              campaign.atlasMaps = initialMaps;
+              campaign.activeAtlasMapId = initialMaps[0].id;
             } else {
               campaign.atlasMaps.forEach((m) => {
                 if (m.imageSource === 'preset' && m.imageRef === 'maps/eberron/khorvaire-placeholder.svg') {
                   m.imageRef = 'maps/eberron/khorvaire.webp';
                 }
               });
+              const hasExtraContinentPreset = campaign.atlasMaps.some(
+                (m) => m.imageSource === 'preset' && m.imageRef !== 'maps/eberron/khorvaire.webp'
+              );
+              if (!hasExtraContinentPreset) {
+                const existingRefs = new Set(campaign.atlasMaps.map((m) => m.imageRef));
+                EBERRON_ATLAS_PRESETS.forEach((preset) => {
+                  if (!existingRefs.has(preset.imageRef)) {
+                    campaign.atlasMaps?.push(NewDefaultAtlasMap(preset));
+                  }
+                });
+              }
             }
           }
           if (!campaign.character.wealth) {

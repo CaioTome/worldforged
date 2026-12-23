@@ -168,14 +168,33 @@ export const NewCombatState = (): ICombatState => {
   };
 };
 
-export const NewDefaultAtlasMap = (): IAtlasMap => {
+export interface IAtlasPresetMap {
+  key: string;
+  name: string;
+  imageRef: string;
+}
+
+export const EBERRON_ATLAS_PRESETS: ReadonlyArray<IAtlasPresetMap> = [
+  { key: 'khorvaire', name: 'Khorvaire', imageRef: 'maps/eberron/khorvaire.webp' },
+  { key: 'aerenal', name: 'Aerenal', imageRef: 'maps/eberron/aerenal.webp' },
+  { key: 'argonnessen', name: 'Argonnessen', imageRef: 'maps/eberron/argonnessen.webp' },
+  { key: 'frostfell', name: 'Frostfell', imageRef: 'maps/eberron/frostfell.webp' },
+  { key: 'sarlona', name: 'Sarlona', imageRef: 'maps/eberron/sarlona.webp' },
+  { key: 'xendrik', name: "Xen'drik", imageRef: 'maps/eberron/xendrik.webp' },
+];
+
+export const NewDefaultAtlasMap = (preset: IAtlasPresetMap = EBERRON_ATLAS_PRESETS[0]): IAtlasMap => {
   return {
     id: uuid(),
-    name: 'Khorvaire',
+    name: preset.name,
     imageSource: 'preset',
-    imageRef: 'maps/eberron/khorvaire.webp',
+    imageRef: preset.imageRef,
     pins: [],
   };
+};
+
+export const NewDefaultAtlasMaps = (): IAtlasMap[] => {
+  return EBERRON_ATLAS_PRESETS.map((preset) => NewDefaultAtlasMap(preset));
 };
 
 export const NewCampaign = (mode: CampaignMode = 'starforged', name?: string): ICampaign => {
@@ -199,9 +218,9 @@ export const NewCampaign = (mode: CampaignMode = 'starforged', name?: string): I
   };
 
   if (mode === 'eberron') {
-    const initialMap = NewDefaultAtlasMap();
-    campaign.atlasMaps = [initialMap];
-    campaign.activeAtlasMapId = initialMap.id;
+    const initialMaps = NewDefaultAtlasMaps();
+    campaign.atlasMaps = initialMaps;
+    campaign.activeAtlasMapId = initialMaps[0].id;
   }
 
   return campaign;
