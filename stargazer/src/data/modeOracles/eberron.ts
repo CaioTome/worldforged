@@ -1,4 +1,5 @@
 import { IExtraOracleRow, IModeOracleBundle } from './types';
+import { EBERRON_RISING_EXTRA_TABLES } from './eberronRising';
 
 const row = (floor: number, ceiling: number, result: string, canonicalResult?: string): IExtraOracleRow => ({
   Floor: floor,
@@ -953,5 +954,6 @@ export const eberronOracles: IModeOracleBundle = {
         row(99, 100, 'Role duas vezes — os dois passageiros estão prestes a entrar em conflito', 'Roll twice'),
       ],
     },
+    ...EBERRON_RISING_EXTRA_TABLES,
   },
 };

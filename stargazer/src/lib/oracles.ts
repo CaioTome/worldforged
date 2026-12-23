@@ -203,7 +203,12 @@ export const rollDetailed = (id: string, num?: number): IRollDetailed => {
   const activeRows = activeTable as IExtraOracleRow[];
   const enRows = (enTable && Array.isArray(enTable) ? enTable : activeTable) as IExtraOracleRow[];
 
-  const n = num !== undefined ? num : d(100);
+  const bundle = getModeOracleBundle(getActiveModeSafe());
+  const diceSpec = bundle?.extraTables[id]?.Dice;
+  const diceMatch = diceSpec ? /^1d(\d+)$/i.exec(diceSpec.trim()) : null;
+  const dieSides = diceMatch ? Number(diceMatch[1]) : 100;
+
+  const n = num !== undefined ? num : d(dieSides);
   const activeRow = matchRowByRoll(activeRows, n) as IExtraOracleRow | undefined;
   const enRow = (matchRowByRoll(enRows, n) as IExtraOracleRow | undefined) ?? activeRow;
 

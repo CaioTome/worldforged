@@ -113,6 +113,20 @@ test('Worldforged multi-mode E2E suite (Starforged, Wasteforged, Eberron)', asyn
     assert.equal(await page.locator('.q-layout.crt').count(), 0, 'Eberron must never enable CRT scanlines');
     assert.ok(!eberronRightText.includes('&amp;'), 'Oracles must not contain raw &amp; HTML entities');
 
+    // Verify Eberron Compendium (166 Rising tables) collapsible group and rolling
+    await page.locator('#oracles > .q-expansion-item__container > .q-item').click();
+    await page.waitForTimeout(200);
+    const compendiumGroup = page.locator('[data-testid="oracle-group-eberronCompendium"]');
+    assert.equal(await compendiumGroup.count(), 1, 'Eberron must render the Compendium collapsible oracle group');
+    await compendiumGroup.locator('> .q-expansion-item__container > .q-item').click();
+    await page.waitForTimeout(200);
+    await compendiumGroup.locator('.oracles > .q-expansion-item__container > .q-item').first().click();
+    await page.waitForTimeout(200);
+    await compendiumGroup.locator('[data-testid="eberron-rising-roll-btn"]').first().click();
+    await page.waitForTimeout(200);
+    const risingVal = await compendiumGroup.locator('[data-testid="eberron-rising-result"] input').first().inputValue();
+    assert.ok(risingVal.trim().length > 0, 'Eberron Rising oracle roll must populate a result');
+
     await page.goto(`${server.url}#/sector`);
     await page.waitForSelector('[data-testid="atlas-viewport"]', { state: 'visible' });
     await page.locator('[data-testid="atlas-add-pin-btn"]').click();

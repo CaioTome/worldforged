@@ -60,6 +60,7 @@
             :label="$t(`oracles.categories.${panel}`)"
           >
             <o-custom v-if="panel === 'custom'" @new="addOracle" @edit="editOracle" />
+            <o-eberron-rising v-else-if="isRisingPanel(panel)" :section="panel" />
             <component v-else :is="panelComponents[panel]" />
           </q-expansion-item>
         </div>
@@ -110,6 +111,8 @@ import OEberronWorld from './OEberronWorld.vue';
 import OEberronIntrigue from './OEberronIntrigue.vue';
 import OEberronBiome from './OEberronBiome.vue';
 import OEberronPlane from './OEberronPlane.vue';
+import OEberronRising from './OEberronRising.vue';
+import { EBERRON_RISING_CATALOG, EberronRisingSectionKey } from 'src/data/modeOracles/eberronRising';
 import OSettlement from './OSettlement.vue';
 import OStarship from './OStarship.vue';
 import ODerelict from './ODerelict.vue';
@@ -123,7 +126,20 @@ import OMisc from './OMisc.vue';
 import OCustom from './OCustom.vue';
 import OEditor from './OEditor.vue';
 
-const PANEL_COMPONENTS: Record<OraclePanelKey, Component> = {
+const RISING_PANEL_SET = new Set<string>([
+  'eberronOrigins',
+  'eberronPatrons',
+  'eberronLandsThemes',
+  'eberronFactions',
+  'eberronLastWar',
+  'eberronSharn',
+  'eberronArcana',
+]);
+
+const isRisingPanel = (panel: OraclePanelEntry): panel is EberronRisingSectionKey =>
+  RISING_PANEL_SET.has(panel);
+
+const PANEL_COMPONENTS: Record<Exclude<OraclePanelKey, EberronRisingSectionKey>, Component> = {
   core: OCore,
   space: OSpace,
   planet: OPlanet,
@@ -155,6 +171,7 @@ export default defineComponent({
     OEberronIntrigue,
     OEberronBiome,
     OEberronPlane,
+    OEberronRising,
     OSettlement,
     OStarship,
     ODerelict,
@@ -196,6 +213,13 @@ export default defineComponent({
       if (label.includes(q)) return true;
       if (panel === 'custom') {
         return oraclesStore.data.some((o) => (o.Name || '').toLowerCase().includes(q));
+      }
+      if (isRisingPanel(panel)) {
+        return EBERRON_RISING_CATALOG.some(
+          (entry) =>
+            entry.section === panel &&
+            (entry.name.toLowerCase().includes(q) || entry.enName.toLowerCase().includes(q))
+        );
       }
       return false;
     };
@@ -280,6 +304,7 @@ export default defineComponent({
     return {
       activeMode,
       panelComponents: PANEL_COMPONENTS,
+      isRisingPanel,
       filter,
       isSearching,
       hasGroups,
