@@ -91,16 +91,20 @@
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
+      @pointercancel="onPointerUp"
       @pointerleave="onPointerUp"
     >
-      <!-- Floating Zoom Controls -->
-      <div class="atlas-zoom-controls row items-center q-gutter-xs" @pointerdown.stop @click.stop>
-        <q-btn round dense flat size="sm" icon="remove" @click="adjustZoom(-0.25)" />
-        <q-badge color="secondary" text-color="white" class="q-px-xs">
-          {{ Math.round(zoom * 100) }}%
-        </q-badge>
-        <q-btn round dense flat size="sm" icon="add" @click="adjustZoom(0.25)" />
-        <q-btn round dense flat size="sm" icon="center_focus_strong" @click="resetView">
+      <!-- Floating Reset Control -->
+      <div class="atlas-zoom-controls row items-center" @pointerdown.stop @click.stop>
+        <q-btn
+          round
+          dense
+          flat
+          size="sm"
+          icon="center_focus_strong"
+          data-testid="atlas-reset-view-btn"
+          @click="resetView"
+        >
           <q-tooltip>{{ $t('common.reset') }}</q-tooltip>
         </q-btn>
       </div>
@@ -109,10 +113,7 @@
       <div
         v-if="activeMap"
         class="atlas-stage"
-        :style="{
-          transform: `translate(${panX}px, ${panY}px) scale(${zoom})`,
-          '--atlas-zoom': zoom,
-        }"
+        :style="stageStyle"
       >
         <img
           ref="mapImgRef"
@@ -121,6 +122,7 @@
           class="atlas-image"
           draggable="false"
           data-testid="atlas-image"
+          @load="onImageLoad"
           @click="onMapClick"
         />
 
@@ -352,7 +354,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, ref, watch } from 'vue';
+import { computed, defineComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useQuasar } from 'quasar';
 import { v4 as uuid } from 'uuid';
@@ -433,50 +435,99 @@ export default defineComponent({
     watch(
       () => [activeMap.value?.id, activeMap.value?.imageSource, activeMap.value?.imageRef],
       () => {
-        void resolveActiveImage();
+        void resolveActiveImage().then(() =>
+          nextTick(() => {
+            if (mapImgRef.value?.complete && mapImgRef.value.naturalWidth > 0) {
+              fitToViewport();
+            }
+          })
+        );
       },
       { immediate: true }
     );
 
-    // Pan & Zoom state
+    // Pan & Zoom state (zoom = 1 always means fitted to viewport)
+    const MIN_ZOOM = 1;
+    const MAX_ZOOM = 8;
     const viewportRef = ref<HTMLElement | null>(null);
     const mapImgRef = ref<HTMLImageElement | null>(null);
+    const stageWidth = ref<number>(0);
+    const stageHeight = ref<number>(0);
     const zoom = ref(1);
     const panX = ref(0);
     const panY = ref(0);
     const isDragging = ref(false);
-    let dragStartX = 0;
-    let dragStartY = 0;
-    let startPanX = 0;
-    let startPanY = 0;
 
-    const adjustZoom = (delta: number) => {
-      const prevZoom = zoom.value;
-      const nextZoom = Math.max(1, Math.min(8, Number((prevZoom + delta).toFixed(2))));
-      if (nextZoom === prevZoom) return;
+    const clampZoom = (val: number): number =>
+      Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(val.toFixed(4))));
 
+    const fitToViewport = () => {
       const vp = viewportRef.value;
-      if (vp) {
-        const cx = vp.clientWidth / 2;
-        const cy = vp.clientHeight / 2;
-        const ratio = nextZoom / prevZoom;
-        panX.value = cx - (cx - panX.value) * ratio;
-        panY.value = cy - (cy - panY.value) * ratio;
+      const img = mapImgRef.value;
+      if (!vp || !img || !img.naturalWidth || !img.naturalHeight) {
+        zoom.value = 1;
+        panX.value = 0;
+        panY.value = 0;
+        return;
       }
-      zoom.value = nextZoom;
+      const vpW = vp.clientWidth;
+      const vpH = vp.clientHeight;
+      if (vpW <= 0 || vpH <= 0) return;
+
+      const fitScale = Math.min(vpW / img.naturalWidth, vpH / img.naturalHeight);
+      const w = img.naturalWidth * fitScale;
+      const h = img.naturalHeight * fitScale;
+
+      stageWidth.value = w;
+      stageHeight.value = h;
+      zoom.value = 1;
+      panX.value = (vpW - w) / 2;
+      panY.value = (vpH - h) / 2;
+    };
+
+    const onImageLoad = () => {
+      fitToViewport();
     };
 
     const resetView = () => {
-      zoom.value = 1;
-      panX.value = 0;
-      panY.value = 0;
+      fitToViewport();
     };
 
+    const stageStyle = computed(() => {
+      const base: Record<string, string | number> = {
+        transform: `translate(${panX.value}px, ${panY.value}px) scale(${zoom.value})`,
+        '--atlas-zoom': zoom.value,
+      };
+      if (stageWidth.value > 0 && stageHeight.value > 0) {
+        base.width = `${stageWidth.value}px`;
+        base.height = `${stageHeight.value}px`;
+      } else {
+        base.width = '100%';
+        base.height = 'auto';
+      }
+      return base;
+    });
+
+    let resizeObserver: ResizeObserver | null = null;
+    onMounted(() => {
+      if (typeof ResizeObserver !== 'undefined' && viewportRef.value) {
+        resizeObserver = new ResizeObserver(() => {
+          if (zoom.value <= 1.001) {
+            fitToViewport();
+          }
+        });
+        resizeObserver.observe(viewportRef.value);
+      }
+    });
+    onBeforeUnmount(() => {
+      resizeObserver?.disconnect();
+      resizeObserver = null;
+    });
+
     const onWheel = (ev: WheelEvent) => {
-      const step = zoom.value >= 2 ? 0.5 : 0.25;
-      const delta = ev.deltaY < 0 ? step : -step;
+      const factor = ev.deltaY < 0 ? 1.15 : 1 / 1.15;
       const prevZoom = zoom.value;
-      const nextZoom = Math.max(1, Math.min(8, Number((prevZoom + delta).toFixed(2))));
+      const nextZoom = clampZoom(prevZoom * factor);
       if (nextZoom === prevZoom) return;
 
       const vp = viewportRef.value;
@@ -494,23 +545,92 @@ export default defineComponent({
     const placingPin = ref(false);
     const highlightedPinId = ref('');
 
+    // Multi-touch (pinch-to-zoom + pan) and single-pointer pan
+    const activePointers = new Map<number, { x: number; y: number }>();
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startPanX = 0;
+    let startPanY = 0;
+    let lastPinchDist = 0;
+    let lastPinchMidX = 0;
+    let lastPinchMidY = 0;
+
+    const getPinchMetrics = () => {
+      const pts = Array.from(activePointers.values());
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy),
+        midX: (pts[0].x + pts[1].x) / 2,
+        midY: (pts[0].y + pts[1].y) / 2,
+      };
+    };
+
     const onPointerDown = (ev: PointerEvent) => {
       if (placingPin.value) return;
-      isDragging.value = true;
-      dragStartX = ev.clientX;
-      dragStartY = ev.clientY;
-      startPanX = panX.value;
-      startPanY = panY.value;
+      activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+      if (activePointers.size === 1) {
+        isDragging.value = true;
+        dragStartX = ev.clientX;
+        dragStartY = ev.clientY;
+        startPanX = panX.value;
+        startPanY = panY.value;
+      } else if (activePointers.size === 2) {
+        isDragging.value = true;
+        const { dist, midX, midY } = getPinchMetrics();
+        lastPinchDist = dist;
+        lastPinchMidX = midX;
+        lastPinchMidY = midY;
+      }
     };
 
     const onPointerMove = (ev: PointerEvent) => {
-      if (!isDragging.value) return;
-      panX.value = startPanX + (ev.clientX - dragStartX);
-      panY.value = startPanY + (ev.clientY - dragStartY);
+      if (!activePointers.has(ev.pointerId)) return;
+      activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+      if (activePointers.size === 1 && isDragging.value) {
+        panX.value = startPanX + (ev.clientX - dragStartX);
+        panY.value = startPanY + (ev.clientY - dragStartY);
+      } else if (activePointers.size >= 2) {
+        const { dist, midX, midY } = getPinchMetrics();
+        const vp = viewportRef.value;
+        if (vp && lastPinchDist > 0 && dist > 0) {
+          const rect = vp.getBoundingClientRect();
+          const prevZoom = zoom.value;
+          const nextZoom = clampZoom(prevZoom * (dist / lastPinchDist));
+          const ratio = nextZoom / prevZoom;
+
+          const prevRelX = lastPinchMidX - rect.left;
+          const prevRelY = lastPinchMidY - rect.top;
+          const nextRelX = midX - rect.left;
+          const nextRelY = midY - rect.top;
+
+          panX.value = nextRelX - (prevRelX - panX.value) * ratio;
+          panY.value = nextRelY - (prevRelY - panY.value) * ratio;
+          zoom.value = nextZoom;
+        }
+        lastPinchDist = dist;
+        lastPinchMidX = midX;
+        lastPinchMidY = midY;
+      }
     };
 
-    const onPointerUp = () => {
-      isDragging.value = false;
+    const onPointerUp = (ev: PointerEvent) => {
+      activePointers.delete(ev.pointerId);
+      if (activePointers.size === 1) {
+        // Smoothly hand off from pinch back to 1-finger pan without jumping
+        const remaining = Array.from(activePointers.values())[0];
+        dragStartX = remaining.x;
+        dragStartY = remaining.y;
+        startPanX = panX.value;
+        startPanY = panY.value;
+        lastPinchDist = 0;
+        isDragging.value = true;
+      } else if (activePointers.size === 0) {
+        lastPinchDist = 0;
+        isDragging.value = false;
+      }
     };
 
     // Universal Pins
@@ -688,11 +808,12 @@ export default defineComponent({
       resolvedImageSrc,
       viewportRef,
       mapImgRef,
+      stageStyle,
       zoom,
       panX,
       panY,
       isDragging,
-      adjustZoom,
+      onImageLoad,
       resetView,
       onWheel,
       onPointerDown,
@@ -729,13 +850,15 @@ export default defineComponent({
 .atlas-viewport {
   position: relative;
   width: 100%;
+  height: 68vh;
   min-height: 360px;
-  max-height: 70vh;
+  max-height: 760px;
   overflow: hidden;
   border: 1px solid rgba(128, 128, 128, 0.3);
   background: rgba(0, 0, 0, 0.25);
   cursor: grab;
   user-select: none;
+  touch-action: none;
 
   &--dragging {
     cursor: grabbing;
@@ -743,10 +866,6 @@ export default defineComponent({
 
   &--placing {
     cursor: crosshair;
-  }
-
-  &--zoomed {
-    touch-action: none;
   }
 }
 
@@ -759,20 +878,20 @@ export default defineComponent({
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 6px;
-  padding: 2px 6px;
+  padding: 2px;
 }
 
 .atlas-stage {
-  position: relative;
-  display: inline-block;
-  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
   transform-origin: 0 0;
 }
 
 .atlas-image {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   user-select: none;
 }
 
