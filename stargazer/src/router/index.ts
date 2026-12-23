@@ -33,5 +33,26 @@ export default route(function (/* { store, ssrContext } */) {
     ),
   });
 
+  const CHUNK_RELOAD_KEY = 'worldforged:chunk-reload';
+  Router.onError((err, to) => {
+    const msg = String((err as Error)?.message || err || '');
+    const isChunkError =
+      (err as Error)?.name === 'ChunkLoadError' ||
+      /Loading chunk|Failed to fetch dynamically imported module/i.test(msg);
+    if (isChunkError && typeof window !== 'undefined' && !sessionStorage.getItem(CHUNK_RELOAD_KEY)) {
+      sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
+      if (to?.fullPath) {
+        window.location.hash = `#${to.fullPath}`;
+      }
+      window.location.reload();
+    }
+  });
+
+  Router.afterEach(() => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+    }
+  });
+
   return Router;
 });

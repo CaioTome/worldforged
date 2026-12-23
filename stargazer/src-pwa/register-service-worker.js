@@ -28,7 +28,11 @@ register(process.env.SERVICE_WORKER_FILE, {
   },
 
   updated (/* registration */) {
-    // console.log('New content is available; please refresh.')
+    // New service worker activated; reload once so lazy-loaded chunks match the latest deploy
+    if (typeof window !== 'undefined' && !sessionStorage.getItem('worldforged:sw-reloaded')) {
+      sessionStorage.setItem('worldforged:sw-reloaded', '1')
+      window.location.reload()
+    }
   },
 
   offline () {

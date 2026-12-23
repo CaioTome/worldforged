@@ -137,7 +137,7 @@
             left: `${pin.xPct}%`,
             top: `${pin.yPct}%`,
           }"
-          :title="pin.title.trim() || $t('atlas.untitledPin')"
+          :title="(pin.title || '').trim() || $t('atlas.untitledPin')"
           :data-testid="`atlas-pin-${pin.id}`"
           @click.stop="openPinEditor(pin.id)"
         >
@@ -152,7 +152,7 @@
             <circle cx="12" cy="11.5" r="3" fill="#ffffff" opacity="0.9" />
           </svg>
           <span
-            v-if="config.data.map.showLabels !== false && pin.title.trim()"
+            v-if="config.data.map.showLabels !== false && (pin.title || '').trim()"
             class="atlas-pin__label"
           >{{ pin.title }}</span>
         </button>
@@ -185,7 +185,7 @@
         v-for="pin in filteredPins"
         :key="`list-${pin.id}`"
         icon="mdi-map-marker"
-        :label="pin.title.trim() || $t('atlas.untitledPin')"
+        :label="(pin.title || '').trim() || $t('atlas.untitledPin')"
       >
         <div class="q-pa-sm q-gutter-sm">
           <q-input v-model="pin.title" outlined dense :label="$t('common.name')" />
@@ -296,7 +296,7 @@
         <q-card-section class="row items-center justify-between bg-secondary text-white">
           <div class="row items-center q-gutter-xs text-h6 sf-header">
             <q-icon name="mdi-map-marker" />
-            <span>{{ editingPin.title.trim() || $t('atlas.untitledPin') }}</span>
+            <span>{{ (editingPin.title || '').trim() || $t('atlas.untitledPin') }}</span>
           </div>
           <q-btn flat dense round icon="close" @click="showPinEditor = false" />
         </q-card-section>
@@ -354,7 +354,7 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, defineComponent, nextTick, onActivated, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useQuasar } from 'quasar';
 import { v4 as uuid } from 'uuid';
@@ -374,20 +374,88 @@ export default defineComponent({
     const { t } = useI18n();
     const $q = useQuasar();
 
-    if (config.data.map.showLabels === undefined) {
+    if (!config.data.map) {
+      config.data.map = {
+        height: 400,
+        width: 800,
+        hexSize: 20,
+        animations: false,
+        topoGrid: true,
+        showLabels: true,
+      };
+    } else if (config.data.map.showLabels === undefined) {
       config.data.map.showLabels = true;
     }
+
+    // Pan & Zoom state (declared before watchers/setters to avoid TDZ issues)
+    const MIN_ZOOM = 1;
+    const MAX_ZOOM = 8;
+    const viewportRef = ref<HTMLElement | null>(null);
+    const mapImgRef = ref<HTMLImageElement | null>(null);
+    const stageWidth = ref<number>(0);
+    const stageHeight = ref<number>(0);
+    const zoom = ref(1);
+    const panX = ref(0);
+    const panY = ref(0);
+    const isDragging = ref(false);
+
+    const clampZoom = (val: number): number =>
+      Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(val.toFixed(4))));
+
+    const fitToViewport = () => {
+      const vp = viewportRef.value;
+      const img = mapImgRef.value;
+      if (!vp || !img || !img.naturalWidth || !img.naturalHeight) {
+        zoom.value = 1;
+        panX.value = 0;
+        panY.value = 0;
+        return;
+      }
+      const vpW = vp.clientWidth;
+      const vpH = vp.clientHeight;
+      if (vpW <= 0 || vpH <= 0) return;
+
+      const fitScale = Math.min(vpW / img.naturalWidth, vpH / img.naturalHeight);
+      const w = img.naturalWidth * fitScale;
+      const h = img.naturalHeight * fitScale;
+
+      stageWidth.value = w;
+      stageHeight.value = h;
+      zoom.value = 1;
+      panX.value = (vpW - w) / 2;
+      panY.value = (vpH - h) / 2;
+    };
+
+    const onImageLoad = () => {
+      fitToViewport();
+    };
+
+    const resetView = () => {
+      fitToViewport();
+    };
 
     const ensureAtlasMaps = (): IAtlasMap[] => {
       if (!Array.isArray(campaign.data.atlasMaps) || campaign.data.atlasMaps.length === 0) {
         const initialMaps = NewDefaultAtlasMaps();
         campaign.data.atlasMaps = initialMaps;
         campaign.data.activeAtlasMapId = initialMaps[0].id;
+      } else {
+        campaign.data.atlasMaps.forEach((m) => {
+          if (!Array.isArray(m.pins)) m.pins = [];
+        });
       }
       return campaign.data.atlasMaps;
     };
 
-    const atlasMaps = computed(() => ensureAtlasMaps());
+    ensureAtlasMaps();
+    watch(
+      () => campaign.data.id,
+      () => {
+        ensureAtlasMaps();
+      }
+    );
+
+    const atlasMaps = computed<IAtlasMap[]>(() => campaign.data.atlasMaps || []);
 
     const activeMapId = computed<string>({
       get: () => {
@@ -446,53 +514,6 @@ export default defineComponent({
       { immediate: true }
     );
 
-    // Pan & Zoom state (zoom = 1 always means fitted to viewport)
-    const MIN_ZOOM = 1;
-    const MAX_ZOOM = 8;
-    const viewportRef = ref<HTMLElement | null>(null);
-    const mapImgRef = ref<HTMLImageElement | null>(null);
-    const stageWidth = ref<number>(0);
-    const stageHeight = ref<number>(0);
-    const zoom = ref(1);
-    const panX = ref(0);
-    const panY = ref(0);
-    const isDragging = ref(false);
-
-    const clampZoom = (val: number): number =>
-      Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(val.toFixed(4))));
-
-    const fitToViewport = () => {
-      const vp = viewportRef.value;
-      const img = mapImgRef.value;
-      if (!vp || !img || !img.naturalWidth || !img.naturalHeight) {
-        zoom.value = 1;
-        panX.value = 0;
-        panY.value = 0;
-        return;
-      }
-      const vpW = vp.clientWidth;
-      const vpH = vp.clientHeight;
-      if (vpW <= 0 || vpH <= 0) return;
-
-      const fitScale = Math.min(vpW / img.naturalWidth, vpH / img.naturalHeight);
-      const w = img.naturalWidth * fitScale;
-      const h = img.naturalHeight * fitScale;
-
-      stageWidth.value = w;
-      stageHeight.value = h;
-      zoom.value = 1;
-      panX.value = (vpW - w) / 2;
-      panY.value = (vpH - h) / 2;
-    };
-
-    const onImageLoad = () => {
-      fitToViewport();
-    };
-
-    const resetView = () => {
-      fitToViewport();
-    };
-
     const stageStyle = computed(() => {
       const base: Record<string, string | number> = {
         transform: `translate(${panX.value}px, ${panY.value}px) scale(${zoom.value})`,
@@ -518,6 +539,16 @@ export default defineComponent({
         });
         resizeObserver.observe(viewportRef.value);
       }
+      if (mapImgRef.value?.complete && mapImgRef.value.naturalWidth > 0) {
+        fitToViewport();
+      }
+    });
+    onActivated(() => {
+      void nextTick(() => {
+        if (zoom.value <= 1.001 || stageWidth.value === 0) {
+          fitToViewport();
+        }
+      });
     });
     onBeforeUnmount(() => {
       resizeObserver?.disconnect();
