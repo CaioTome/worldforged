@@ -1033,7 +1033,7 @@ const EXTRA_ASSET_SEEDS: IExtraAssetSeed[] = [
       },
       {
         "marked": false,
-        "rawText": "Ao usar *Conjuração de Campo* ou *Conjuração de Combate*, você também pode:\n  * **Canalizar sua própria energia:** rolar **+espírito** ou **+saúde** no lugar de **+suprimentos**. Sempre que um custo recair sobre seus componentes (**Sacrificar Recursos**), aplique-o no medidor escolhido (**Suportar Estresse** ou **Suportar Dano**).\n  * **Completar com momentum:** após rolar, em vez de queimar todo o seu **momentum**, fazer **Perder Momentum (-X)** para somar **+X** à sua pontuação de ação (até o máximo de **10**). Este efeito não cria nem remove resultados duplos.",
+        "rawText": "Ao usar *Conjuração de Campo* ou *Conjuração de Combate*, você pode forçar o resultado **após rolar** para somar **+X** à sua pontuação de ação (até o máximo de **10**), pagando o custo de **(-X)** com **Perder Momentum**, **Suportar Estresse** ou **Suportar Dano** (você pode dividir o valor entre eles). Este efeito não cria nem remove resultados duplos.",
         "name": "Canalização Superior"
       }
     ]
