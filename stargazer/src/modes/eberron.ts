@@ -25,6 +25,38 @@ export const eberronMode: IModeDefinition = {
     'locationTheme',
     'misc',
   ],
+  oracleGroups: [
+    {
+      id: 'coreIntrigue',
+      labelKey: 'oracles.groups.coreIntrigue',
+      icon: 'mdi-drama-masks',
+      panels: ['core', 'eberronWorld', 'eberronIntrigue'],
+    },
+    {
+      id: 'travelBiomesPlanes',
+      labelKey: 'oracles.groups.travelBiomesPlanes',
+      icon: 'mdi-compass-rose',
+      panels: ['space', 'eberronBiome', 'eberronPlane', 'starship'],
+    },
+    {
+      id: 'placesRuins',
+      labelKey: 'oracles.groups.placesRuins',
+      icon: 'mdi-castle',
+      panels: ['settlement', 'derelict', 'vault', 'locationTheme'],
+    },
+    {
+      id: 'peopleFactions',
+      labelKey: 'oracles.groups.peopleFactions',
+      icon: 'mdi-account-group',
+      panels: ['character', 'faction', 'creature'],
+    },
+    {
+      id: 'miscCustom',
+      labelKey: 'oracles.groups.miscCustom',
+      icon: 'mdi-dots-horizontal-circle-outline',
+      panels: ['misc', 'custom'],
+    },
+  ],
   defaultThemePreset: 'sharnBrass',
   themePresets: {
     sharnBrass: {

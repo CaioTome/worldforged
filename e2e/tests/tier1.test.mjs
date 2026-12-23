@@ -1170,7 +1170,7 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
 
       const oracleText = await sess.page.locator('#oracles').innerText();
       assert.doesNotMatch(oracleText, /Could not find oracle/i);
-      const inputVal = await sess.page.locator('#oracles input').first().inputValue();
+      const inputVal = await sess.page.locator('#oracles .oracles input').first().inputValue();
       assert.ok(inputVal.trim().length > 0, 'Expected rolled PT-BR oracle value in input');
       assertCleanPageErrors(sess);
     } finally {

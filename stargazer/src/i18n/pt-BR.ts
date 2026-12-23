@@ -272,11 +272,21 @@ const ptBR: MessageSchema = {
     empty: 'Nenhum relacionamento registrado. Adicione ou gere um relacionamento.',
   },
   oracles: {
+    searchPlaceholder: 'Buscar categoria ou oráculo',
+    expandAll: 'Expandir todas as categorias',
+    collapseAll: 'Recolher todas as categorias',
     errors: {
       notFound: 'Não foi possível encontrar o oráculo',
       noMatch: 'Sem correspondência',
       badDice: 'Formato de dado inválido: {dice}',
       descriptionNotFound: 'Descrição não encontrada',
+    },
+    groups: {
+      coreIntrigue: 'Núcleo & Intriga',
+      travelBiomesPlanes: 'Viagens, Biomas & Planos',
+      placesRuins: 'Lugares, Ruínas & Assentamentos',
+      peopleFactions: 'Personagens, Facções & Criaturas',
+      miscCustom: 'Diversos & Personalizados',
     },
     categories: {
       core: 'Núcleo',

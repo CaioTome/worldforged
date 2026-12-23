@@ -270,11 +270,21 @@ const enUS = {
     empty: 'No relationships tracked yet. Add or generate a relationship.',
   },
   oracles: {
+    searchPlaceholder: 'Search category or oracle',
+    expandAll: 'Expand all categories',
+    collapseAll: 'Collapse all categories',
     errors: {
       notFound: 'Could not find oracle',
       noMatch: 'No match',
       badDice: 'Bad dice string: {dice}',
       descriptionNotFound: 'Description not found',
+    },
+    groups: {
+      coreIntrigue: 'Core & Intrigue',
+      travelBiomesPlanes: 'Travel, Biomes & Planes',
+      placesRuins: 'Places, Ruins & Settlements',
+      peopleFactions: 'Characters, Factions & Creatures',
+      miscCustom: 'Misc & Custom',
     },
     categories: {
       core: 'Core',

@@ -22,6 +22,15 @@ export type OraclePanelKey =
   | 'locationTheme'
   | 'misc';
 
+export type OraclePanelEntry = OraclePanelKey | 'custom';
+
+export interface IOracleGroupDefinition {
+  id: string;
+  labelKey: string;
+  icon: string;
+  panels: OraclePanelEntry[];
+}
+
 export interface IModeFeatures {
   truths: boolean;          // true APENAS em starforged
   reputation: boolean;      // true em wasteforged (Fallout) e eberron
@@ -41,6 +50,7 @@ export interface IModeDefinition {
   navLayout: ModeNavLayout;
   mapType: ModeMapType;
   oraclePanels: OraclePanelKey[];
+  oracleGroups?: IOracleGroupDefinition[];
   defaultThemePreset: string;
   themePresets: Record<string, Omit<IThemeConfig, 'preset'>>;
   features: IModeFeatures;
