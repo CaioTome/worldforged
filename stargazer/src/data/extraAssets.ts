@@ -1012,6 +1012,31 @@ const EXTRA_ASSET_SEEDS: IExtraAssetSeed[] = [
         "name": "Dança Final"
       }
     ]
+  },
+  {
+    "dfId": "Gatito/Assets/Path/MAGIA",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Ativos do Gatito",
+    "type": "Path",
+    "title": "Magia",
+    "originalTitle": "Magia",
+    "items": [
+      {
+        "marked": true,
+        "rawText": "Quando fizer **Verificar seu Equipamento** para improvisar um efeito mágico, poção ou pergaminho útil, receba **+1 de momentum** adicional em um acerto. Em um **sucesso fraco**, se escolher a opção de complicação ou atraso, faça **Perder Momentum (-1)** em vez de **(-2)**.",
+        "name": "Conjuração de Campo"
+      },
+      {
+        "marked": false,
+        "rawText": "Quando fizer **Atacar**, **Revidar**, **Reagir Sob Fogo** ou **Ganhar Terreno** usando um efeito mágico, você pode rolar **+suprimentos** no lugar do atributo do movimento *(não se aplica a movimentos de progresso)*. Quando o desfecho desse movimento exigir **Pagar o Preço** ou um movimento de sofrimento, você pode arcar com o custo através de **Sacrificar Recursos**.",
+        "name": "Conjuração de Combate"
+      },
+      {
+        "marked": false,
+        "rawText": "Ao usar *Conjuração de Campo* ou *Conjuração de Combate*, você também pode:\n  * **Canalizar sua própria energia:** rolar **+espírito** ou **+saúde** no lugar de **+suprimentos**. Sempre que um custo recair sobre seus componentes (**Sacrificar Recursos**), aplique-o no medidor escolhido (**Suportar Estresse** ou **Suportar Dano**).\n  * **Completar com momentum:** após rolar, em vez de queimar todo o seu **momentum**, fazer **Perder Momentum (-X)** para somar **+X** à sua pontuação de ação (até o máximo de **10**). Este efeito não cria nem remove resultados duplos.",
+        "name": "Canalização Superior"
+      }
+    ]
   }
 ];
 

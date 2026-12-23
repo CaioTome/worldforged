@@ -522,7 +522,7 @@
         <q-route-tab to="/" icon="mdi-account" :label="$t('nav.mobileCharacter')" />
         <q-route-tab to="/assets" icon="mdi-cards" :label="$t('assets.title')" />
         <q-route-tab to="/challenges" icon="mdi-sword-cross" :label="$t('nav.challenges')" />
-        <q-route-tab to="/combat" icon="mdi-shield-sword" :label="$t('nav.combat')" />
+        <q-route-tab to="/combat" icon="mdi-sword" :label="$t('nav.combat')" />
         <q-route-tab to="/sector" icon="mdi-map" :label="$t('nav.sector')" />
       </q-tabs>
     </q-footer>

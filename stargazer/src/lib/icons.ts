@@ -237,6 +237,7 @@ const ASSET_LOCAL_ICONS: Record<string, string> = {
   sniper: 'mdi-crosshairs',
   socialite: 'mdi-glass-cocktail',
   sorcerer: 'mdi-auto-fix',
+  magia: 'mdi-auto-fix',
   swashbuckler: 'mdi-sword-cross',
   tech: 'mdi-laptop',
   trader: 'mdi-scale-balance',

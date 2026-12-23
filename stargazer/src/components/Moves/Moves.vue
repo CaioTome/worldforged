@@ -68,7 +68,7 @@ const CATEGORY_ICONS: Record<string, string> = {
   quest: 'mdi-sword-cross',
   connection: 'mdi-handshake',
   exploration: 'mdi-compass',
-  combat: 'mdi-shield-sword',
+  combat: 'mdi-sword',
   suffer: 'mdi-heart-broken',
   threshold: 'mdi-skull-outline',
   recover: 'mdi-hospital-box',
