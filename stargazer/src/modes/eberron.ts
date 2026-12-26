@@ -112,6 +112,14 @@ export const eberronMode: IModeDefinition = {
       text: '#f0f9ff',
       hazard: '#f59e0b',
     },
+    aundairRoyal: {
+      primary: '#e6c155',
+      secondary: '#1b4399',
+      dark: '#0f2557',
+      card: '#0b0e14',
+      text: '#f8fafc',
+      hazard: '#38bdf8',
+    },
   },
   features: {
     truths: false,

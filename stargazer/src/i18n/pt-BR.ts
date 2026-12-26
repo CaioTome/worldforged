@@ -142,6 +142,7 @@ const ptBR: MessageSchema = {
       khorvaireParchment: 'Pergaminho de Khorvaire',
       mournlandMist: 'Névoa do Luto',
       silverFlame: 'Chama Prateada',
+      aundairRoyal: 'Azul Real de Aundair',
       custom: 'Personalizado',
     },
     themePrimary: 'Primária',

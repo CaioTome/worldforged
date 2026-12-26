@@ -140,6 +140,7 @@ const enUS = {
       khorvaireParchment: 'Khorvaire Parchment',
       mournlandMist: 'Mournland Mist',
       silverFlame: 'Silver Flame',
+      aundairRoyal: 'Aundair Royal Blue',
       custom: 'Custom',
     },
     themePrimary: 'Primary',
