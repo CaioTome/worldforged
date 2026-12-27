@@ -221,5 +221,5 @@ export default defineComponent({
 <style lang="sass">
 .derelict-header
   background-color: $derelict
-  text-shadow: 1px 1px 1px $dark-page
+  text-shadow: none
 </style>

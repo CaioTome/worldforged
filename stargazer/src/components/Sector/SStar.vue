@@ -94,5 +94,5 @@ export default defineComponent({
 <style lang="sass">
 .star-header
   background-color: $star
-  text-shadow: 1px 1px 1px $dark-page
+  text-shadow: none
 </style>

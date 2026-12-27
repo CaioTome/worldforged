@@ -122,7 +122,7 @@ export const eberronMode: IModeDefinition = {
       dark: '#ffffff',
       card: '#ffffff',
       text: '#0b0e14',
-      button: '#0b0e14',
+      button: '#e6c155',
       hazard: '#38bdf8',
     },
   },

@@ -279,5 +279,5 @@ export default defineComponent({
 <style lang="sass">
 .person-header
   background-color: $person
-  text-shadow: 1px 1px 1px $dark-page
+  text-shadow: none
 </style>

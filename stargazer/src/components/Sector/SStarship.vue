@@ -184,5 +184,5 @@ export default defineComponent({
 <style lang="sass">
 .starship-header
   background-color: $ship
-  text-shadow: 1px 1px 1px $dark-page
+  text-shadow: none
 </style>

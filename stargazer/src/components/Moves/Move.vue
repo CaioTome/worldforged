@@ -111,7 +111,7 @@ export default defineComponent({
     padding: 0
 
 :deep(.move-header)
-  text-shadow: 1px 1px 1px #4C566A
+  text-shadow: none
 
 :deep(.session)
   background-color: $session

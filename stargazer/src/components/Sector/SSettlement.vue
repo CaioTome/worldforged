@@ -180,5 +180,5 @@ export default defineComponent({
 <style lang="sass">
 .settlement-header
   background-color: $settlement
-  text-shadow: 1px 1px 1px $dark-page
+  text-shadow: none
 </style>

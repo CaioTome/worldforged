@@ -241,6 +241,7 @@ body.body--light .q-separator {
 
 body.body--light .move-header {
   border-color: var(--wf-border-color);
+  text-shadow: none !important;
 }
 
 body.body--light .asset-bg.rounded-borders {
@@ -374,6 +375,20 @@ textarea {
   border-bottom: 3px double var(--wf-border-color);
 }
 
+// Flat header/footer/drawer-nav icons follow text color for crisp contrast on light themes
+.classic-header .q-btn.q-btn--flat:not([class*='text-']),
+.classic-footer .q-btn.q-btn--flat:not([class*='text-']),
+.right-drawer-nav .q-btn.q-btn--flat:not([class*='text-']) {
+  color: var(--sf-text-color);
+}
+
+[data-mode='eberron'] .move-header {
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: none;
+}
+
 [data-mode='eberron'] .q-drawer {
   background: var(--sf-dark-bg);
   color: var(--sf-text-color);
@@ -423,10 +438,6 @@ textarea {
   text-transform: uppercase;
   line-height: 1.2;
   color: var(--sf-text-color);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
-}
-
-[data-mode='eberron'] body.body--light .eb-masthead__title {
   text-shadow: none;
 }
 

@@ -97,5 +97,5 @@ export default defineComponent({
 <style lang="sass">
 .sighting-header
   background-color: $sighting
-  text-shadow: 1px 1px 1px $dark-page
+  text-shadow: none
 </style>
