@@ -1027,11 +1027,33 @@ const EXTRA_ASSET_SEEDS: IExtraAssetSeed[] = [
       },
       {
         "marked": false,
-        "rawText": "Quando fizer **Atacar**, **Revidar**, **Reagir Sob Fogo** ou **Ganhar Terreno** usando um efeito mágico, você pode rolar **+suprimentos** no lugar do atributo do movimento *(não se aplica a movimentos de progresso)*. Quando o desfecho desse movimento exigir **Pagar o Preço** ou um movimento de sofrimento, você pode arcar com o custo através de **Sacrificar Recursos**."
+        "rawText": "Quando fizer **Atacar**, **Revidar**, **Reagir Sob Fogo**, **Ganhar Terreno** ou **Batalhar** usando um efeito mágico, você pode rolar **+suprimentos** no lugar do atributo do movimento *(não se aplica a movimentos de progresso)*. Quando o desfecho desse movimento exigir **Pagar o Preço** ou um movimento de sofrimento, você pode arcar com o custo através de **Sacrificar Recursos**."
       },
       {
         "marked": false,
         "rawText": "Ao usar o nível 1 ou 2 deste ativo, você pode forçar o resultado **após rolar** para somar **+X** à sua pontuação de ação (até o máximo de **10**), pagando o custo de **(-X)** com **Suportar Estresse** ou **Suportar Dano** (você pode dividir o valor entre eles). Este efeito não cria nem remove resultados duplos."
+      }
+    ]
+  },
+  {
+    "dfId": "Gatito/Assets/Path/HEROICO",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Ativos do Gatito",
+    "type": "Path",
+    "title": "Heróico",
+    "originalTitle": "Heróico",
+    "items": [
+      {
+        "marked": true,
+        "rawText": "Quando fizer **Suportar Dano**, você pode primeiro fazer **Perder Momentum** (-1, -2 ou -3) para anular uma quantidade equivalente de dano. Se ainda restar dano potencial e você escolher resistir ao dano com sua determinação, role **+espírito**."
+      },
+      {
+        "marked": false,
+        "rawText": "Quando fizer **Suportar Estresse**, você também pode **Perder Momentum** (-1, -2 ou -3) para anular o dano no seu espírito, e soma **+1** em movimentos de sofrimento."
+      },
+      {
+        "marked": false,
+        "rawText": "Quando fizer um **movimento de limiar**, você pode **Queimar Momentum** como em um movimento comum. Uma vez por sessão, se o resultado ainda for uma **falha**, trate como um **sucesso fraco**."
       }
     ]
   }
