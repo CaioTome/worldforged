@@ -114,7 +114,8 @@ export default defineComponent({
 <style lang="scss" scoped>
 .c-btn {
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background-color: var(--q-primary);
+  background-color: var(--wf-button-color) !important;
+  color: var(--wf-button-text-color) !important;
 }
 
 .resource-track-toggle {

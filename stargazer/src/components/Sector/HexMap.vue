@@ -4,7 +4,7 @@
       <q-btn round dense size="xs" color="secondary" icon="mdi-minus" :disable="zoom <= 1" @click="adjustZoom(-0.25)">
         <q-tooltip>{{ $t('sector.zoomOut') }}</q-tooltip>
       </q-btn>
-      <q-badge color="dark" text-color="white" class="text-caption">{{ Math.round(zoom * 100) }}%</q-badge>
+      <q-badge color="secondary" class="text-caption">{{ Math.round(zoom * 100) }}%</q-badge>
       <q-btn round dense size="xs" color="secondary" icon="mdi-plus" :disable="zoom >= 3" @click="adjustZoom(0.25)">
         <q-tooltip>{{ $t('sector.zoomIn') }}</q-tooltip>
       </q-btn>
@@ -90,7 +90,6 @@
             no-caps
             unelevated
             toggle-color="primary"
-            toggle-text-color="dark"
             :options="[
               { label: $t('sector.markerDiscovered'), value: true },
               { label: $t('sector.markerRumor'), value: false },
@@ -101,7 +100,6 @@
             size="sm"
             :outline="!selectedCell.powerArmor"
             :color="selectedCell.powerArmor ? 'primary' : 'grey-6'"
-            :text-color="selectedCell.powerArmor ? 'dark' : 'primary'"
             :label="$t('sector.powerArmorHere')"
             @click="togglePowerArmor"
           >

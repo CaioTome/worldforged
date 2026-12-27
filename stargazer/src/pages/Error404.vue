@@ -1,5 +1,8 @@
 <template>
-  <div class="fullscreen bg-blue text-white text-center q-pa-md flex flex-center">
+  <div
+    class="fullscreen text-center q-pa-md flex flex-center"
+    style="background: var(--sf-dark-bg); color: var(--sf-text-color)"
+  >
     <div>
       <div style="font-size: 30vh">
         404
@@ -11,8 +14,7 @@
 
       <q-btn
         class="q-mt-xl"
-        color="white"
-        text-color="blue"
+        color="primary"
         unelevated
         to="/"
         :label="$t('common.goHome')"

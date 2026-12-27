@@ -29,14 +29,14 @@ import { useI18n } from 'vue-i18n';
 import { AppLocale, isAppLocale } from './components/models';
 import { applyModeI18n, applyRuntimeLocale } from './i18n';
 import { getCurrentStarforged } from './lib/dataforged';
-import { applyTheme, computePhosphorMatrix, defaultTheme } from './lib/theme';
+import { applyTheme, computePhosphorMatrix, normalizeTheme } from './lib/theme';
 import { getModeDefinition } from './modes';
 import { useConfig } from './store/config';
 import { useCampaign } from './store/campaign';
 import { useAssets } from './store/assets';
 import { useOracles } from './store/oracles';
 
-import { debounce, useQuasar } from 'quasar';
+import { debounce } from 'quasar';
 import { sleep } from './lib/util';
 import { isSaving } from './lib/ui';
 
@@ -60,9 +60,6 @@ export default defineComponent({
         msg.value[msg.value.length - 1] += text.charAt(i);
       }
     };
-
-    const $q = useQuasar();
-    $q.dark.set(true);
 
     const campaign = useCampaign();
     const config = useConfig();
@@ -94,9 +91,8 @@ export default defineComponent({
       const modeId = activeMode.value.id;
       const modeTheme =
         campaign.data.theme ||
-        config.data.themesByMode?.[modeId] ||
-        defaultTheme(modeId);
-      return modeTheme;
+        config.data.themesByMode?.[modeId];
+      return normalizeTheme(modeTheme, modeId);
     };
 
     onMounted(async () => {
@@ -125,9 +121,8 @@ export default defineComponent({
         applyModeI18n(locale, modeDef.id);
         const modeTheme =
           campaign.data.theme ||
-          config.data.themesByMode?.[modeDef.id] ||
-          defaultTheme(modeDef.id);
-        applyTheme(modeTheme, modeDef.id);
+          config.data.themesByMode?.[modeDef.id];
+        applyTheme(normalizeTheme(modeTheme, modeDef.id), modeDef.id);
       },
       { immediate: true }
     );
@@ -213,7 +208,7 @@ export default defineComponent({
   width: 350px
 
 .field
-  background: $field
+  background: var(--wf-surface-subtle, $field)
 
 p
   margin-bottom: 5px

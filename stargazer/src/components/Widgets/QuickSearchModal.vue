@@ -55,7 +55,6 @@
                       v-if="rolledResults[oracleId]"
                       dense
                       color="positive"
-                      text-color="dark"
                       icon="mdi-star-four-points"
                     >
                       {{ oracleName(oracleId) }}: {{ rolledResults[oracleId] }}
@@ -306,14 +305,14 @@ export default defineComponent({
 
   th,
   td {
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--wf-border-color);
     padding: 4px 8px;
     text-align: left;
     vertical-align: top;
   }
 
   th {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: var(--wf-surface-subtle);
     font-weight: 700;
   }
 }

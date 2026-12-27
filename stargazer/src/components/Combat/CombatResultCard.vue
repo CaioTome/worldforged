@@ -5,7 +5,7 @@
       v-if="!entry"
       flat
       class="asset-bg q-pa-sm q-mb-md row items-center q-gutter-sm"
-      style="border: 1px dashed rgba(255, 255, 255, 0.16)"
+      style="border: 1px dashed var(--wf-border-strong)"
     >
       <q-icon name="mdi-dice-6" color="primary" size="sm" />
       <div>
@@ -30,7 +30,6 @@
                 v-if="entry.burnt"
                 dense
                 color="warning"
-                text-color="dark"
                 icon="mdi-fire"
                 class="q-ma-none text-weight-bold"
               >
@@ -52,7 +51,6 @@
                 v-if="entry.roll.challenge.match"
                 dense
                 color="accent"
-                text-color="dark"
                 icon="mdi-flash"
                 class="text-weight-bold q-ma-none"
               >
@@ -204,7 +202,7 @@
             <!-- Group d100 Table Result -->
             <div v-if="group.oracleResult" class="q-mt-sm q-pa-xs rounded-borders oracle-result-box">
               <div class="row items-center q-gutter-xs">
-                <q-badge color="warning" text-color="dark" class="text-weight-bold">
+                <q-badge color="warning" class="text-weight-bold">
                   d100: {{ group.oracleResult.roll }}
                 </q-badge>
                 <span class="text-body2">{{ group.oracleResult.text }}</span>
@@ -263,7 +261,6 @@
                   unelevated
                   no-caps
                   color="warning"
-                  text-color="dark"
                   icon="mdi-open-in-new"
                   :label="$t('combat.result.actions.forsakeVow')"
                   to="/challenges"
@@ -274,7 +271,6 @@
                   unelevated
                   no-caps
                   color="warning"
-                  text-color="dark"
                   icon="mdi-tools"
                   :label="$t('combat.result.actions.brokenModule')"
                   to="/assets"
@@ -320,12 +316,12 @@
                   flat
                   dense
                   size="sm"
-                  color="white"
+                  color="negative"
                   icon="mdi-chevron-down"
                   :label="$t('combat.result.goToSuffer')"
                   @click="$emit('focus-suffer')"
                 />
-                <q-chip v-else-if="alert.type === 'suffer' && alert.resolved" dense color="positive" text-color="dark" icon="mdi-check" class="q-ma-none">
+                <q-chip v-else-if="alert.type === 'suffer' && alert.resolved" dense color="positive" icon="mdi-check" class="q-ma-none">
                   {{ $t('combat.result.resolvedTag') }}
                 </q-chip>
 
@@ -335,7 +331,6 @@
                   dense
                   size="sm"
                   :color="alert.type === 'oracle' ? 'warning' : 'negative'"
-                  :text-color="alert.type === 'oracle' ? 'dark' : 'white'"
                   icon="mdi-dice-multiple"
                   :label="$t(alert.oracle === 'payThePrice' ? 'combat.result.rollPayThePrice' : 'combat.result.rollDecisiveTable')"
                   @click="$emit('roll-oracle', alert.id)"
@@ -345,7 +340,7 @@
 
             <div v-if="alert.oracleResult" class="q-mt-xs q-pa-xs rounded-borders oracle-result-box row items-center justify-between no-wrap">
               <div class="row items-center q-gutter-xs col">
-                <q-badge :color="alert.type === 'oracle' ? 'warning' : 'negative'" :text-color="alert.type === 'oracle' ? 'dark' : 'white'" class="text-weight-bold">
+                <q-badge :color="alert.type === 'oracle' ? 'warning' : 'negative'" class="text-weight-bold">
                   d100: {{ alert.oracleResult.roll }}
                 </q-badge>
                 <span class="text-body2">{{ alert.oracleResult.text }}</span>
@@ -361,7 +356,6 @@
         <div v-if="burnPreview" class="col-12 col-sm-3 q-pa-md column items-center justify-center text-center burn-pane">
           <q-btn
             color="warning"
-            text-color="dark"
             icon="mdi-fire"
             :label="$t('character.burnMomentum')"
             unelevated
@@ -517,8 +511,8 @@ export default defineComponent({
   padding: 0 7px;
   border-radius: 6px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--wf-surface-subtle);
+  border: 1px solid var(--wf-border-color);
 
   &--action {
     border-width: 2px;
@@ -527,7 +521,7 @@ export default defineComponent({
 
 .choice-box {
   &--default {
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--wf-surface-subtle);
   }
   &--danger {
     background: rgba(191, 97, 106, 0.1);
@@ -564,7 +558,7 @@ export default defineComponent({
 }
 
 .oracle-result-box {
-  background: rgba(0, 0, 0, 0.22);
+  background: var(--wf-surface-subtle);
 }
 
 .opacity-45 {
@@ -572,10 +566,10 @@ export default defineComponent({
 }
 
 .burn-pane {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 1px solid var(--wf-border-color);
   @media (min-width: 600px) {
     border-top: none;
-    border-left: 1px solid rgba(255, 255, 255, 0.18);
+    border-left: 1px solid var(--wf-border-color);
   }
 }
 </style>

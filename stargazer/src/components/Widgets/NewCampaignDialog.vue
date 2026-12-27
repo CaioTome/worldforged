@@ -5,7 +5,7 @@
     :maximized="$q.screen.lt.sm"
   >
     <q-card style="width: 720px; max-width: 96vw">
-      <q-card-section class="row items-center justify-between bg-secondary text-white">
+      <q-card-section class="row items-center justify-between bg-secondary">
         <div class="text-h6 sf-header">{{ $t('modes.dialogTitle') }}</div>
         <q-btn flat dense round icon="close" @click="$emit('update:modelValue', false)" />
       </q-card-section>
@@ -134,6 +134,6 @@ export default defineComponent({
 .mode-select-card--selected {
   border-color: var(--q-primary) !important;
   border-width: 2px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--wf-surface-subtle);
 }
 </style>

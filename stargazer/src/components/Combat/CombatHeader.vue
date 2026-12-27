@@ -8,7 +8,6 @@
       <div class="col-12 col-sm-auto row items-center q-gutter-sm">
         <q-btn
           :color="inControl ? 'positive' : 'negative'"
-          :text-color="inControl ? 'dark' : 'white'"
           :icon="inControl ? 'mdi-shield-check' : 'mdi-alert'"
           :label="inControl ? $t('combat.inControl') : $t('combat.inBadSpot')"
           unelevated
@@ -26,7 +25,6 @@
           v-if="pendingBonus > 0"
           dense
           color="info"
-          text-color="dark"
           icon="mdi-plus-circle"
           class="text-weight-bold q-ma-none"
         >
@@ -74,7 +72,6 @@
           :unelevated="rollerOpen"
           dense
           color="primary"
-          :text-color="rollerOpen ? 'dark' : undefined"
           icon="mdi-dice-6"
           :label="$q.screen.gt.xs ? $t('combat.toggleRoller') : undefined"
           @click="$emit('toggle-roller')"

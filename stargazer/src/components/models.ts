@@ -92,6 +92,7 @@ export interface IThemeConfig {
   dark: string;
   card: string;
   text: string;
+  button: string;
   hazard?: string;
 }
 

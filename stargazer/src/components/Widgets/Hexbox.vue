@@ -41,7 +41,7 @@ export default defineComponent({
 .box polygon.hex
   transition: fill 0.3s ease
   fill: #D8DEE9
-  stroke: var(--pip-bg-deep, #040c06)
+  stroke: var(--wf-border-strong, #040c06)
   stroke-width: 2
 
 .box polygon.checked

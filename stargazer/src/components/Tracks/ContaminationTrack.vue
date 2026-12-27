@@ -4,7 +4,11 @@
       <div class="row items-center q-gutter-xs">
         <q-icon name="mdi-radioactive" color="primary" size="sm" />
         <span class="text-h5 sf-header">{{ $t('character.contamination') }}</span>
-        <q-badge class="wf-mono" :color="data.blocks >= 4 ? 'negative' : 'secondary'" text-color="white">
+        <q-badge
+          class="wf-mono"
+          :color="data.blocks >= 4 ? 'negative' : 'secondary'"
+          :text-color="data.blocks >= 4 ? 'white' : undefined"
+        >
           {{ data.blocks }}/5 X
         </q-badge>
         <q-badge outline color="grey-5" class="wf-mono">{{ totalTicks }}/40m</q-badge>
@@ -82,7 +86,7 @@
             {{ $t('contamination.collapseBody') }}
           </div>
 
-          <div v-if="collapseRollText" class="q-pa-sm rounded-borders bg-dark text-white text-subtitle2 wf-mono">
+          <div v-if="collapseRollText" class="q-pa-sm rounded-borders wf-surface-box text-subtitle2 wf-mono">
             {{ collapseRollText }}
           </div>
         </q-card-section>

@@ -25,7 +25,7 @@ export default defineComponent({
       copyToClipboard(msg).then(() =>
         $q.notify({
           message: t('common.copied'),
-          color: 'dark',
+          color: 'secondary',
           position: 'top',
           icon: 'mdi-content-copy',
           timeout: 1000,

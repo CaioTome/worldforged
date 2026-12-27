@@ -169,7 +169,7 @@
           </div>
           <i-input :label="$t('common.description')" v-model="hook.description" autogrow />
           <div class="row items-center justify-between">
-            <q-badge v-if="hook.convertedToVow" color="positive" text-color="dark" :label="$t('sector.convertedVowBadge')" />
+            <q-badge v-if="hook.convertedToVow" color="positive" :label="$t('sector.convertedVowBadge')" />
             <q-space />
             <q-btn
               outline

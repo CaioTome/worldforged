@@ -409,6 +409,6 @@ export default defineComponent({
 
 <style lang="scss" scoped>
 .subtracks-section {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--wf-border-color);
 }
 </style>

@@ -42,9 +42,6 @@
             unelevated
             size="sm"
             toggle-color="primary"
-            toggle-text-color="dark"
-            color="grey-9"
-            text-color="grey-3"
             :options="[
               { label: $t('combat.suffer.modeResist'), value: true },
               { label: $t('combat.suffer.modeAccept'), value: false },
@@ -368,7 +365,7 @@ export default defineComponent({
 .suffer-hint-banner {
   background: rgba(191, 97, 106, 0.22);
   border: 1px solid rgba(191, 97, 106, 0.75);
-  color: #fff;
+  color: var(--sf-text-color);
 }
 
 @keyframes sf-severity-pulse {

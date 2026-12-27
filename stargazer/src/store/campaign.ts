@@ -27,6 +27,7 @@ import {
 } from 'src/lib/campaign';
 import { NewAnnotation } from 'src/lib/sector';
 import { NewContaminationTrack, NewScrapLedger, normalizeFactionReputation } from 'src/lib/wasteforgedHelpers';
+import { normalizeTheme } from 'src/lib/theme';
 import { inferCampaignMode, setActiveMode } from 'src/modes';
 import { translateKey } from 'src/i18n';
 import { useConfig } from './config';
@@ -353,6 +354,9 @@ export const useCampaign = defineStore({
           // Load campaign data
           campaign.mode = inferCampaignMode(campaign);
           setActiveMode(campaign.mode);
+          if (campaign.theme) {
+            campaign.theme = normalizeTheme(campaign.theme, campaign.mode);
+          }
           if (campaign.mode === 'eberron') {
             if (!Array.isArray(campaign.atlasMaps) || campaign.atlasMaps.length === 0) {
               const initialMaps = NewDefaultAtlasMaps();
@@ -458,6 +462,9 @@ export const useCampaign = defineStore({
         const campaigns = JSON.parse(ev.target?.result as string) as ICampaign[];
         campaigns.forEach((c) => {
           c.mode = inferCampaignMode(c);
+          if (c.theme) {
+            c.theme = normalizeTheme(c.theme, c.mode);
+          }
         });
         try {
           await db.campaign.bulkPut(campaigns);

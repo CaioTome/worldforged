@@ -7,10 +7,10 @@
       <div class="row items-center q-gutter-xs col">
         <q-icon :name="expanded ? 'expand_less' : 'expand_more'" size="xs" />
         <span class="text-h6 sf-header ellipsis">{{ data.name || $t('relationships.unnamed') }}</span>
-        <q-badge v-if="data.bond" color="primary" text-color="dark" :label="$t('relationships.bond')" />
+        <q-badge v-if="data.bond" color="primary" :label="$t('relationships.bond')" />
         <q-badge
           v-if="data.specialist"
-          :style="{ backgroundColor: 'var(--wf-hazard-color)', color: 'var(--pip-bg-deep)' }"
+          :style="{ backgroundColor: 'var(--wf-hazard-color)', color: '#0b0e14' }"
           :label="$t('relationships.specialist')"
         />
       </div>

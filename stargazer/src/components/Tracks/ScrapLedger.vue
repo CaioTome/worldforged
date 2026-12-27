@@ -4,7 +4,7 @@
       <div class="row items-center q-gutter-xs">
         <q-icon name="mdi-treasure-chest" color="primary" size="sm" />
         <span class="text-h5 sf-header">{{ $t('ledger.title') }}</span>
-        <q-badge class="wf-mono" color="secondary" text-color="white">
+        <q-badge class="wf-mono" color="secondary">
           {{ $t('ledger.available', { value: totalAvailableValue }) }}
         </q-badge>
       </div>
@@ -26,7 +26,7 @@
     </div>
 
     <!-- Treasury Upkeep Header -->
-    <div class="row items-center justify-between q-gutter-xs q-pa-xs rounded-borders bg-dark text-white q-mb-sm">
+    <div class="row items-center justify-between q-gutter-xs q-pa-xs rounded-borders wf-surface-box q-mb-sm">
       <div class="row items-center q-gutter-xs">
         <span class="text-caption text-grey-4">{{ $t('ledger.upkeep') }}:</span>
         <q-btn flat dense round size="xs" icon="remove" @click="adjustUpkeep(-1)" :disable="ledger.upkeep <= 0" />
@@ -56,7 +56,7 @@
         v-for="(entry, idx) in ledger.entries"
         :key="entry.id"
         class="row items-center justify-between q-pa-xs rounded-borders"
-        style="border: 1px solid rgba(128, 128, 128, 0.22)"
+        style="border: 1px solid var(--wf-border-color)"
       >
         <div class="col-12 col-sm-6 row items-center q-gutter-xs no-wrap">
           <q-checkbox

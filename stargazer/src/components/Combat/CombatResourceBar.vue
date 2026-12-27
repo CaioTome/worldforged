@@ -269,13 +269,13 @@ export default defineComponent({
   position: sticky;
   bottom: 0;
   z-index: 20;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--wf-border-color);
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
 }
 
 .resource-pill {
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--wf-surface-subtle);
+  border: 1px solid var(--wf-border-color);
 
   &--critical {
     border-color: rgba(191, 97, 106, 0.85);

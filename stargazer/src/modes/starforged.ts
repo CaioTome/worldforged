@@ -30,6 +30,7 @@ export const starforgedMode: IModeDefinition = {
       dark: '#2e3440',
       card: '#3b4252',
       text: '#eceff4',
+      button: '#81a1c1',
     },
     amber: {
       primary: '#ebcb8b',
@@ -37,6 +38,7 @@ export const starforgedMode: IModeDefinition = {
       dark: '#1f1a14',
       card: '#2d261e',
       text: '#f5efe6',
+      button: '#ebcb8b',
     },
     emerald: {
       primary: '#a3be8c',
@@ -44,6 +46,7 @@ export const starforgedMode: IModeDefinition = {
       dark: '#182420',
       card: '#24342f',
       text: '#e8f3ee',
+      button: '#a3be8c',
     },
     highContrast: {
       primary: '#4fc3f7',
@@ -51,6 +54,7 @@ export const starforgedMode: IModeDefinition = {
       dark: '#000000',
       card: '#121212',
       text: '#ffffff',
+      button: '#4fc3f7',
     },
   },
   features: {

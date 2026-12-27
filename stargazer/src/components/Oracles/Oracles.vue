@@ -44,7 +44,7 @@
             <q-item-label class="sf-header text-h6">{{ $t(group.labelKey) }}</q-item-label>
           </q-item-section>
           <q-item-section side>
-            <q-badge color="secondary" text-color="white" :label="group.panels.length" />
+            <q-badge color="secondary" :label="group.panels.length" />
           </q-item-section>
         </template>
 

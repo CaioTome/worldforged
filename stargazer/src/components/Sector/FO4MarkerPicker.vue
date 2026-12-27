@@ -27,7 +27,6 @@
             no-caps
             unelevated
             toggle-color="primary"
-            toggle-text-color="dark"
             :options="[
               { label: $t('sector.markerDiscovered'), value: true },
               { label: $t('sector.markerRumor'), value: false },
@@ -44,7 +43,6 @@
             square
             :outline="activeCategory !== cat.value"
             :color="activeCategory === cat.value ? 'primary' : 'grey-7'"
-            :text-color="activeCategory === cat.value ? 'dark' : 'primary'"
             @click="activeCategory = cat.value"
           >
             {{ cat.label }}

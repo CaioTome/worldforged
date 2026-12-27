@@ -23,14 +23,14 @@
         outlined
         style="min-width: 125px"
       />
-      <q-btn icon="add" color="primary" text-color="dark" unelevated dense @click="submitAdd" />
+      <q-btn icon="add" color="primary" unelevated dense @click="submitAdd" />
     </div>
 
     <!-- Empty State -->
     <div
       v-if="objectives.length === 0"
       class="text-caption text-grey-5 q-pa-md text-center rounded-borders"
-      style="border: 1px dashed rgba(255, 255, 255, 0.16)"
+      style="border: 1px dashed var(--wf-border-strong)"
     >
       <q-icon name="mdi-target" size="sm" class="q-mb-xs" />
       <div>{{ $t('combat.noObjectives') }}</div>
@@ -49,7 +49,6 @@
             v-if="idx === targetIdx"
             dense
             color="primary"
-            text-color="dark"
             icon="mdi-target"
             class="text-weight-bold q-ma-none"
           >
@@ -70,7 +69,7 @@
         </div>
 
         <div class="row items-center q-gutter-xs">
-          <q-badge color="secondary" text-color="white">
+          <q-badge color="secondary">
             {{ $t('combat.progressBoxes', { filled: filledBoxes(obj) }) }}
           </q-badge>
           <q-btn v-if="editMode" icon="delete" flat dense size="sm" color="negative" @click="$emit('remove', idx)" />
@@ -168,7 +167,7 @@ export default defineComponent({
 
 <style lang="scss" scoped>
 .objective-wrapper {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--wf-border-color);
 
   &--target {
     border: 2px solid var(--q-primary);

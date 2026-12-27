@@ -65,7 +65,7 @@
       v-if="placingPin"
       dense
       rounded
-      class="bg-primary text-dark q-mb-sm"
+      class="bg-primary q-mb-sm"
       data-testid="atlas-placing-banner"
     >
       <template v-slot:avatar>
@@ -216,7 +216,7 @@
     <!-- Add Map Dialog -->
     <q-dialog v-model="showAddMapDialog" :maximized="$q.screen.lt.sm">
       <q-card style="width: 520px; max-width: 95vw">
-        <q-card-section class="row items-center justify-between bg-secondary text-white">
+        <q-card-section class="row items-center justify-between bg-secondary">
           <div class="text-h6 sf-header">{{ $t('atlas.addMap') }}</div>
           <q-btn flat dense round icon="close" @click="showAddMapDialog = false" />
         </q-card-section>
@@ -293,7 +293,7 @@
     <!-- Pin Editor Dialog (Simplified: Name optional + Notes) -->
     <q-dialog v-model="showPinEditor" :maximized="$q.screen.lt.sm">
       <q-card v-if="editingPin" style="width: 520px; max-width: 95vw">
-        <q-card-section class="row items-center justify-between bg-secondary text-white">
+        <q-card-section class="row items-center justify-between bg-secondary">
           <div class="row items-center q-gutter-xs text-h6 sf-header">
             <q-icon name="mdi-map-marker" />
             <span>{{ (editingPin.title || '').trim() || $t('atlas.untitledPin') }}</span>

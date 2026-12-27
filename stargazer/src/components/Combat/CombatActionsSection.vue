@@ -32,7 +32,7 @@
               @click="$emit('roll', action.id, stat)"
             >
               <span>{{ $t(`stats.${stat}`) }}</span>
-              <q-badge color="primary" text-color="dark" class="q-ml-xs text-weight-bold">{{ stats[stat] }}</q-badge>
+              <q-badge color="primary" class="q-ml-xs text-weight-bold">{{ stats[stat] }}</q-badge>
             </q-btn>
           </div>
         </div>
@@ -88,7 +88,7 @@
             @click="$emit('roll', action.id, stat)"
           >
             <span>{{ $t(`stats.${stat}`) }}</span>
-            <q-badge color="primary" text-color="dark" class="q-ml-xs text-weight-bold">{{ stats[stat] }}</q-badge>
+            <q-badge color="primary" class="q-ml-xs text-weight-bold">{{ stats[stat] }}</q-badge>
           </q-btn>
         </div>
       </q-card>

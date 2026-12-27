@@ -35,7 +35,7 @@
         <q-btn class="col-shrink" icon="add_circle" flat dense @click="addRow" />
       </div>
 
-      <div v-if="diceWasInvalid" class="q-mt-sm q-pa-xs rounded-borders bg-warning text-dark text-caption">
+      <div v-if="diceWasInvalid" class="q-mt-sm q-pa-xs rounded-borders bg-warning text-caption">
         <q-icon name="warning" class="q-mr-xs" />{{ $t('oracles.editor.invalidDice') }}
       </div>
 
@@ -43,7 +43,7 @@
         <q-icon name="error" class="q-mr-xs" />{{ $t('oracles.editor.emptyTable') }}
       </div>
 
-      <div v-else-if="missingGapsText" class="q-mt-sm q-pa-xs rounded-borders bg-warning text-dark text-caption">
+      <div v-else-if="missingGapsText" class="q-mt-sm q-pa-xs rounded-borders bg-warning text-caption">
         <q-icon name="warning" class="q-mr-xs" />{{ $t('oracles.editor.missingGaps', { gaps: missingGapsText }) }}
       </div>
     </q-card-section>

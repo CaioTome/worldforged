@@ -41,7 +41,7 @@
           <q-item-label class="sf-header text-h6">{{ cat.name }}</q-item-label>
         </q-item-section>
         <q-item-section side>
-          <q-badge color="secondary" text-color="white" :label="cat.moves.length" />
+          <q-badge color="secondary" :label="cat.moves.length" />
         </q-item-section>
       </template>
 

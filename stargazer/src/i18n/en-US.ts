@@ -148,6 +148,7 @@ const enUS = {
     themeDark: 'Background',
     themeCard: 'Cards',
     themeText: 'Text',
+    themeButton: 'Buttons',
     restoreDefaultTheme: 'Restore Default',
     about: 'About',
     aboutTip: 'About this app',

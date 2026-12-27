@@ -5,7 +5,7 @@
     :maximized="$q.screen.lt.sm"
   >
     <q-card class="card-bg suffer-dialog-card" style="width: 720px; max-width: 96vw">
-      <q-bar class="bg-dark text-white">
+      <q-bar class="bg-secondary">
         <q-icon name="mdi-alert" color="negative" />
         <div class="text-subtitle1 text-weight-bold sf-header q-ml-xs">{{ $t('combat.suffer.title') }}</div>
         <q-space />

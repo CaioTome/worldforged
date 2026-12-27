@@ -27,7 +27,7 @@
           outlined
           style="min-width: 115px"
         />
-        <q-btn icon="add" color="primary" text-color="dark" unelevated dense @click="submitFoe" />
+        <q-btn icon="add" color="primary" unelevated dense @click="submitFoe" />
       </div>
 
       <!-- Foes List -->
@@ -141,7 +141,7 @@ export default defineComponent({
 
 <style lang="scss" scoped>
 .foe-item {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--wf-border-color);
+  background: var(--wf-surface-subtle);
 }
 </style>

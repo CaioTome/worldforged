@@ -251,7 +251,7 @@
               @click="saveToPersonalLibrary"
             />
           </div>
-          <q-btn unelevated dense color="primary" text-color="dark" :label="$t('common.close')" @click="showCustomizer = false" />
+          <q-btn unelevated dense color="primary" :label="$t('common.close')" @click="showCustomizer = false" />
         </q-card-actions>
       </q-card>
     </q-dialog>

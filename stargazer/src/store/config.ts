@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
-import { IConfig, isAppLocale } from 'components/models';
+import { CampaignMode, IConfig, isAppLocale } from 'components/models';
 import { NewConfig } from 'src/lib/config';
-import { defaultTheme, THEME_PRESETS } from 'src/lib/theme';
+import { normalizeTheme } from 'src/lib/theme';
 import { db } from 'src/lib/db';
 import { inferCampaignMode } from 'src/modes';
 
@@ -62,11 +62,16 @@ export const useConfig = defineStore({
           if (!isAppLocale(this.data.locale)) {
             this.data.locale = 'pt-BR';
           }
-          if (
-            !this.data.theme ||
-            (this.data.theme.preset !== 'custom' && !THEME_PRESETS[this.data.theme.preset])
-          ) {
-            this.data.theme = defaultTheme();
+          this.data.theme = normalizeTheme(this.data.theme);
+          if (this.data.themesByMode) {
+            (['starforged', 'wasteforged', 'eberron'] as CampaignMode[]).forEach((modeKey) => {
+              if (this.data.themesByMode?.[modeKey]) {
+                this.data.themesByMode[modeKey] = normalizeTheme(
+                  this.data.themesByMode[modeKey],
+                  modeKey
+                );
+              }
+            });
           }
         } catch (err) {
           console.log(err);

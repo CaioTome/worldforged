@@ -150,6 +150,7 @@ const ptBR: MessageSchema = {
     themeDark: 'Fundo',
     themeCard: 'Cartões',
     themeText: 'Texto',
+    themeButton: 'Botões',
     restoreDefaultTheme: 'Restaurar Padrão',
     about: 'Sobre',
     aboutTip: 'Sobre este aplicativo',

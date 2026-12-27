@@ -19,13 +19,13 @@
         size="100px"
         :thickness="1"
         color="negative"
-        track-color="white"
+        track-color="grey-4"
         class="clock-outline"
         show-value
         @click="data.filled++"
       >
         <div class="row clock-icon-bgk items-center justify-center">
-          <q-icon :name="`mdi-numeric-${data.segments - data.filled}`" color="white" class="q-ma-none q-pa-none" />
+          <q-icon :name="`mdi-numeric-${data.segments - data.filled}`" class="q-ma-none q-pa-none" />
         </div>
       </q-circular-progress>
     </div>
@@ -105,6 +105,7 @@ export default defineComponent({
 .clock-outline
   cursor: pointer
   background: var(--q-secondary, #0c2e16)
+  border: 2px solid var(--wf-border-strong)
   padding: 5px
   margin: auto
   clip-path: circle(50%)
@@ -112,4 +113,5 @@ export default defineComponent({
 .clock-icon-bgk
   clip-path: circle(50%)
   background-color: var(--q-secondary, #0c2e16)
+  color: var(--wf-on-secondary, #ffffff)
 </style>

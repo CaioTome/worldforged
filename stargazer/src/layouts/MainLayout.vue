@@ -1,8 +1,8 @@
 <template>
   <q-layout view="hHh lpR fFf" :class="{ crt: crt }">
-    <q-header :class="isPipboyLayout ? 'pip-header text-primary' : 'bg-dark text-white classic-header'" :height-hint="isPipboyLayout ? 104 : 92">
+    <q-header :class="isPipboyLayout ? 'pip-header text-primary' : 'classic-header'" :height-hint="isPipboyLayout ? 104 : 92">
       <q-toolbar :class="isPipboyLayout ? 'pip-toolbar' : ''">
-        <q-btn dense flat icon="menu" :color="isPipboyLayout ? 'primary' : 'white'" @click="toggleLeftDrawer" />
+        <q-btn dense flat icon="menu" :color="isPipboyLayout ? 'primary' : undefined" @click="toggleLeftDrawer" />
 
         <q-toolbar-title class="sf-header text-h6 row items-center no-wrap" :class="{ ellipsis: $q.screen.lt.sm }">
           <pip-icon v-if="isPipboyLayout" name="fo4:marker/vault" size="24px" class="q-mr-sm" />
@@ -16,11 +16,11 @@
           </span>
         </q-toolbar-title>
 
-        <q-btn v-if="isSaving" icon="save" flat dense disable :color="isPipboyLayout ? 'primary' : 'white'" />
-        <q-btn icon="search" flat dense :color="isPipboyLayout ? 'primary' : 'white'" @click="showQuickSearch = true">
+        <q-btn v-if="isSaving" icon="save" flat dense disable :color="isPipboyLayout ? 'primary' : undefined" />
+        <q-btn icon="search" flat dense :color="isPipboyLayout ? 'primary' : undefined" @click="showQuickSearch = true">
           <q-tooltip>{{ $t('quickSearch.tooltip') }}</q-tooltip>
         </q-btn>
-        <q-btn icon="mdi-dice-6" flat dense :color="isPipboyLayout ? 'primary' : 'white'" @click="showRoller = !showRoller">
+        <q-btn icon="mdi-dice-6" flat dense :color="isPipboyLayout ? 'primary' : undefined" @click="showRoller = !showRoller">
           <q-tooltip>{{ $t('nav.toggleRoller') }}</q-tooltip>
         </q-btn>
 
@@ -28,7 +28,7 @@
           <q-tooltip>{{ $t('nav.toggleDelete') }}</q-tooltip>
         </q-toggle>
 
-        <q-btn dense flat :color="isPipboyLayout ? 'primary' : 'white'" icon="edit_note" @click="toggleRightDrawer">
+        <q-btn dense flat :color="isPipboyLayout ? 'primary' : undefined" icon="edit_note" @click="toggleRightDrawer">
           <q-tooltip>{{ $t('nav.toggleRightDrawer') }} (Ctrl+B)</q-tooltip>
         </q-btn>
       </q-toolbar>
@@ -250,7 +250,14 @@
                   @update:model-value="(val) => updateThemeColor(field.key, String(val || ''))"
                 >
                   <template v-slot:append>
-                    <q-icon name="colorize" class="cursor-pointer" :style="{ color: currentTheme[field.key] }">
+                    <q-icon
+                      name="colorize"
+                      class="cursor-pointer theme-color-swatch"
+                      :style="{
+                        backgroundColor: currentTheme[field.key],
+                        color: getContrastColor(currentTheme[field.key]),
+                      }"
+                    >
                       <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                         <q-color
                           :model-value="currentTheme[field.key]"
@@ -356,7 +363,7 @@
       bordered
     >
       <!-- right drawer sticky quick switcher -->
-      <div class="right-drawer-nav bg-secondary row items-center justify-around q-pa-xs q-gutter-xs">
+      <div class="right-drawer-nav row items-center justify-around q-pa-xs q-gutter-xs">
         <q-btn
           dense
           flat
@@ -364,7 +371,7 @@
           size="sm"
           icon="mdi-dice-multiple"
           :label="$t('nav.oraclesHeader')"
-          :color="activeRightSection === 'oracles' ? 'primary' : 'white'"
+          :color="activeRightSection === 'oracles' ? 'primary' : undefined"
           @click="jumpToRightSection('oracles')"
         />
         <q-btn
@@ -374,7 +381,7 @@
           size="sm"
           icon="mdi-file-document-multiple"
           :label="$t('nav.movesHeader')"
-          :color="activeRightSection === 'moves' ? 'primary' : 'white'"
+          :color="activeRightSection === 'moves' ? 'primary' : undefined"
           @click="jumpToRightSection('moves')"
         />
         <q-btn
@@ -384,7 +391,7 @@
           size="sm"
           icon="mdi-book-open-variant"
           :label="$t('nav.referenceHeader')"
-          :color="activeRightSection === 'reference' ? 'primary' : 'white'"
+          :color="activeRightSection === 'reference' ? 'primary' : undefined"
           @click="jumpToRightSection('reference')"
         />
         <q-btn
@@ -395,7 +402,7 @@
           size="sm"
           icon="mdi-notebook"
           :label="$t('nav.journal')"
-          :color="activeRightSection === 'journal' ? 'primary' : 'white'"
+          :color="activeRightSection === 'journal' ? 'primary' : undefined"
           @click="jumpToRightSection('journal')"
         />
       </div>
@@ -470,7 +477,7 @@
     </q-page-container>
 
     <!-- Diegetic Pip-Boy Telemetry Footer (Desktop) + Bottom Nav (Mobile) -->
-    <q-footer :class="isPipboyLayout ? 'pip-footer text-primary' : 'bg-dark text-white classic-footer'">
+    <q-footer :class="isPipboyLayout ? 'pip-footer text-primary' : 'classic-footer'">
       <div v-if="isPipboyLayout" class="pip-telemetry-bar pip-mono row items-center justify-between no-wrap q-px-sm">
         <div class="row items-center q-gutter-x-sm no-wrap pip-telemetry-items">
           <span class="pip-telemetry-chip">
@@ -703,7 +710,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import { AppLocale, CampaignMode, IThemeConfig, isAppLocale } from 'src/components/models';
-import { defaultTheme, getModeThemePresets } from 'src/lib/theme';
+import { defaultTheme, getContrastColor, getModeThemePresets, normalizeTheme } from 'src/lib/theme';
 import { getModeDefinition } from 'src/modes';
 import { getAbstractWealthValue, getEffectiveContaminationBlocks } from 'src/lib/wasteforgedHelpers';
 import {
@@ -994,10 +1001,9 @@ export default defineComponent({
 
     const currentTheme = computed<IThemeConfig>(() => {
       const modeId = activeMode.value.id;
-      return (
-        campaign.data.theme ||
-        config.data.themesByMode?.[modeId] ||
-        defaultTheme(modeId)
+      return normalizeTheme(
+        campaign.data.theme || config.data.themesByMode?.[modeId],
+        modeId
       );
     });
 
@@ -1018,6 +1024,7 @@ export default defineComponent({
       { key: 'dark', labelKey: 'nav.themeDark' },
       { key: 'card', labelKey: 'nav.themeCard' },
       { key: 'text', labelKey: 'nav.themeText' },
+      { key: 'button', labelKey: 'nav.themeButton' },
     ];
 
     const saveModeTheme = (nextTheme: IThemeConfig) => {
@@ -1121,6 +1128,7 @@ export default defineComponent({
       formatCampaignIndexName,
       themePresetOptions,
       themeColorFields,
+      getContrastColor,
       selectThemePreset,
       updateThemeColor,
       restoreDefaultTheme,
@@ -1134,10 +1142,16 @@ export default defineComponent({
   padding-bottom: 80px
 
 .about-text a
-  color: var(--pip-phosphor)
+  color: var(--wf-primary-color, var(--pip-phosphor))
 
 .about-text a:visited
-  color: var(--pip-phosphor)
+  color: var(--wf-primary-color, var(--pip-phosphor))
+
+.theme-color-swatch
+  border: 1px solid var(--wf-border-strong)
+  border-radius: 4px
+  padding: 3px
+  font-size: 16px
 
 .journal-to-top
   position: fixed
@@ -1151,7 +1165,7 @@ export default defineComponent({
 
 .classic-header
   background: var(--sf-dark-bg) !important
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12)
+  border-bottom: 1px solid var(--wf-border-color)
 
 .classic-brand-mode
   font-size: 0.9rem
@@ -1159,11 +1173,11 @@ export default defineComponent({
   opacity: 0.9
 
 .classic-tabs
-  border-top: 1px solid rgba(255, 255, 255, 0.08)
+  border-top: 1px solid var(--wf-border-color)
 
 .classic-footer
   background: var(--sf-dark-bg) !important
-  border-top: 1px solid rgba(255, 255, 255, 0.12)
+  border-top: 1px solid var(--wf-border-color)
 
 .pip-toolbar
   min-height: 44px
@@ -1285,8 +1299,13 @@ export default defineComponent({
   position: sticky
   top: 0
   z-index: 10
+  background: var(--sf-dark-bg) !important
+  color: var(--sf-text-color)
+  border-bottom: 1px solid var(--wf-border-color)
+
+[data-mode='wasteforged'] .right-drawer-nav
   background: var(--pip-bg-deep) !important
-  border-bottom: 1px solid var(--pip-border)
+  border-bottom-color: var(--pip-border)
 
 .right-edge-tab
   position: fixed
@@ -1297,9 +1316,12 @@ export default defineComponent({
 
 .right-edge-tab__btn
   border-radius: 2px 0 0 2px
-  border: 1px solid var(--pip-border)
+  border: 1px solid var(--wf-border-color)
   border-right: none
   opacity: 0.85
   &:hover
     opacity: 1
+
+[data-mode='wasteforged'] .right-edge-tab__btn
+  border-color: var(--pip-border)
 </style>

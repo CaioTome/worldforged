@@ -55,6 +55,17 @@
   --sf-text-color: #eceff4;
   --sf-dark-bg: #2e3440;
   --wf-primary-color: #81a1c1;
+  --wf-secondary-color: #4c566a;
+  --wf-button-color: #81a1c1;
+  --wf-button-text-color: #0b0e14;
+  --wf-on-primary: #0b0e14;
+  --wf-on-secondary: #ffffff;
+  --wf-on-dark: #eceff4;
+  --wf-on-card: #eceff4;
+  --wf-muted-color: rgba(236, 239, 244, 0.72);
+  --wf-border-color: rgba(236, 239, 244, 0.18);
+  --wf-border-strong: rgba(236, 239, 244, 0.36);
+  --wf-surface-subtle: rgba(236, 239, 244, 0.07);
   --wf-hazard-color: #ebcb8b;
 
   --pip-bg-deep: #040c06;
@@ -86,8 +97,167 @@ body.body--light {
   background: var(--sf-dark-bg);
 }
 
-[data-mode='wasteforged'] body.body--dark {
+[data-mode='wasteforged'] body.body--dark,
+[data-mode='wasteforged'] body.body--light {
   background: var(--pip-bg-deep);
+}
+
+// =====================================================================
+// Semantic Contrast, Surfaces & Button Engine (Theme-Aware)
+// =====================================================================
+.wf-surface-box {
+  background-color: var(--wf-surface-subtle) !important;
+  color: var(--sf-text-color) !important;
+  border: 1px solid var(--wf-border-color);
+}
+
+.bg-secondary {
+  color: var(--wf-on-secondary) !important;
+}
+
+.bg-primary {
+  color: var(--wf-on-primary) !important;
+}
+
+.bg-dark {
+  color: var(--wf-on-dark) !important;
+}
+
+.bg-positive {
+  color: var(--wf-on-primary) !important;
+}
+
+.q-badge.bg-primary,
+.q-chip.bg-primary,
+.q-badge.bg-positive,
+.q-chip.bg-positive {
+  color: var(--wf-on-primary) !important;
+}
+
+.q-badge.bg-secondary,
+.q-chip.bg-secondary {
+  color: var(--wf-on-secondary) !important;
+}
+
+.bg-warning,
+.q-badge.bg-warning,
+.q-chip.bg-warning,
+.q-avatar.bg-warning,
+.q-btn.bg-warning,
+.bg-info,
+.q-badge.bg-info,
+.q-chip.bg-info,
+.q-avatar.bg-info,
+.q-btn.bg-info,
+.bg-accent,
+.q-badge.bg-accent,
+.q-chip.bg-accent,
+.q-avatar.bg-accent,
+.q-btn.bg-accent {
+  color: #0b0e14 !important;
+}
+
+.q-badge.bg-negative,
+.q-chip.bg-negative,
+.q-btn.bg-negative {
+  color: #ffffff !important;
+}
+
+.q-btn:not(.q-btn--flat):not(.q-btn--outline):not(.bg-secondary):not(.bg-negative):not(.bg-warning):not(.bg-info):not(.bg-accent):not(.bg-positive):not(.bg-dark):not(.bg-white):not(.bg-black):not(.bg-transparent):not([disabled]) {
+  &.bg-primary {
+    background-color: var(--wf-button-color) !important;
+    color: var(--wf-button-text-color) !important;
+  }
+}
+
+.q-btn-toggle .q-btn.bg-primary {
+  background-color: var(--wf-button-color) !important;
+  color: var(--wf-button-text-color) !important;
+}
+
+.q-btn.q-btn--flat.text-primary,
+.q-btn.q-btn--outline.text-primary {
+  color: var(--wf-primary-color) !important;
+}
+
+.q-btn.bg-secondary {
+  color: var(--wf-on-secondary) !important;
+}
+
+.q-btn.bg-positive {
+  background-color: var(--wf-button-color) !important;
+  color: var(--wf-button-text-color) !important;
+}
+
+.q-color-picker .q-btn {
+  background-color: initial !important;
+  color: initial !important;
+}
+
+.bg-primary .q-btn--flat,
+.bg-secondary .q-btn--flat,
+.bg-negative .q-btn--flat,
+.bg-warning .q-btn--flat {
+  color: inherit;
+}
+
+// Non-wasteforged inputs & selects respect theme surface and borders
+html:not([data-mode='wasteforged']) .q-field--outlined .q-field__control:before {
+  border-color: var(--wf-border-color);
+}
+
+html:not([data-mode='wasteforged']) .q-field--outlined .q-field__control:hover:before {
+  border-color: var(--wf-border-strong);
+}
+
+html:not([data-mode='wasteforged']) .q-field--filled .q-field__control,
+html:not([data-mode='wasteforged']) .q-field--standout .q-field__control {
+  background: var(--wf-surface-subtle);
+}
+
+// High legibility adjustments on light themes
+body.body--light .text-grey-3,
+body.body--light .text-grey-4,
+body.body--light .text-grey-5 {
+  color: var(--wf-muted-color) !important;
+}
+
+body.body--light .text-warning {
+  color: #b45309 !important;
+}
+
+body.body--light .text-info,
+body.body--light .text-accent {
+  color: #0369a1 !important;
+}
+
+body.body--light .text-negative {
+  color: #b91c1c !important;
+}
+
+body.body--light .q-separator {
+  background: var(--wf-border-color);
+}
+
+body.body--light .move-header {
+  border-color: var(--wf-border-color);
+}
+
+body.body--light .asset-bg.rounded-borders {
+  border: 1px solid var(--wf-border-color);
+}
+
+// Starforged opaque spatial object headers keep crisp white text
+.star-header,
+.planet-header,
+.settlement-header,
+.ship-header,
+.derelict-header,
+.vault-header,
+.creature-header,
+.npc-header,
+.sighting-header {
+  color: #ffffff;
 }
 
 button,
@@ -115,29 +285,37 @@ textarea {
 // Clean modern chrome for Starforged
 [data-mode='starforged'] .q-card {
   border-radius: 6px;
+  border: 1px solid var(--wf-border-color);
   background-color: var(--sf-card-bg);
   color: var(--sf-text-color);
 }
 
-[data-mode='starforged'] .q-drawer--dark {
+[data-mode='starforged'] .q-drawer {
   background: var(--sf-dark-bg);
+  color: var(--sf-text-color);
+}
+
+[data-mode='starforged'] .q-menu {
+  background: var(--sf-card-bg);
+  color: var(--sf-text-color);
+  border: 1px solid var(--wf-border-color);
 }
 
 [data-mode='starforged'] .wf-tactical-card {
-  border: 1px solid rgba(128, 128, 128, 0.25);
+  border: 1px solid var(--wf-border-color);
   border-radius: 6px;
   background-color: var(--sf-card-bg);
 }
 
 [data-mode='starforged'] .pip-frame {
-  border: 1px solid rgba(128, 128, 128, 0.25);
+  border: 1px solid var(--wf-border-color);
   border-radius: 6px;
   background-color: var(--sf-card-bg);
 }
 
 [data-mode='starforged'] .right-drawer-nav {
   background: var(--sf-dark-bg) !important;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  border-bottom: 1px solid var(--wf-border-color);
 }
 
 [data-mode='starforged'] .classic-header {
@@ -188,28 +366,35 @@ textarea {
 [data-mode='eberron'] .classic-footer {
   background: var(--sf-dark-bg) !important;
   color: var(--sf-text-color) !important;
-  border-top: 2px solid rgba(212, 175, 55, 0.35);
+  border-top: 2px solid var(--wf-border-color);
 }
 
 [data-mode='eberron'] .right-drawer-nav {
   background: var(--sf-dark-bg) !important;
-  border-bottom: 3px double rgba(212, 175, 55, 0.45);
+  border-bottom: 3px double var(--wf-border-color);
 }
 
-[data-mode='eberron'] .q-drawer--dark {
+[data-mode='eberron'] .q-drawer {
   background: var(--sf-dark-bg);
-  border-color: rgba(212, 175, 55, 0.3);
+  color: var(--sf-text-color);
+  border-color: var(--wf-border-color);
+}
+
+[data-mode='eberron'] .q-menu {
+  background: var(--sf-card-bg);
+  color: var(--sf-text-color);
+  border: 1px solid var(--wf-border-color);
 }
 
 [data-mode='eberron'] .q-card,
 [data-mode='eberron'] .wf-tactical-card,
 [data-mode='eberron'] .pip-frame {
   border-radius: 2px;
-  border: 1px solid rgba(168, 144, 104, 0.38);
+  border: 1px solid var(--wf-border-color);
   border-top: 3px double var(--wf-primary-color);
   background-color: var(--sf-card-bg);
   color: var(--sf-text-color);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
 }
 
 [data-mode='eberron'] .q-btn,
@@ -241,6 +426,10 @@ textarea {
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
 }
 
+[data-mode='eberron'] body.body--light .eb-masthead__title {
+  text-shadow: none;
+}
+
 [data-mode='eberron'] .eb-masthead__dateline {
   display: flex;
   justify-content: space-between;
@@ -248,7 +437,7 @@ textarea {
   gap: 8px;
   margin-top: 5px;
   padding-top: 4px;
-  border-top: 1px solid rgba(168, 144, 104, 0.45);
+  border-top: 1px solid var(--wf-border-color);
   font-size: 0.7rem;
   text-transform: uppercase;
   opacity: 0.85;
@@ -256,8 +445,14 @@ textarea {
 
 [data-mode='eberron'] .q-editor {
   border-radius: 2px;
-  border: 1px solid rgba(168, 144, 104, 0.42);
+  border: 1px solid var(--wf-border-color);
   background-color: var(--sf-card-bg);
+  color: var(--sf-text-color);
+}
+
+[data-mode='eberron'] .q-editor__toolbar {
+  border-bottom: 1px solid var(--wf-border-color);
+  color: var(--sf-text-color);
 }
 
 [data-mode='eberron'] .q-editor__content {
@@ -345,16 +540,16 @@ textarea {
   color: var(--pip-phosphor-mid);
 }
 
-[data-mode='wasteforged'] .q-drawer--dark {
+[data-mode='wasteforged'] .q-drawer {
   background: var(--pip-bg-deep);
   border-color: var(--pip-border);
 }
 
-[data-mode='wasteforged'] .q-separator--dark {
+[data-mode='wasteforged'] .q-separator {
   background: var(--pip-border);
 }
 
-[data-mode='wasteforged'] .q-menu--dark {
+[data-mode='wasteforged'] .q-menu {
   background: var(--pip-bg-surface);
   border: 1px solid var(--pip-border);
   border-radius: 2px;

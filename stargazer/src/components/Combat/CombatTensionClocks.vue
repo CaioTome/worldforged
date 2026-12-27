@@ -51,7 +51,7 @@
     <div
       v-if="clocks.length === 0"
       class="text-caption text-grey-5 q-pa-sm text-center rounded-borders"
-      style="border: 1px dashed rgba(255, 255, 255, 0.14)"
+      style="border: 1px dashed var(--wf-border-strong)"
     >
       {{ $t('combat.tension.emptyHint') }}
     </div>
@@ -80,11 +80,11 @@
                 v-for="seg in clock.segments"
                 :key="seg"
                 :d="segmentPath(32, 32, 28, seg - 1, clock.segments)"
-                :fill="seg <= clock.filled ? (clock.filled >= clock.segments ? '#bf616a' : '#ebcb8b') : 'rgba(255,255,255,0.08)'"
-                stroke="#1d2229"
+                :fill="seg <= clock.filled ? (clock.filled >= clock.segments ? '#bf616a' : '#ebcb8b') : 'var(--wf-surface-subtle)'"
+                stroke="var(--wf-border-strong)"
                 stroke-width="2"
               />
-              <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+              <circle cx="32" cy="32" r="28" fill="none" stroke="var(--wf-border-strong)" stroke-width="1.5" />
             </svg>
             <q-tooltip>{{ $t('combat.tension.advanceTip') }}</q-tooltip>
           </div>
@@ -93,7 +93,7 @@
             <div class="row items-center justify-between no-wrap q-gutter-xs">
               <span class="text-subtitle2 text-weight-bold ellipsis">{{ clock.name }}</span>
               <div class="row items-center q-gutter-xs col-auto">
-                <q-badge :color="clock.filled >= clock.segments ? 'negative' : 'warning'" :text-color="clock.filled >= clock.segments ? 'white' : 'dark'">
+                <q-badge :color="clock.filled >= clock.segments ? 'negative' : 'warning'">
                   {{ clock.filled }}/{{ clock.segments }}
                 </q-badge>
                 <q-btn

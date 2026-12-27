@@ -29,6 +29,7 @@ export const wasteforgedMode: IModeDefinition = {
       dark: '#040c06',
       card: '#09170c',
       text: '#c8ffd8',
+      button: '#18ff62',
       hazard: '#b8ff29',
     },
     mojaveAmber: {
@@ -37,6 +38,7 @@ export const wasteforgedMode: IModeDefinition = {
       dark: '#0d0904',
       card: '#1a1207',
       text: '#ffeacc',
+      button: '#ffb642',
       hazard: '#ff6f3c',
     },
     vaultTecBlue: {
@@ -45,6 +47,7 @@ export const wasteforgedMode: IModeDefinition = {
       dark: '#051329',
       card: '#0a1f42',
       text: '#e6f4ff',
+      button: '#4dc3ff',
       hazard: '#ffd52e',
     },
     instituteWhite: {
@@ -53,6 +56,7 @@ export const wasteforgedMode: IModeDefinition = {
       dark: '#f5f7fa',
       card: '#ffffff',
       text: '#111827',
+      button: '#c62828',
       hazard: '#ea580c',
     },
     brotherhoodSteel: {
@@ -61,6 +65,7 @@ export const wasteforgedMode: IModeDefinition = {
       dark: '#0e1116',
       card: '#171c24',
       text: '#e5e9f0',
+      button: '#ff8f33',
       hazard: '#ef4444',
     },
     railroad: {
@@ -69,6 +74,7 @@ export const wasteforgedMode: IModeDefinition = {
       dark: '#100c0b',
       card: '#1b1513',
       text: '#f5e6d3',
+      button: '#e05a47',
       hazard: '#f59e0b',
     },
     minutemen: {
@@ -77,6 +83,7 @@ export const wasteforgedMode: IModeDefinition = {
       dark: '#07111f',
       card: '#0e1e36',
       text: '#f3ead8',
+      button: '#60a5fa',
       hazard: '#eab308',
     },
   },

@@ -77,21 +77,76 @@ export function defaultTheme(mode?: CampaignMode): IThemeConfig {
   };
 }
 
-export function applyTheme(theme?: IThemeConfig, mode?: CampaignMode): void {
-  const t = { ...defaultTheme(mode), ...(theme || {}) };
+function srgbChannelToLinear(channel: number): number {
+  const s = channel / 255;
+  return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+}
+
+export function getRelativeLuminance(hex: string): number {
+  const [r, g, b] = parseHexRgb(hex);
+  return (
+    0.2126 * srgbChannelToLinear(r) +
+    0.7152 * srgbChannelToLinear(g) +
+    0.0722 * srgbChannelToLinear(b)
+  );
+}
+
+export function getContrastColor(
+  bgHex: string,
+  darkText = '#0b0e14',
+  lightText = '#ffffff'
+): string {
+  const lum = getRelativeLuminance(bgHex);
+  const contrastWithWhite = 1.05 / (lum + 0.05);
+  const contrastWithDark = (lum + 0.05) / 0.05;
+  return contrastWithDark >= contrastWithWhite ? darkText : lightText;
+}
+
+export function normalizeTheme(
+  theme?: Partial<IThemeConfig> | null,
+  mode?: CampaignMode
+): IThemeConfig {
+  const fallback = defaultTheme(mode);
+  if (!theme || !theme.preset) {
+    return fallback;
+  }
+  if (theme.preset !== 'custom') {
+    const preset = getModeThemePresets(mode)[theme.preset] || THEME_PRESETS[theme.preset];
+    if (!preset) {
+      return fallback;
+    }
+    return {
+      preset: theme.preset,
+      ...preset,
+    };
+  }
+  const primary = theme.primary || fallback.primary;
+  return {
+    ...fallback,
+    ...theme,
+    preset: 'custom',
+    primary,
+    button: theme.button || primary,
+  };
+}
+
+export function applyTheme(theme?: Partial<IThemeConfig>, mode?: CampaignMode): void {
+  const t = normalizeTheme(theme, mode);
   setCssVar('primary', t.primary);
   setCssVar('secondary', t.secondary);
   setCssVar('positive', t.primary);
   setCssVar('dark', t.dark);
   setCssVar('dark-page', t.dark);
 
-  const [dr, dg, db] = parseHexRgb(t.dark);
-  const darkLuminance = (0.2126 * dr + 0.7152 * dg + 0.0722 * db) / 255;
-  Dark.set(darkLuminance < 0.5);
+  const darkLuminance = getRelativeLuminance(t.dark);
+  const isDark = darkLuminance < 0.25;
+  Dark.set(isDark);
 
   if (typeof document !== 'undefined') {
     const [r, g, b] = parseHexRgb(t.primary);
     const [sr, sg, sb] = parseHexRgb(t.secondary);
+    const [tr, tg, tb] = parseHexRgb(t.text);
+    const isLightCard = getRelativeLuminance(t.card) > 0.5;
     const mid = rgbToHex(r * 0.72, g * 0.72, b * 0.72);
     const dim = rgbToHex(r * 0.32, g * 0.32, b * 0.32);
     const root = document.documentElement.style;
@@ -100,6 +155,17 @@ export function applyTheme(theme?: IThemeConfig, mode?: CampaignMode): void {
     root.setProperty('--sf-text-color', t.text);
     root.setProperty('--sf-dark-bg', t.dark);
     root.setProperty('--wf-primary-color', t.primary);
+    root.setProperty('--wf-secondary-color', t.secondary);
+    root.setProperty('--wf-button-color', t.button);
+    root.setProperty('--wf-button-text-color', getContrastColor(t.button));
+    root.setProperty('--wf-on-primary', getContrastColor(t.primary));
+    root.setProperty('--wf-on-secondary', getContrastColor(t.secondary));
+    root.setProperty('--wf-on-dark', getContrastColor(t.dark));
+    root.setProperty('--wf-on-card', getContrastColor(t.card));
+    root.setProperty('--wf-muted-color', `rgba(${tr}, ${tg}, ${tb}, ${isDark ? 0.72 : 0.68})`);
+    root.setProperty('--wf-border-color', `rgba(${tr}, ${tg}, ${tb}, ${!isDark || isLightCard ? 0.22 : 0.18})`);
+    root.setProperty('--wf-border-strong', `rgba(${tr}, ${tg}, ${tb}, ${!isDark || isLightCard ? 0.38 : 0.36})`);
+    root.setProperty('--wf-surface-subtle', `rgba(${tr}, ${tg}, ${tb}, ${isDark ? 0.07 : 0.055})`);
     root.setProperty('--wf-hazard-color', t.hazard || '#b8ff29');
 
     root.setProperty('--pip-bg-deep', t.dark);
