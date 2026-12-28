@@ -9,7 +9,7 @@
   >
     <q-card class="column card-bg roller-card">
       <q-card-section class="row items-center justify-between q-pa-sm text-h6" v-if="d100Res > 0">
-        <div class="col-shrink"><q-icon :name="`img:${icon.d10()}`" /><q-icon :name="`img:${icon.d10()}`" /></div>
+        <div class="col-shrink"><q-icon :name="icon.d10()" /><q-icon :name="icon.d10()" /></div>
         <div class="col-grow text-center">
           {{ d100Res }}
         </div>
@@ -92,8 +92,8 @@
 
           <q-btn class="col-shrink" dense flat @click="roll" :size="btnSize">
             <q-icon name="mdi-dice-6" />
-            <q-icon :name="`img:${icon.d10()}`" />
-            <q-icon :name="`img:${icon.d10()}`" />
+            <q-icon :name="icon.d10()" />
+            <q-icon :name="icon.d10()" />
             <q-tooltip>{{ $t('roller.rollAttrTip') }}</q-tooltip>
           </q-btn>
 
@@ -124,8 +124,8 @@
           </q-btn>
 
           <q-btn class="col-shrink" dense flat @click="d100" :size="btnSize">
-            <q-icon :name="`img:${icon.d10()}`" />
-            <q-icon :name="`img:${icon.d10()}`" />
+            <q-icon :name="icon.d10()" />
+            <q-icon :name="icon.d10()" />
             <q-tooltip>{{ $t('roller.rollD100') }}</q-tooltip>
           </q-btn>
 

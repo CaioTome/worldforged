@@ -271,7 +271,7 @@ const matchFirst = (value: string, patterns: ReadonlyArray<[RegExp, string]>): s
 
 export const icon = {
   d10: (): string => {
-    return require('../assets/dice/d10.svg') as string;
+    return 'svguse:icons/dice-icons.svg#d10';
   },
 
   player: (): string => {
