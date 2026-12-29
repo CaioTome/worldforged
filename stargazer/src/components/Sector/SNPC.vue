@@ -94,7 +94,11 @@
         <i-input class="q-mb-sm" :label="$t('common.notes')" v-model="data.notes" autogrow />
 
         <q-expansion-item class="q-mb-sm" header-class="sf-header" :label="$t('sector.challengeTracks')" ref="challenge_tracks">
-          <progress-track class="q-mb-sm" v-model="data.track" />
+          <progress-track
+            class="q-mb-sm"
+            :retroactive="Boolean(config.data.retroactiveMilestones)"
+            v-model="data.track"
+          />
         </q-expansion-item>
       </div>
     </q-expansion-item>

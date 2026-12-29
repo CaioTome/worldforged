@@ -27,6 +27,7 @@
           v-model="campaign.data.character.vows[vIndex]"
           collapsible
           allow-subtracks
+          :retroactive="Boolean(config.data.retroactiveMilestones)"
           :initial-open="Boolean(vow.id && expandedVowIds.has(vow.id))"
         >
           <template v-slot:action v-if="config.data.edit">
@@ -64,6 +65,7 @@
           :key="track.id || pIndex"
           v-model="campaign.data.progressTracks[pIndex]"
           collapsible
+          :retroactive="Boolean(config.data.retroactiveMilestones && config.data.retroactiveExpeditions)"
           :initial-open="Boolean(track.id && expandedTrackIds.has(track.id))"
         >
           <template v-slot:action v-if="config.data.edit">

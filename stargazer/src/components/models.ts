@@ -110,6 +110,9 @@ export interface IConfig {
   reputationTrack?: boolean;
   attributeProgression?: boolean;
   attributeProgressionCap?: boolean;
+  retroactiveMilestones?: boolean;
+  retroactiveExpeditions?: boolean;
+  retroactiveCombat?: boolean;
   crtMode?: boolean;
   starforgedCrtMode?: boolean;
   locale?: AppLocale;
@@ -210,6 +213,7 @@ export interface IProgressTrack {
   clocks: string[];
   notes?: string;
   subtracks?: IProgressTrack[];
+  milestones?: number;
 }
 
 export interface ILegacyBox {

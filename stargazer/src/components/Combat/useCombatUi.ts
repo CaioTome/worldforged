@@ -11,8 +11,15 @@ import {
   TensionClockMode,
 } from 'src/components/models';
 import { useCampaign } from 'src/store/campaign';
+import { useConfig } from 'src/store/config';
 import { NewCombatState } from 'src/lib/campaign';
-import { Difficulty, NewProgressTrack, recalculateMomentumLimits } from 'src/lib/tracks';
+import {
+  Difficulty,
+  inferMilestonesFromTrack,
+  NewProgressTrack,
+  recalculateMomentumLimits,
+  syncTrackWithRetroactiveMilestones,
+} from 'src/lib/tracks';
 import { d, moveRoll, updateResults } from 'src/lib/roll';
 import * as oracle from 'src/lib/oracles';
 import { getEffectiveMaxHealth } from 'src/lib/wasteforgedHelpers';
@@ -53,7 +60,7 @@ interface ICombatSnapshot {
   spirit: number;
   supply: number;
   pendingNextMoveBonus: number;
-  objectivesBoxes: number[][];
+  objectivesState: Array<{ boxes: number[]; difficulty: number; milestones?: number }>;
   assetTracks: Array<{ idx: number; value: number; battered?: boolean; cursed?: boolean }>;
   impacts: IImpacts;
   vowsCount: number;
@@ -188,6 +195,7 @@ export const formatEffectChip = (
 
 export function useCombatUi() {
   const campaign = useCampaign();
+  const config = useConfig();
   const { t } = useI18n();
 
   const ensureCombatExtras = (): void => {
@@ -315,7 +323,11 @@ export function useCombatUi() {
     spirit: campaign.data.character.tracks.spirit.value,
     supply: campaign.data.character.tracks.supply.value,
     pendingNextMoveBonus: pendingNextMoveBonus.value,
-    objectivesBoxes: combat.value.objectives.map((o) => [...o.boxes]),
+    objectivesState: combat.value.objectives.map((o) => ({
+      boxes: [...o.boxes],
+      difficulty: o.difficulty,
+      milestones: o.milestones,
+    })),
     assetTracks: campaign.data.character.assets.reduce<
       Array<{ idx: number; value: number; battered?: boolean; cursed?: boolean }>
     >((acc, a, idx) => {
@@ -335,9 +347,13 @@ export function useCombatUi() {
     campaign.data.character.tracks.supply.value = snap.supply;
     pendingNextMoveBonus.value = snap.pendingNextMoveBonus;
 
-    snap.objectivesBoxes.forEach((boxes, idx) => {
+    snap.objectivesState.forEach((oSnap, idx) => {
       const obj = combat.value.objectives[idx];
-      if (obj) obj.boxes = [...boxes];
+      if (obj) {
+        obj.boxes = [...oSnap.boxes];
+        obj.difficulty = oSnap.difficulty;
+        obj.milestones = oSnap.milestones;
+      }
     });
 
     snap.assetTracks.forEach((tSnap) => {
@@ -373,8 +389,13 @@ export function useCombatUi() {
         case 'progress': {
           const obj = combat.value.objectives[fx.objectiveIdx];
           if (obj) {
-            const ticks = Math.round((Difficulty[obj.difficulty]?.mark || 1) * 4 * fx.marks);
-            markObjectiveTicks(obj, ticks);
+            if (config.data.retroactiveMilestones && config.data.retroactiveCombat) {
+              const nextM = Math.max(0, Math.round(inferMilestonesFromTrack(obj) + fx.marks));
+              syncTrackWithRetroactiveMilestones(obj, nextM);
+            } else {
+              const ticks = Math.round((Difficulty[obj.difficulty]?.mark || 1) * 4 * fx.marks);
+              markObjectiveTicks(obj, ticks);
+            }
           }
           break;
         }
@@ -433,7 +454,11 @@ export function useCombatUi() {
   const addObjective = (name: string, difficulty: number): void => {
     const track = NewProgressTrack();
     track.name = name.trim() || t('combat.defaultObjectiveName');
-    track.difficulty = difficulty;
+    if (config.data.retroactiveMilestones && config.data.retroactiveCombat) {
+      syncTrackWithRetroactiveMilestones(track, 0);
+    } else {
+      track.difficulty = difficulty;
+    }
     combat.value.objectives.unshift(track);
     targetObjectiveIdx.value = 0;
   };

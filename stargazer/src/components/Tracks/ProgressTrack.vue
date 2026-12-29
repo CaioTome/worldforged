@@ -7,6 +7,11 @@
       <div class="row items-center q-gutter-xs col" style="min-width: 0">
         <q-icon :name="expanded ? 'expand_less' : 'expand_more'" size="xs" />
         <span class="text-h6 sf-header ellipsis">{{ data.name || $t('challenges.unnamed') }}</span>
+        <q-badge
+          v-if="retroactive"
+          color="primary"
+          :label="$t('tracks.retroactive.milestonesBadge', { count: retroResolution.milestones })"
+        />
         <q-badge outline color="primary" :label="difficultyLabel" />
         <q-badge color="dark" text-color="primary" :label="`${actionScore}/10`" />
         <q-badge
@@ -51,23 +56,79 @@
         </div>
 
         <div class="row justify-evenly items-center q-gutter-xs" style="flex-wrap: wrap">
-          <q-btn :label="$t('challenges.mark')" dense :size="btnSize" flat @click="mark" />
-          <q-btn
-            v-for="(value, index) in data.boxes"
-            :key="index"
-            flat
-            dense
-            :size="btnSize"
-            :icon="boxIcon(value)"
-            @click="boxIncrement(index)"
-          />
+          <template v-if="retroactive">
+            <div class="row items-center no-wrap q-gutter-xs">
+              <q-btn
+                icon="remove"
+                dense
+                flat
+                :size="btnSize"
+                :disable="retroResolution.milestones <= 0"
+                @click="decMilestone"
+              >
+                <q-tooltip>{{ $t('tracks.retroactive.decMilestoneTip') }}</q-tooltip>
+              </q-btn>
+              <q-badge
+                color="primary"
+                class="q-px-sm q-py-xs text-subtitle2"
+                :label="$t('tracks.retroactive.milestonesBadge', { count: retroResolution.milestones })"
+              />
+              <q-btn
+                :label="$t('tracks.retroactive.addMilestone')"
+                dense
+                flat
+                no-caps
+                color="primary"
+                :size="btnSize"
+                @click="incMilestone"
+              >
+                <q-tooltip>{{ $t('tracks.retroactive.incMilestoneTip') }}</q-tooltip>
+              </q-btn>
+            </div>
+            <div class="row items-center no-wrap">
+              <q-icon
+                v-for="(value, index) in data.boxes"
+                :key="index"
+                :name="boxIcon(value)"
+                :size="btnSize"
+                class="q-pa-xs"
+              />
+            </div>
+          </template>
+          <template v-else>
+            <q-btn :label="$t('challenges.mark')" dense :size="btnSize" flat @click="mark" />
+            <q-btn
+              v-for="(value, index) in data.boxes"
+              :key="index"
+              flat
+              dense
+              :size="btnSize"
+              :icon="boxIcon(value)"
+              @click="boxIncrement(index)"
+            />
+          </template>
           <q-btn icon="mdi-dice-6" flat dense :size="btnSize" @click="conclude">
             <q-tooltip>{{ $t('challenges.makeProgressRoll') }}</q-tooltip>
           </q-btn>
         </div>
 
         <div class="row justify-center items-center q-gutter-xs q-mt-xs" style="flex-wrap: wrap" v-if="showDifficulty">
+          <template v-if="retroactive">
+            <div class="row items-center q-gutter-xs q-mr-xs">
+              <q-badge outline color="primary" :label="difficultyLabel" />
+              <span v-if="retroResolution.milestones > 0" class="text-caption">
+                {{
+                  $t('tracks.retroactive.rewardHint', {
+                    ticks: retroResolution.legacyTicks,
+                    xp: retroResolution.legacyXp,
+                  })
+                }}
+              </span>
+              <span v-if="nextRankLabel" class="text-caption text-grey-5">· {{ nextRankLabel }}</span>
+            </div>
+          </template>
           <q-btn-toggle
+            v-else
             dense
             flat
             no-caps
@@ -75,7 +136,7 @@
             :size="btnSize"
             v-model="data.difficulty"
             :options="diffOpts"
-            @update:modelValue="updateValue"
+            @update:modelValue="onManualDifficultyChange"
           />
           <q-btn :icon="clockIcon" flat dense :size="btnSize" @click="showClocks = !showClocks">{{
             clockIndices.length
@@ -114,6 +175,7 @@
               v-model="data.subtracks[sIndex]"
               collapsible
               :allow-subtracks="false"
+              :retroactive="retroactive"
               :initial-open="Boolean(sub.id && expandedSubtrackIds.has(sub.id))"
               @update:modelValue="updateValue"
             >
@@ -156,23 +218,79 @@
     </div>
 
     <div class="row justify-evenly items-center q-gutter-xs" style="flex-wrap: wrap">
-      <q-btn :label="$t('challenges.mark')" dense :size="btnSize" flat @click="mark" />
-      <q-btn
-        v-for="(value, index) in data.boxes"
-        :key="index"
-        flat
-        dense
-        :size="btnSize"
-        :icon="boxIcon(value)"
-        @click="boxIncrement(index)"
-      />
+      <template v-if="retroactive">
+        <div class="row items-center no-wrap q-gutter-xs">
+          <q-btn
+            icon="remove"
+            dense
+            flat
+            :size="btnSize"
+            :disable="retroResolution.milestones <= 0"
+            @click="decMilestone"
+          >
+            <q-tooltip>{{ $t('tracks.retroactive.decMilestoneTip') }}</q-tooltip>
+          </q-btn>
+          <q-badge
+            color="primary"
+            class="q-px-sm q-py-xs text-subtitle2"
+            :label="$t('tracks.retroactive.milestonesBadge', { count: retroResolution.milestones })"
+          />
+          <q-btn
+            :label="$t('tracks.retroactive.addMilestone')"
+            dense
+            flat
+            no-caps
+            color="primary"
+            :size="btnSize"
+            @click="incMilestone"
+          >
+            <q-tooltip>{{ $t('tracks.retroactive.incMilestoneTip') }}</q-tooltip>
+          </q-btn>
+        </div>
+        <div class="row items-center no-wrap">
+          <q-icon
+            v-for="(value, index) in data.boxes"
+            :key="index"
+            :name="boxIcon(value)"
+            :size="btnSize"
+            class="q-pa-xs"
+          />
+        </div>
+      </template>
+      <template v-else>
+        <q-btn :label="$t('challenges.mark')" dense :size="btnSize" flat @click="mark" />
+        <q-btn
+          v-for="(value, index) in data.boxes"
+          :key="index"
+          flat
+          dense
+          :size="btnSize"
+          :icon="boxIcon(value)"
+          @click="boxIncrement(index)"
+        />
+      </template>
       <q-btn icon="mdi-dice-6" flat dense :size="btnSize" @click="conclude">
         <q-tooltip>{{ $t('challenges.makeProgressRoll') }}</q-tooltip>
       </q-btn>
     </div>
 
     <div class="row justify-center items-center q-gutter-xs q-mt-xs" style="flex-wrap: wrap" v-if="showDifficulty">
+      <template v-if="retroactive">
+        <div class="row items-center q-gutter-xs q-mr-xs">
+          <q-badge outline color="primary" :label="difficultyLabel" />
+          <span v-if="retroResolution.milestones > 0" class="text-caption">
+            {{
+              $t('tracks.retroactive.rewardHint', {
+                ticks: retroResolution.legacyTicks,
+                xp: retroResolution.legacyXp,
+              })
+            }}
+          </span>
+          <span v-if="nextRankLabel" class="text-caption text-grey-5">· {{ nextRankLabel }}</span>
+        </div>
+      </template>
       <q-btn-toggle
+        v-else
         dense
         flat
         no-caps
@@ -208,7 +326,14 @@ import { useQuasar } from 'quasar';
 import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 
-import { boxIcon, Difficulty, NewProgressTrack } from 'src/lib/tracks';
+import {
+  boxIcon,
+  Difficulty,
+  inferMilestonesFromTrack,
+  NewProgressTrack,
+  resolveRetroactiveMilestones,
+  syncTrackWithRetroactiveMilestones,
+} from 'src/lib/tracks';
 import { moveRoll, NewRollData } from 'src/lib/roll';
 import { sleep } from 'src/lib/util';
 
@@ -247,6 +372,10 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
+    retroactive: {
+      type: Boolean,
+      default: false,
+    },
   },
   emits: ['update:modelValue'],
   setup(props, ctx) {
@@ -255,19 +384,50 @@ export default defineComponent({
     const data = ref(props.modelValue);
     watch(
       () => props.modelValue,
-      () => (data.value = props.modelValue),
+      (nextVal, prevVal) => {
+        data.value = nextVal;
+        if (nextVal !== prevVal) {
+          ensureRetroactiveSync();
+        }
+      },
       { deep: true }
     );
 
     const updateValue = () => ctx.emit('update:modelValue', data.value);
 
+    const onManualDifficultyChange = () => {
+      if (!props.retroactive) {
+        delete data.value.milestones;
+      }
+      updateValue();
+    };
+
+    const ensureRetroactiveSync = () => {
+      if (props.retroactive) {
+        syncTrackWithRetroactiveMilestones(data.value);
+      }
+    };
+
+    ensureRetroactiveSync();
+
+    watch(
+      () => props.retroactive,
+      (isRetro) => {
+        if (isRetro) {
+          syncTrackWithRetroactiveMilestones(data.value);
+          updateValue();
+        }
+      }
+    );
+
     // Set difficulty externally
-    if (props.setDifficulty !== 0) {
+    if (props.setDifficulty !== 0 && !props.retroactive) {
       // eslint-disable-next-line vue/no-setup-props-destructure
       data.value.difficulty = props.setDifficulty;
     }
 
     const boxIncrement = (index: number) => {
+      delete data.value.milestones;
       if (data.value.boxes[index] === 4) {
         data.value.boxes[index] = 0;
       } else {
@@ -290,7 +450,39 @@ export default defineComponent({
       return t(`tracks.difficulty.${diff}`);
     });
 
+    const retroResolution = computed(() => {
+      return resolveRetroactiveMilestones(inferMilestonesFromTrack(data.value));
+    });
+
+    const nextRankLabel = computed(() => {
+      const res = retroResolution.value;
+      if (!res.nextRankDifficulty || !res.nextRankAtMilestones) return '';
+      return t('tracks.retroactive.nextRankHint', {
+        rank: t(`tracks.difficulty.${res.nextRankDifficulty}`),
+        at: res.nextRankAtMilestones,
+      });
+    });
+
+    const incMilestone = () => {
+      const next = inferMilestonesFromTrack(data.value) + 1;
+      const res = syncTrackWithRetroactiveMilestones(data.value, next);
+      updateValue();
+      const mLabel = t('tracks.retroactive.milestonesBadge', { count: res.milestones });
+      campaign.appendToJournal(
+        0,
+        `<div class="note progress"><b>[Mark Progress: ${data.value.name} :${mLabel} (${difficultyLabel.value} ${res.filledBoxes}/10)]</b>&nbsp;</div>`
+      );
+    };
+
+    const decMilestone = () => {
+      const cur = inferMilestonesFromTrack(data.value);
+      if (cur <= 0) return;
+      syncTrackWithRetroactiveMilestones(data.value, cur - 1);
+      updateValue();
+    };
+
     const mark = () => {
+      delete data.value.milestones;
       let ticks = Difficulty[data.value.difficulty].mark * 4;
 
       void (async () => {
@@ -382,9 +574,14 @@ export default defineComponent({
       boxIcon,
       diffOpts,
       difficultyLabel,
+      retroResolution,
+      nextRankLabel,
+      incMilestone,
+      decMilestone,
       actionScore,
       mark,
       updateValue,
+      onManualDifficultyChange,
       btnSize,
 
       conclude,

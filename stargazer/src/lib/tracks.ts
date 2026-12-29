@@ -29,6 +29,148 @@ export const Difficulty: { [index: number]: IDiff } = {
   5: <IDiff>{ label: 'Epic', mark: 0.25, harm: 5 },
 };
 
+export interface IRetroactiveResolution {
+  milestones: number;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  filledBoxes: number;
+  ticks: number;
+  boxes: number[];
+  legacyTicks: number;
+  legacyXp: number;
+  nextRankDifficulty: 2 | 3 | 4 | 5 | null;
+  nextRankAtMilestones: number | null;
+}
+
+export const ticksToBoxes = (totalTicks: number): number[] => {
+  let rem = Math.max(0, Math.min(40, Math.floor(totalTicks)));
+  const boxes: number[] = [];
+  for (let i = 0; i < 10; i++) {
+    const fill = Math.min(4, rem);
+    boxes.push(fill);
+    rem -= fill;
+  }
+  return boxes;
+};
+
+export const resolveRetroactiveMilestones = (rawMilestones: number): IRetroactiveResolution => {
+  const m = Math.max(0, Math.floor(Number(rawMilestones) || 0));
+
+  if (m === 0) {
+    return {
+      milestones: 0,
+      difficulty: 1,
+      filledBoxes: 0,
+      ticks: 0,
+      boxes: ticksToBoxes(0),
+      legacyTicks: 0,
+      legacyXp: 0,
+      nextRankDifficulty: 2,
+      nextRankAtMilestones: 4,
+    };
+  }
+
+  if (m <= 3) {
+    const ticks = Math.min(40, 12 * m);
+    return {
+      milestones: m,
+      difficulty: 1,
+      filledBoxes: Math.min(10, 3 * m),
+      ticks,
+      boxes: ticksToBoxes(ticks),
+      legacyTicks: 1,
+      legacyXp: 0.5,
+      nextRankDifficulty: 2,
+      nextRankAtMilestones: 4,
+    };
+  }
+
+  if (m <= 5) {
+    const ticks = Math.min(40, 8 * m);
+    return {
+      milestones: m,
+      difficulty: 2,
+      filledBoxes: Math.min(10, 2 * m),
+      ticks,
+      boxes: ticksToBoxes(ticks),
+      legacyTicks: 2,
+      legacyXp: 1,
+      nextRankDifficulty: 3,
+      nextRankAtMilestones: 6,
+    };
+  }
+
+  if (m <= 11) {
+    const ticks = Math.min(40, 4 * m);
+    return {
+      milestones: m,
+      difficulty: 3,
+      filledBoxes: Math.min(10, m),
+      ticks,
+      boxes: ticksToBoxes(ticks),
+      legacyTicks: 4,
+      legacyXp: 2,
+      nextRankDifficulty: 4,
+      nextRankAtMilestones: 12,
+    };
+  }
+
+  if (m <= 27) {
+    const ticks = Math.min(40, 2 * m);
+    return {
+      milestones: m,
+      difficulty: 4,
+      filledBoxes: Math.min(10, Math.floor(m / 2)),
+      ticks,
+      boxes: ticksToBoxes(ticks),
+      legacyTicks: 8,
+      legacyXp: 4,
+      nextRankDifficulty: 5,
+      nextRankAtMilestones: 28,
+    };
+  }
+
+  const ticks = Math.min(40, m);
+  return {
+    milestones: m,
+    difficulty: 5,
+    filledBoxes: Math.min(10, Math.floor(m / 4)),
+    ticks,
+    boxes: ticksToBoxes(ticks),
+    legacyTicks: 12,
+    legacyXp: 6,
+    nextRankDifficulty: null,
+    nextRankAtMilestones: null,
+  };
+};
+
+export const inferMilestonesFromTrack = (track: IProgressTrack): number => {
+  if (typeof track.milestones === 'number' && !Number.isNaN(track.milestones)) {
+    return Math.max(0, Math.floor(track.milestones));
+  }
+  const totalTicks = (track.boxes || []).reduce((sum, b) => sum + (Number(b) || 0), 0);
+  if (totalTicks <= 0) return 0;
+  const ticksPerMark = (Difficulty[track.difficulty]?.mark || 1) * 4;
+  return Math.max(0, Math.round(totalTicks / ticksPerMark));
+};
+
+export const syncTrackWithRetroactiveMilestones = (
+  track: IProgressTrack,
+  milestones?: number
+): IRetroactiveResolution => {
+  const m = milestones !== undefined ? Math.max(0, Math.floor(milestones)) : inferMilestonesFromTrack(track);
+  const res = resolveRetroactiveMilestones(m);
+  track.milestones = res.milestones;
+  track.difficulty = res.difficulty;
+  if (!Array.isArray(track.boxes) || track.boxes.length !== 10) {
+    track.boxes = [...res.boxes];
+  } else {
+    for (let i = 0; i < 10; i++) {
+      track.boxes[i] = res.boxes[i];
+    }
+  }
+  return res;
+};
+
 export const NewProgressTrack = (name?: string): IProgressTrack => {
   return {
     id: uuid(),

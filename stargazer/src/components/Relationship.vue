@@ -56,7 +56,11 @@
         <div v-if="data.bond" class="text-caption text-positive q-mb-xs">
           {{ $t('relationships.bondedHint') }}
         </div>
-        <progress-track :show-name="false" v-model="data.track" />
+        <progress-track
+          :show-name="false"
+          :retroactive="Boolean(config.data.retroactiveMilestones)"
+          v-model="data.track"
+        />
       </div>
 
       <i-input :label="$t('common.notes')" v-model="data.notes" autogrow />

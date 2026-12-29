@@ -346,6 +346,24 @@
           </q-item-section>
         </q-item>
 
+        <q-item>
+          <q-item-section avatar>
+            <q-toggle v-model="config.data.retroactiveMilestones" :label="$t('nav.retroactiveMilestones')" />
+          </q-item-section>
+        </q-item>
+
+        <q-item v-if="config.data.retroactiveMilestones" class="q-pl-lg">
+          <q-item-section avatar>
+            <q-toggle v-model="config.data.retroactiveExpeditions" :label="$t('nav.retroactiveExpeditions')" />
+          </q-item-section>
+        </q-item>
+
+        <q-item v-if="config.data.retroactiveMilestones" class="q-pl-lg">
+          <q-item-section avatar>
+            <q-toggle v-model="config.data.retroactiveCombat" :label="$t('nav.retroactiveCombat')" />
+          </q-item-section>
+        </q-item>
+
         <q-separator size="lg" />
 
         <q-item clickable v-ripple @click="showAbout = true">

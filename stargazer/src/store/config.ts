@@ -56,6 +56,15 @@ export const useConfig = defineStore({
           if (this.data.attributeProgressionCap === undefined) {
             this.data.attributeProgressionCap = true;
           }
+          if (this.data.retroactiveMilestones === undefined) {
+            this.data.retroactiveMilestones = false;
+          }
+          if (this.data.retroactiveExpeditions === undefined) {
+            this.data.retroactiveExpeditions = false;
+          }
+          if (this.data.retroactiveCombat === undefined) {
+            this.data.retroactiveCombat = false;
+          }
           if (this.data.crtMode === undefined) {
             this.data.crtMode = true;
           }

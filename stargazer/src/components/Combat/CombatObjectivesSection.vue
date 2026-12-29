@@ -15,6 +15,7 @@
         @keyup.enter="submitAdd"
       />
       <q-select
+        v-if="!isRetroactiveCombat"
         v-model="newDiff"
         :options="diffOpts"
         map-options
@@ -76,7 +77,11 @@
         </div>
       </div>
 
-      <progress-track :model-value="obj" @update:model-value="(val) => $emit('update-objective', idx, val)" />
+      <progress-track
+        :model-value="obj"
+        :retroactive="isRetroactiveCombat"
+        @update:model-value="(val) => $emit('update-objective', idx, val)"
+      />
 
       <div class="row q-gutter-xs q-px-sm q-pb-sm justify-end items-center">
         <q-btn
@@ -115,6 +120,7 @@
 import { computed, defineComponent, PropType, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { IProgressTrack } from 'src/components/models';
+import { useConfig } from 'src/store/config';
 import ProgressTrack from 'src/components/Tracks/ProgressTrack.vue';
 
 export default defineComponent({
@@ -136,6 +142,10 @@ export default defineComponent({
   },
   setup(_, { emit }) {
     const { t } = useI18n();
+    const config = useConfig();
+    const isRetroactiveCombat = computed(() =>
+      Boolean(config.data.retroactiveMilestones && config.data.retroactiveCombat)
+    );
     const newName = ref('');
     const newDiff = ref(2);
 
@@ -158,6 +168,7 @@ export default defineComponent({
       newName,
       newDiff,
       diffOpts,
+      isRetroactiveCombat,
       submitAdd,
       filledBoxes,
     };
