@@ -328,6 +328,12 @@
           </q-item-section>
         </q-item>
 
+        <q-item v-if="activeMode.features.reputation">
+          <q-item-section avatar>
+            <q-toggle v-model="config.data.reputationTrack" :label="$t('nav.reputationTrack')" />
+          </q-item-section>
+        </q-item>
+
         <q-item>
           <q-item-section avatar>
             <q-toggle v-model="config.data.attributeProgression" :label="$t('nav.attributeProgression')" />

@@ -107,6 +107,7 @@ export interface IConfig {
   skipBoot?: boolean;
   wealthTrack?: boolean;
   radiationTrack?: boolean;
+  reputationTrack?: boolean;
   attributeProgression?: boolean;
   attributeProgressionCap?: boolean;
   crtMode?: boolean;

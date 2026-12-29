@@ -77,7 +77,7 @@
     </q-expansion-item>
 
     <!-- Reputation (Wasteforged & Eberron) -->
-    <template v-if="activeMode.features.reputation">
+    <template v-if="activeMode.features.reputation && config.data.reputationTrack">
       <q-separator class="q-my-sm" />
       <q-expansion-item v-model="reputationOpen" class="q-mb-sm" data-testid="reputation-section">
         <template v-slot:header>
@@ -181,6 +181,7 @@ import { useQuasar } from 'quasar';
 
 import { INPC, IRelationship } from 'src/components/models';
 import { useCampaign } from 'src/store/campaign';
+import { useConfig } from 'src/store/config';
 import { getModeDefinition } from 'src/modes';
 
 import { NewFaction, NewRelationship } from 'src/lib/campaign';
@@ -206,6 +207,7 @@ export default defineComponent({
   components: { Faction, FactionReputation, Relationship, Truth },
   setup() {
     const campaign = useCampaign();
+    const config = useConfig();
     const $q = useQuasar();
     const activeMode = computed(() => getModeDefinition(campaign.data.mode));
 
@@ -323,6 +325,7 @@ export default defineComponent({
 
     return {
       campaign,
+      config,
       activeMode,
       factionsOpen,
       relationshipsOpen,

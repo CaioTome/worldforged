@@ -10,6 +10,7 @@ interface IExtraAssetSeed {
   originalTitle: string;
   rawSubtitle?: string;
   inputLabel?: string;
+  additionalInputLabels?: string[];
   trackLabel?: string;
   track?: { max: number; min: number; value: number };
   items: Array<{
@@ -1020,18 +1021,20 @@ const EXTRA_ASSET_SEEDS: IExtraAssetSeed[] = [
     "type": "Path",
     "title": "Magia",
     "originalTitle": "Magia",
+    "inputLabel": "Foco / Catalisador",
+    "additionalInputLabels": ["Atributo de Conjuração (Centelha, Coração ou Ferro)"],
     "items": [
       {
         "marked": true,
-        "rawText": "Quando fizer **Verificar seu Equipamento** para improvisar um efeito mágico, poção ou pergaminho útil, receba **+1 de momentum** adicional em um **sucesso**. Você também pode fazer **Garantir uma Vantagem** rolando **+suprimentos** para preparar ou usar esses efeitos antes de agir."
+        "rawText": "Quando fizer **Verificar seu Equipamento** para improvisar um efeito mágico, poção ou pergaminho, em um **sucesso** escolha um: receba **+1 de momentum** adicional **ou** some **+1** no próximo movimento *(que não seja um movimento de progresso)* ao utilizar esse efeito."
       },
       {
         "marked": false,
-        "rawText": "Quando fizer **Atacar**, **Revidar**, **Reagir Sob Fogo**, **Ganhar Terreno** ou **Batalhar** usando um efeito mágico, você pode rolar **+suprimentos** no lugar do atributo do movimento *(não se aplica a movimentos de progresso)*. Quando o desfecho desse movimento exigir **Pagar o Preço** ou um movimento de sofrimento, você pode arcar com o custo através de **Sacrificar Recursos**."
+        "rawText": "Quando fizer **Atacar**, **Revidar** ou **Batalhar** canalizando um efeito mágico, você pode rolar com o atributo escolhido para sua forma de usar magia e somar **+1**."
       },
       {
         "marked": false,
-        "rawText": "Ao usar o nível 1 ou 2 deste ativo, você pode forçar o resultado **após rolar** para somar **+X** à sua pontuação de ação (até o máximo de **10**), pagando o custo de **(-X)** com **Suportar Estresse** ou **Suportar Dano** (você pode dividir o valor entre eles). Este efeito não cria nem remove resultados duplos."
+        "rawText": "Ao usar o nível 1 ou 2 deste ativo, você pode forçar o resultado **após rolar** para somar **+X** à sua pontuação de ação (até o máximo de **10**), pagando o custo de **(-X)** com **Suportar Estresse** ou **Suportar Dano** (você pode dividir o valor entre eles)."
       }
     ]
   },
@@ -1094,6 +1097,14 @@ export const EXTRA_ASSETS: ISGAsset[] = EXTRA_ASSET_SEEDS.map((seed) => {
       originalLabel: seed.inputLabel,
       text: '',
     };
+  }
+
+  if (seed.additionalInputLabels && seed.additionalInputLabels.length > 0) {
+    out.additionalInputs = seed.additionalInputLabels.map((lbl) => ({
+      label: lbl,
+      originalLabel: lbl,
+      text: '',
+    }));
   }
 
   if (seed.track && seed.trackLabel) {

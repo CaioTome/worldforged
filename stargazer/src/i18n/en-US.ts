@@ -118,6 +118,7 @@ const enUS = {
     skipBoot: 'Skip Boot Animation',
     wealthTrack: 'Show Wealth Track',
     radiationTrack: 'Show Hazard Track',
+    reputationTrack: 'Show Faction Reputation',
     attributeProgression: 'Attribute Progression (d100)',
     attributeProgressionCap: 'Limit attributes to 5 (100 max)',
     crtMode: 'CRT Monitor Effect (Scanlines)',

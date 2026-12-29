@@ -11,6 +11,7 @@ export function NewConfig(): IConfig {
     skipBoot: false,
     wealthTrack: true,
     radiationTrack: false,
+    reputationTrack: true,
     attributeProgression: false,
     attributeProgressionCap: true,
     crtMode: true,

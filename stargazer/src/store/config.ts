@@ -47,6 +47,9 @@ export const useConfig = defineStore({
           if (this.data.radiationTrack === undefined) {
             this.data.radiationTrack = false;
           }
+          if (this.data.reputationTrack === undefined) {
+            this.data.reputationTrack = true;
+          }
           if (this.data.attributeProgression === undefined) {
             this.data.attributeProgression = false;
           }

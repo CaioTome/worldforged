@@ -120,6 +120,7 @@ const ptBR: MessageSchema = {
     skipBoot: 'Pular Animação Inicial',
     wealthTrack: 'Exibir Trilha de Riquezas',
     radiationTrack: 'Exibir Trilha de Perigo',
+    reputationTrack: 'Exibir Reputação de Facções',
     attributeProgression: 'Evolução de Atributos (d100)',
     attributeProgressionCap: 'Limitar atributos a 5 (máx. 100)',
     crtMode: 'Efeito Monitor CRT (Scanlines)',
