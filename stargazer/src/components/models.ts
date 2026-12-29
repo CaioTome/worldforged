@@ -214,6 +214,7 @@ export interface IProgressTrack {
   notes?: string;
   subtracks?: IProgressTrack[];
   milestones?: number;
+  retroactiveLocked?: boolean;
 }
 
 export interface ILegacyBox {

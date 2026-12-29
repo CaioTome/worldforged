@@ -153,10 +153,54 @@ export const inferMilestonesFromTrack = (track: IProgressTrack): number => {
   return Math.max(0, Math.round(totalTicks / ticksPerMark));
 };
 
+export interface IPersistEscalationResult {
+  d1: number;
+  d2: number;
+  droppedBoxes: number;
+  remainingBoxes: number;
+  newDifficulty: 1 | 2 | 3 | 4 | 5;
+}
+
+export const persistRetroactiveTrack = (
+  track: IProgressTrack,
+  rolledFilledBoxes: number,
+  rollDie: (sides: number) => number
+): IPersistEscalationResult => {
+  const k = Math.max(0, Math.min(10, Math.floor(rolledFilledBoxes)));
+  const d1 = rollDie(10);
+  const d2 = rollDie(10);
+  const droppedBoxes = Math.min(d1, d2);
+  const remainingBoxes = Math.max(0, k - droppedBoxes);
+  const curDiff = Math.max(1, Math.min(5, Math.floor(Number(track.difficulty) || 1)));
+  const newDifficulty = Math.min(5, curDiff + 1) as 1 | 2 | 3 | 4 | 5;
+
+  track.difficulty = newDifficulty;
+  track.retroactiveLocked = true;
+  const newBoxes = ticksToBoxes(remainingBoxes * 4);
+  if (!Array.isArray(track.boxes) || track.boxes.length !== 10) {
+    track.boxes = [...newBoxes];
+  } else {
+    for (let i = 0; i < 10; i++) {
+      track.boxes[i] = newBoxes[i];
+    }
+  }
+
+  return {
+    d1,
+    d2,
+    droppedBoxes,
+    remainingBoxes,
+    newDifficulty,
+  };
+};
+
 export const syncTrackWithRetroactiveMilestones = (
   track: IProgressTrack,
   milestones?: number
 ): IRetroactiveResolution => {
+  if (track.retroactiveLocked && milestones === undefined) {
+    return resolveRetroactiveMilestones(inferMilestonesFromTrack(track));
+  }
   const m = milestones !== undefined ? Math.max(0, Math.floor(milestones)) : inferMilestonesFromTrack(track);
   const res = resolveRetroactiveMilestones(m);
   track.milestones = res.milestones;

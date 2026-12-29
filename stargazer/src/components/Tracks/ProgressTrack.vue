@@ -8,10 +8,11 @@
         <q-icon :name="expanded ? 'expand_less' : 'expand_more'" size="xs" />
         <span class="text-h6 sf-header ellipsis">{{ data.name || $t('challenges.unnamed') }}</span>
         <q-badge
-          v-if="retroactive"
+          v-if="isRetroactiveCounter"
           color="primary"
           :label="$t('tracks.retroactive.milestonesBadge', { count: retroResolution.milestones })"
         />
+        <q-icon v-else-if="isRetroactiveLocked" name="lock" size="xs" color="warning" />
         <q-badge outline color="primary" :label="difficultyLabel" />
         <q-badge color="dark" text-color="primary" :label="`${actionScore}/10`" />
         <q-badge
@@ -39,7 +40,7 @@
         </div>
 
         <div v-if="rollData.result" class="col-12 text-h6">
-          <div class="row text-center items-center justify-evenly">
+          <div class="row text-center items-center justify-evenly q-gutter-xs">
             <div :class="rollData.action.color">
               {{ $t(`roll.outcomes.${rollData.result}`) }}
               <span v-if="rollData.challenge.match">{{ $t('roll.outcomes.withMatch') }}</span>:
@@ -49,6 +50,18 @@
             <span :class="rollData.challenge.die1.color"> {{ rollData.challenge.die1.roll }}</span>
             <span>|</span>
             <span :class="rollData.challenge.die2.color">{{ rollData.challenge.die2.roll }}</span>
+            <q-btn
+              v-if="canPersist"
+              size="sm"
+              outline
+              dense
+              no-caps
+              color="warning"
+              :label="$t('tracks.retroactive.persistBtn')"
+              @click="persist"
+            >
+              <q-tooltip>{{ $t('tracks.retroactive.persistTip') }}</q-tooltip>
+            </q-btn>
             <q-btn icon="mdi-close-circle" flat dense :size="btnSize" @click="rollData.result = ''">
               <q-tooltip>{{ $t('challenges.clearRollResult') }}</q-tooltip>
             </q-btn>
@@ -56,7 +69,7 @@
         </div>
 
         <div class="row justify-evenly items-center q-gutter-xs" style="flex-wrap: wrap">
-          <template v-if="retroactive">
+          <template v-if="isRetroactiveCounter">
             <div class="row items-center no-wrap q-gutter-xs">
               <q-btn
                 icon="remove"
@@ -113,7 +126,7 @@
         </div>
 
         <div class="row justify-center items-center q-gutter-xs q-mt-xs" style="flex-wrap: wrap" v-if="showDifficulty">
-          <template v-if="retroactive">
+          <template v-if="isRetroactiveCounter">
             <div class="row items-center q-gutter-xs q-mr-xs">
               <q-badge outline color="primary" :label="difficultyLabel" />
               <span v-if="retroResolution.milestones > 0" class="text-caption">
@@ -125,6 +138,17 @@
                 }}
               </span>
               <span v-if="nextRankLabel" class="text-caption text-grey-5">· {{ nextRankLabel }}</span>
+            </div>
+          </template>
+          <template v-else-if="isRetroactiveLocked">
+            <div class="row items-center q-gutter-xs q-mr-xs">
+              <q-badge outline color="warning">
+                <q-icon name="lock" size="12px" class="q-mr-xs" />
+                {{ difficultyLabel }}
+              </q-badge>
+              <q-btn icon="lock_open" flat dense size="sm" @click="unlockRetroactive">
+                <q-tooltip>{{ $t('tracks.retroactive.unlockTip') }}</q-tooltip>
+              </q-btn>
             </div>
           </template>
           <q-btn-toggle
@@ -202,7 +226,7 @@
     </div>
 
     <div v-if="rollData.result" class="col-12 text-h6">
-      <div class="row text-center items-center justify-evenly">
+      <div class="row text-center items-center justify-evenly q-gutter-xs">
         <div :class="rollData.action.color">
           {{ $t(`roll.outcomes.${rollData.result}`) }}
           <span v-if="rollData.challenge.match">{{ $t('roll.outcomes.withMatch') }}</span>:
@@ -211,6 +235,18 @@
         <span> {{ $t('roll.outcomes.vs') }} </span> <span :class="rollData.challenge.die1.color"> {{ rollData.challenge.die1.roll }}</span>
         <span>|</span>
         <span :class="rollData.challenge.die2.color">{{ rollData.challenge.die2.roll }}</span>
+        <q-btn
+          v-if="canPersist"
+          size="sm"
+          outline
+          dense
+          no-caps
+          color="warning"
+          :label="$t('tracks.retroactive.persistBtn')"
+          @click="persist"
+        >
+          <q-tooltip>{{ $t('tracks.retroactive.persistTip') }}</q-tooltip>
+        </q-btn>
         <q-btn icon="mdi-close-circle" flat dense :size="btnSize" @click="rollData.result = ''">
           <q-tooltip>{{ $t('challenges.clearRollResult') }}</q-tooltip>
         </q-btn>
@@ -218,7 +254,7 @@
     </div>
 
     <div class="row justify-evenly items-center q-gutter-xs" style="flex-wrap: wrap">
-      <template v-if="retroactive">
+      <template v-if="isRetroactiveCounter">
         <div class="row items-center no-wrap q-gutter-xs">
           <q-btn
             icon="remove"
@@ -275,7 +311,7 @@
     </div>
 
     <div class="row justify-center items-center q-gutter-xs q-mt-xs" style="flex-wrap: wrap" v-if="showDifficulty">
-      <template v-if="retroactive">
+      <template v-if="isRetroactiveCounter">
         <div class="row items-center q-gutter-xs q-mr-xs">
           <q-badge outline color="primary" :label="difficultyLabel" />
           <span v-if="retroResolution.milestones > 0" class="text-caption">
@@ -289,6 +325,17 @@
           <span v-if="nextRankLabel" class="text-caption text-grey-5">· {{ nextRankLabel }}</span>
         </div>
       </template>
+      <template v-else-if="isRetroactiveLocked">
+        <div class="row items-center q-gutter-xs q-mr-xs">
+          <q-badge outline color="warning">
+            <q-icon name="lock" size="12px" class="q-mr-xs" />
+            {{ difficultyLabel }}
+          </q-badge>
+          <q-btn icon="lock_open" flat dense size="sm" @click="unlockRetroactive">
+            <q-tooltip>{{ $t('tracks.retroactive.unlockTip') }}</q-tooltip>
+          </q-btn>
+        </div>
+      </template>
       <q-btn-toggle
         v-else
         dense
@@ -298,7 +345,7 @@
         :size="btnSize"
         v-model="data.difficulty"
         :options="diffOpts"
-        @update:modelValue="updateValue"
+        @update:modelValue="onManualDifficultyChange"
       />
       <q-btn :icon="clockIcon" flat dense :size="btnSize" @click="showClocks = !showClocks">{{
         clockIndices.length
@@ -331,10 +378,11 @@ import {
   Difficulty,
   inferMilestonesFromTrack,
   NewProgressTrack,
+  persistRetroactiveTrack,
   resolveRetroactiveMilestones,
   syncTrackWithRetroactiveMilestones,
 } from 'src/lib/tracks';
-import { moveRoll, NewRollData } from 'src/lib/roll';
+import { d, moveRoll, NewRollData } from 'src/lib/roll';
 import { sleep } from 'src/lib/util';
 
 import IInput from 'src/components/Widgets/IInput.vue';
@@ -403,7 +451,7 @@ export default defineComponent({
     };
 
     const ensureRetroactiveSync = () => {
-      if (props.retroactive) {
+      if (props.retroactive && !data.value.retroactiveLocked) {
         syncTrackWithRetroactiveMilestones(data.value);
       }
     };
@@ -413,7 +461,7 @@ export default defineComponent({
     watch(
       () => props.retroactive,
       (isRetro) => {
-        if (isRetro) {
+        if (isRetro && !data.value.retroactiveLocked) {
           syncTrackWithRetroactiveMilestones(data.value);
           updateValue();
         }
@@ -427,7 +475,9 @@ export default defineComponent({
     }
 
     const boxIncrement = (index: number) => {
-      delete data.value.milestones;
+      if (!props.retroactive) {
+        delete data.value.milestones;
+      }
       if (data.value.boxes[index] === 4) {
         data.value.boxes[index] = 0;
       } else {
@@ -449,6 +499,9 @@ export default defineComponent({
       const diff = data.value.difficulty || 1;
       return t(`tracks.difficulty.${diff}`);
     });
+
+    const isRetroactiveCounter = computed(() => props.retroactive && !data.value.retroactiveLocked);
+    const isRetroactiveLocked = computed(() => props.retroactive && Boolean(data.value.retroactiveLocked));
 
     const retroResolution = computed(() => {
       return resolveRetroactiveMilestones(inferMilestonesFromTrack(data.value));
@@ -482,7 +535,9 @@ export default defineComponent({
     };
 
     const mark = () => {
-      delete data.value.milestones;
+      if (!props.retroactive) {
+        delete data.value.milestones;
+      }
       let ticks = Difficulty[data.value.difficulty].mark * 4;
 
       void (async () => {
@@ -519,6 +574,36 @@ export default defineComponent({
       return n;
     });
     const rollData = ref(NewRollData());
+    const canPersist = computed(() => props.retroactive && rollData.value.result === 'Miss');
+
+    const persist = () => {
+      if (!canPersist.value) return;
+      const res = persistRetroactiveTrack(data.value, rollData.value.action.score, d);
+      rollData.value.result = '';
+      updateValue();
+      const rankLabel = t(`tracks.difficulty.${res.newDifficulty}`);
+      const msg = t('tracks.retroactive.persistNotify', {
+        d1: res.d1,
+        d2: res.d2,
+        drop: res.droppedBoxes,
+        remaining: res.remainingBoxes,
+        rank: rankLabel,
+      });
+      $q.notify({
+        message: msg,
+        color: 'warning',
+        textColor: 'dark',
+        timeout: 4000,
+      });
+      campaign.appendToJournal(0, `<div class="note progressroll"><b>[${data.value.name} — ${msg}]</b>&nbsp;</div>`);
+    };
+
+    const unlockRetroactive = () => {
+      data.value.retroactiveLocked = false;
+      syncTrackWithRetroactiveMilestones(data.value);
+      updateValue();
+    };
+
     const conclude = () => {
       rollData.value = moveRoll(0, 0, 0, actionScore.value);
 
@@ -574,10 +659,15 @@ export default defineComponent({
       boxIcon,
       diffOpts,
       difficultyLabel,
+      isRetroactiveCounter,
+      isRetroactiveLocked,
       retroResolution,
       nextRankLabel,
       incMilestone,
       decMilestone,
+      canPersist,
+      persist,
+      unlockRetroactive,
       actionScore,
       mark,
       updateValue,

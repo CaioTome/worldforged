@@ -60,7 +60,12 @@ interface ICombatSnapshot {
   spirit: number;
   supply: number;
   pendingNextMoveBonus: number;
-  objectivesState: Array<{ boxes: number[]; difficulty: number; milestones?: number }>;
+  objectivesState: Array<{
+    boxes: number[];
+    difficulty: number;
+    milestones?: number;
+    retroactiveLocked?: boolean;
+  }>;
   assetTracks: Array<{ idx: number; value: number; battered?: boolean; cursed?: boolean }>;
   impacts: IImpacts;
   vowsCount: number;
@@ -327,6 +332,7 @@ export function useCombatUi() {
       boxes: [...o.boxes],
       difficulty: o.difficulty,
       milestones: o.milestones,
+      retroactiveLocked: o.retroactiveLocked,
     })),
     assetTracks: campaign.data.character.assets.reduce<
       Array<{ idx: number; value: number; battered?: boolean; cursed?: boolean }>
@@ -353,6 +359,7 @@ export function useCombatUi() {
         obj.boxes = [...oSnap.boxes];
         obj.difficulty = oSnap.difficulty;
         obj.milestones = oSnap.milestones;
+        obj.retroactiveLocked = oSnap.retroactiveLocked;
       }
     });
 
@@ -389,7 +396,7 @@ export function useCombatUi() {
         case 'progress': {
           const obj = combat.value.objectives[fx.objectiveIdx];
           if (obj) {
-            if (config.data.retroactiveMilestones && config.data.retroactiveCombat) {
+            if (config.data.retroactiveMilestones && config.data.retroactiveCombat && !obj.retroactiveLocked) {
               const nextM = Math.max(0, Math.round(inferMilestonesFromTrack(obj) + fx.marks));
               syncTrackWithRetroactiveMilestones(obj, nextM);
             } else {

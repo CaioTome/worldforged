@@ -514,6 +514,10 @@ const ptBR: MessageSchema = {
       incMilestoneTip: 'Adicionar 1 marco',
       rewardHint: '+{ticks} ticks ({xp} XP)',
       nextRankHint: 'Próx.: {rank} ({at})',
+      persistBtn: 'Persistir',
+      persistTip: 'Rolar 2d10, apagar o menor dado em caixas e travar em +1 ranque',
+      persistNotify: 'Persistir (2d10: {d1} | {d2}): -{drop} caixas → {remaining}/10 ({rank})',
+      unlockTip: 'Destravar e voltar ao contador de marcos',
     },
   },
   impacts: {

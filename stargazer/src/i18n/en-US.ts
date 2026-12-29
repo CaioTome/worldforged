@@ -512,6 +512,10 @@ const enUS = {
       incMilestoneTip: 'Add 1 milestone',
       rewardHint: '+{ticks} ticks ({xp} XP)',
       nextRankHint: 'Next: {rank} ({at})',
+      persistBtn: 'Persist',
+      persistTip: 'Reroll 2d10, clear the lower die in boxes, and lock at +1 rank',
+      persistNotify: 'Persist (2d10: {d1} | {d2}): -{drop} boxes → {remaining}/10 ({rank})',
+      unlockTip: 'Unlock and return to milestone counter',
     },
   },
   impacts: {
